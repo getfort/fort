@@ -1,0 +1,11 @@
+[profile.default]
+# Bound hung tests; a test exceeding this limit is a failure to fix,
+# not a reason to raise the limit.
+slow-timeout = { period = "60s", terminate-after = 5 }
+
+[profile.e2e]
+# For the #[ignore] end-to-end suites run through nextest
+# (--run-ignored only --profile e2e). cargo xtask e2e (M18a) runs the suite's
+# test program itself and enforces this same limit (period x terminate-after)
+# in xtask/src/e2e/limit.rs (SPA-508); a test there keeps the two equal.
+slow-timeout = { period = "120s", terminate-after = 15 }

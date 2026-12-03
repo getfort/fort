@@ -1,0 +1,12 @@
+# policy-vtx: the Vertex agent (PRV-008), applied only after `vtx` registered and refreshed.
+kind: Agent
+name: vtx
+description: M18b Vertex agent
+image: ${IMAGE_AGENT}
+command: ["/usr/local/bin/python3.12", "-I", "/app/probe.py", "idle"]
+binaries: ["/usr/local/bin/python3.12"]
+env: {}
+resources: { cpus: 0.5, memory_mb: 256 }
+restart: always
+providers: [vtx]
+egress: []

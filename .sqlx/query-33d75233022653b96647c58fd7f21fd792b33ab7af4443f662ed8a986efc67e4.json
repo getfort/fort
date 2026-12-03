@@ -1,0 +1,182 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, org_id, kind, oidc_iss, oidc_sub, name, display, placeholder, disabled_at,\n               disabled_by, groups_observed_at, last_seen_at, created_at, created_by\n             FROM principals\n             WHERE org_id = ?1 AND (?2 IS NULL OR kind = ?2) AND (?3 OR disabled_at IS NULL)\n               AND (?4 IS NULL OR id > ?4)\n             ORDER BY id LIMIT ?5",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "oidc_iss",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "oidc_iss"
+          }
+        }
+      },
+      {
+        "name": "oidc_sub",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "oidc_sub"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "display",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "display"
+          }
+        }
+      },
+      {
+        "name": "placeholder",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "placeholder"
+          }
+        }
+      },
+      {
+        "name": "disabled_at",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "disabled_at"
+          }
+        }
+      },
+      {
+        "name": "disabled_by",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "disabled_by"
+          }
+        }
+      },
+      {
+        "name": "groups_observed_at",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "groups_observed_at"
+          }
+        }
+      },
+      {
+        "name": "last_seen_at",
+        "ordinal": 11,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "last_seen_at"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "created_by",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "created_by"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "33d75233022653b96647c58fd7f21fd792b33ab7af4443f662ed8a986efc67e4"
+}

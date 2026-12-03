@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO apply_step_ups (id, purpose, challenger_id, principal_id, bundle_hash,\n               base_hash, widening_digest, summary_json, binding_digest, nonce, method, issuer,\n               state, failure, local_credential_epoch, created_at, expires_at)\n             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 17
+    },
+    "nullable": []
+  },
+  "hash": "4a1c92903da69e0fe30e6eb6f9e6a323bcf6bb7fc3a5436771c2ecda40c8b05f"
+}

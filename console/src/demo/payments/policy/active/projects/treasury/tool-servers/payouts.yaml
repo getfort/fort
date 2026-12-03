@@ -1,0 +1,16 @@
+kind: ToolServer
+name: payouts
+description: Payout batches, beneficiaries and bank transfers
+image: registry.sorami-pay.example/tools/payouts@sha256:3a9c1e7b3a9c1e7b3a9c1e7b3a9c1e7b3a9c1e7b3a9c1e7b3a9c1e7b3a9c1e7b
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+credentials:
+  - { secret: payouts-api-token, env: API_TOKEN }
+backends:
+  - { host: payouts.internal.sorami-pay.example, ports: [443] }
+tools:
+  - { name: list_payout_batches }
+  - { name: get_beneficiary }
+  - { name: release_payout_batch, destructive: true }
+  - { name: create_bank_transfer, destructive: true }
+  - { name: change_beneficiary_bank_details, destructive: true }

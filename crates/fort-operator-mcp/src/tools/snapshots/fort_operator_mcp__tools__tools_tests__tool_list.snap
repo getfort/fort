@@ -1,0 +1,2169 @@
+---
+source: crates/fort-operator-mcp/src/tools/tools_tests.rs
+expression: "pretty(&serde_json::to_value(&tools).unwrap())"
+---
+[
+  {
+    "description": "Start approving a pending approval. This only begins a human sign-in step-up; a person must finish it in their own browser (or approve in Slack). It never completes the approval.",
+    "inputSchema": {
+      "$defs": {
+        "ApprovalId": {
+          "pattern": "^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "$ref": "#/$defs/ApprovalId"
+        },
+        "scope": {
+          "default": "once",
+          "description": "once = this exact call once; run = same tool and arguments for the rest of this agent's run",
+          "enum": [
+            "once",
+            "run"
+          ]
+        }
+      },
+      "required": [
+        "approval_id"
+      ],
+      "type": "object"
+    },
+    "name": "approve",
+    "outputSchema": {
+      "$defs": {
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "challenge_id": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "approve",
+            "deny"
+          ]
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Ts"
+        },
+        "human_action": {
+          "description": "only when presented_via = tool_result",
+          "properties": {
+            "instructions": {
+              "type": "string"
+            },
+            "user_code": {
+              "type": "string"
+            },
+            "verification_uri": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "next": {
+          "type": "string"
+        },
+        "presented_via": {
+          "enum": [
+            "elicitation_url",
+            "elicitation_form",
+            "tool_result",
+            "none"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "once",
+            "run"
+          ]
+        },
+        "status": {
+          "enum": [
+            "step_up_presented",
+            "step_up_declined",
+            "human_action_required",
+            "use_cli_or_slack"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "approval_id",
+        "decision"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Start denying a pending approval. This only begins a human sign-in step-up; a person must finish it in their own browser (or deny in Slack). It never completes the denial.",
+    "inputSchema": {
+      "$defs": {
+        "ApprovalId": {
+          "pattern": "^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "$ref": "#/$defs/ApprovalId"
+        }
+      },
+      "required": [
+        "approval_id"
+      ],
+      "type": "object"
+    },
+    "name": "deny",
+    "outputSchema": {
+      "$defs": {
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "challenge_id": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "approve",
+            "deny"
+          ]
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Ts"
+        },
+        "human_action": {
+          "description": "only when presented_via = tool_result",
+          "properties": {
+            "instructions": {
+              "type": "string"
+            },
+            "user_code": {
+              "type": "string"
+            },
+            "verification_uri": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "next": {
+          "type": "string"
+        },
+        "presented_via": {
+          "enum": [
+            "elicitation_url",
+            "elicitation_form",
+            "tool_result",
+            "none"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "once",
+            "run"
+          ]
+        },
+        "status": {
+          "enum": [
+            "step_up_presented",
+            "step_up_declined",
+            "human_action_required",
+            "use_cli_or_slack"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "approval_id",
+        "decision"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Explain in plain words what an agent is allowed to do, generated from the applied policy (never hand-written).",
+    "inputSchema": {
+      "$defs": {
+        "AgentRef": {
+          "description": "Agent as <project>/<name>, <name> (default project), or ULID",
+          "pattern": "^([a-z][a-z0-9-]{0,30}/)?[a-z][a-z0-9-]{0,62}$|^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/AgentRef"
+        }
+      },
+      "required": [
+        "agent"
+      ],
+      "type": "object"
+    },
+    "name": "explain_agent",
+    "outputSchema": {
+      "$defs": {
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "card": {
+          "description": "AgentCard, proto3 JSON of design/06 §2.4 (fields: design/16 §2.1)",
+          "type": "object"
+        },
+        "generated_at": {
+          "$ref": "#/$defs/Ts"
+        },
+        "text": {
+          "maxLength": 65536,
+          "type": "string"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "card",
+        "text"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Explain a denial or hold: what it means, which rule or approval caused it, and what to do. Pass the reason_code the agent received, or a ledger entry, or an agent to explain its latest denial.",
+    "inputSchema": {
+      "$defs": {
+        "AgentRef": {
+          "description": "Agent as <project>/<name>, <name> (default project), or ULID",
+          "pattern": "^([a-z][a-z0-9-]{0,30}/)?[a-z][a-z0-9-]{0,62}$|^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "reason_code"
+          ]
+        },
+        {
+          "required": [
+            "entry"
+          ]
+        },
+        {
+          "required": [
+            "agent"
+          ]
+        }
+      ],
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/AgentRef"
+        },
+        "entry": {
+          "additionalProperties": false,
+          "properties": {
+            "seq": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "stream_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "stream_id",
+            "seq"
+          ],
+          "type": "object"
+        },
+        "reason_code": {
+          "maxLength": 128,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "explain_denial",
+    "outputSchema": {
+      "$defs": {
+        "ApprovalSummary": {
+          "properties": {
+            "agent": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "project_id": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "approvals": {
+              "description": "two-person approvals (design/03 §3.15, APR-025): approves that count so far (never voided ones), approves needed, and who recorded each; voided approves are listed separately with their reason",
+              "properties": {
+                "approvers": {
+                  "items": {
+                    "properties": {
+                      "at": {
+                        "$ref": "#/$defs/Ts"
+                      },
+                      "principal": {
+                        "type": "string"
+                      },
+                      "via": {
+                        "enum": [
+                          "slack",
+                          "oidc",
+                          "probe"
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "recorded": {
+                  "type": "integer"
+                },
+                "required": {
+                  "type": "integer"
+                },
+                "voided": {
+                  "items": {
+                    "properties": {
+                      "principal": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/Ts"
+            },
+            "grant_hash_prefix": {
+              "description": "first 16 hex of the grant hash; identifies the exact call (APR-017)",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "requested_at": {
+              "$ref": "#/$defs/Ts"
+            },
+            "rule_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "server": {
+              "description": "tool server name (operator-defined)",
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "pending",
+                "approved",
+                "denied",
+                "expired",
+                "refused"
+              ]
+            },
+            "untrusted": {
+              "properties": {
+                "arguments": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "tool": {
+                  "$ref": "#/$defs/Untrusted"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "LedgerEntrySummary": {
+          "properties": {
+            "actor": {
+              "description": "system | runtime | agent:<id> | principal:<display>",
+              "type": "string"
+            },
+            "approval_id": {
+              "type": "string"
+            },
+            "hash": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "rule_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "seq": {
+              "type": "integer"
+            },
+            "stream_id": {
+              "type": "string"
+            },
+            "ts": {
+              "$ref": "#/$defs/Ts"
+            },
+            "untrusted": {
+              "properties": {
+                "arguments": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "ocsf_summary": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "raw": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "tool": {
+                  "$ref": "#/$defs/Untrusted"
+                }
+              },
+              "type": "object"
+            },
+            "verdict": {
+              "enum": [
+                "allow",
+                "ask",
+                "deny"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "Untrusted": {
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "agent",
+                "runtime"
+              ]
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "untrusted": {
+              "const": true
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "untrusted",
+            "source",
+            "value",
+            "bytes",
+            "truncated",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "properties": {
+        "approval": {
+          "$ref": "#/$defs/ApprovalSummary"
+        },
+        "class": {
+          "enum": [
+            "deny",
+            "ask",
+            "stop",
+            "fail",
+            "openshell",
+            "unknown"
+          ]
+        },
+        "decision": {
+          "$ref": "#/$defs/LedgerEntrySummary"
+        },
+        "layer": {
+          "enum": [
+            "fort_gate",
+            "fort_approvals",
+            "openshell_network",
+            "openshell_mcp",
+            "openshell_credentials",
+            "unknown"
+          ]
+        },
+        "meaning": {
+          "type": "string"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "rule": {
+          "properties": {
+            "bundle_hash": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "effect": {
+              "enum": [
+                "allow",
+                "ask",
+                "deny"
+              ]
+            },
+            "rule_id": {
+              "type": "string"
+            },
+            "source_file": {
+              "type": "string"
+            },
+            "source_line": {
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "stop": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "class",
+        "meaning",
+        "next_steps"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Show one agent: its state, runtime details, stop, and recent gate decisions.",
+    "inputSchema": {
+      "$defs": {
+        "AgentRef": {
+          "description": "Agent as <project>/<name>, <name> (default project), or ULID",
+          "pattern": "^([a-z][a-z0-9-]{0,30}/)?[a-z][a-z0-9-]{0,62}$|^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/AgentRef"
+        },
+        "recent_decisions": {
+          "default": 10,
+          "maximum": 50,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "agent"
+      ],
+      "type": "object"
+    },
+    "name": "get_agent",
+    "outputSchema": {
+      "$defs": {
+        "AgentSummary": {
+          "properties": {
+            "bundle_hash": {
+              "type": "string"
+            },
+            "generation": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "image_digest": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "project": {
+              "type": "string"
+            },
+            "providers": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "status": {
+              "enum": [
+                "pending",
+                "creating",
+                "running",
+                "updating",
+                "restarting",
+                "crashed",
+                "stopping",
+                "stopped",
+                "deleting",
+                "deleted",
+                "failed",
+                "completed"
+              ]
+            },
+            "stop_scope": {
+              "enum": [
+                "agent",
+                "all"
+              ]
+            },
+            "stopped": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "LedgerEntrySummary": {
+          "properties": {
+            "actor": {
+              "description": "system | runtime | agent:<id> | principal:<display>",
+              "type": "string"
+            },
+            "approval_id": {
+              "type": "string"
+            },
+            "hash": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "rule_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "seq": {
+              "type": "integer"
+            },
+            "stream_id": {
+              "type": "string"
+            },
+            "ts": {
+              "$ref": "#/$defs/Ts"
+            },
+            "untrusted": {
+              "properties": {
+                "arguments": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "ocsf_summary": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "raw": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "tool": {
+                  "$ref": "#/$defs/Untrusted"
+                }
+              },
+              "type": "object"
+            },
+            "verdict": {
+              "enum": [
+                "allow",
+                "ask",
+                "deny"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "Untrusted": {
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "agent",
+                "runtime"
+              ]
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "untrusted": {
+              "const": true
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "untrusted",
+            "source",
+            "value",
+            "bytes",
+            "truncated",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "properties": {
+        "agent": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/AgentSummary"
+            },
+            {
+              "properties": {
+                "binaries": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "created_at": {
+                  "$ref": "#/$defs/Ts"
+                },
+                "policy_version": {
+                  "type": "integer"
+                },
+                "sandbox_id": {
+                  "type": "string"
+                },
+                "tools": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        },
+        "omitted": {
+          "description": "sections left out for lack of permission",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "recent_decisions": {
+          "items": {
+            "$ref": "#/$defs/LedgerEntrySummary"
+          },
+          "type": "array"
+        },
+        "recent_decisions_truncated": {
+          "type": "boolean"
+        },
+        "stop": {
+          "properties": {
+            "scope": {
+              "enum": [
+                "agent",
+                "all"
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "agent"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Show one approval, its recorded decisions, and the step-up challenges this server started for it.",
+    "inputSchema": {
+      "$defs": {
+        "ApprovalId": {
+          "pattern": "^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "$ref": "#/$defs/ApprovalId"
+        }
+      },
+      "required": [
+        "approval_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_approval",
+    "outputSchema": {
+      "$defs": {
+        "ApprovalSummary": {
+          "properties": {
+            "agent": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "project_id": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "approvals": {
+              "description": "two-person approvals (design/03 §3.15, APR-025): approves that count so far (never voided ones), approves needed, and who recorded each; voided approves are listed separately with their reason",
+              "properties": {
+                "approvers": {
+                  "items": {
+                    "properties": {
+                      "at": {
+                        "$ref": "#/$defs/Ts"
+                      },
+                      "principal": {
+                        "type": "string"
+                      },
+                      "via": {
+                        "enum": [
+                          "slack",
+                          "oidc",
+                          "probe"
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "recorded": {
+                  "type": "integer"
+                },
+                "required": {
+                  "type": "integer"
+                },
+                "voided": {
+                  "items": {
+                    "properties": {
+                      "principal": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/Ts"
+            },
+            "grant_hash_prefix": {
+              "description": "first 16 hex of the grant hash; identifies the exact call (APR-017)",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "requested_at": {
+              "$ref": "#/$defs/Ts"
+            },
+            "rule_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "server": {
+              "description": "tool server name (operator-defined)",
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "pending",
+                "approved",
+                "denied",
+                "expired",
+                "refused"
+              ]
+            },
+            "untrusted": {
+              "properties": {
+                "arguments": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "tool": {
+                  "$ref": "#/$defs/Untrusted"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "Untrusted": {
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "agent",
+                "runtime"
+              ]
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "untrusted": {
+              "const": true
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "untrusted",
+            "source",
+            "value",
+            "bytes",
+            "truncated",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "properties": {
+        "approval": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ApprovalSummary"
+            },
+            {
+              "properties": {
+                "challenges_started_here": {
+                  "items": {
+                    "properties": {
+                      "challenge_id": {
+                        "type": "string"
+                      },
+                      "expires_at": {
+                        "$ref": "#/$defs/Ts"
+                      },
+                      "failure": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "enum": [
+                          "pending",
+                          "completed",
+                          "expired",
+                          "failed"
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "challenges_truncated": {
+                  "description": "only the 20 newest are listed",
+                  "type": "boolean"
+                },
+                "decisions": {
+                  "items": {
+                    "properties": {
+                      "at": {
+                        "$ref": "#/$defs/Ts"
+                      },
+                      "decision": {
+                        "enum": [
+                          "approve",
+                          "deny"
+                        ]
+                      },
+                      "principal": {
+                        "type": "string"
+                      },
+                      "scope": {
+                        "enum": [
+                          "once",
+                          "run"
+                        ]
+                      },
+                      "via": {
+                        "enum": [
+                          "slack",
+                          "oidc",
+                          "probe"
+                        ]
+                      },
+                      "void_reason": {
+                        "description": "only when voided: disabled | service_account | no_permission | applied_bundle | policy_changed",
+                        "type": "string"
+                      },
+                      "voided": {
+                        "description": "an earlier approve that no longer counts toward the quorum",
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "generation": {
+                  "type": "integer"
+                },
+                "grant_hash": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "approval"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "List agents and their state. Use get_agent for details.",
+    "inputSchema": {
+      "$defs": {
+        "PageToken": {
+          "maxLength": 2048,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "page_size": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "page_token": {
+          "$ref": "#/$defs/PageToken"
+        },
+        "project": {
+          "pattern": "^[a-z][a-z0-9-]{0,30}$",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "creating",
+            "running",
+            "updating",
+            "restarting",
+            "crashed",
+            "stopping",
+            "stopped",
+            "deleting",
+            "deleted",
+            "failed",
+            "completed"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "list_agents",
+    "outputSchema": {
+      "$defs": {
+        "AgentSummary": {
+          "properties": {
+            "bundle_hash": {
+              "type": "string"
+            },
+            "generation": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "image_digest": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "project": {
+              "type": "string"
+            },
+            "providers": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "status": {
+              "enum": [
+                "pending",
+                "creating",
+                "running",
+                "updating",
+                "restarting",
+                "crashed",
+                "stopping",
+                "stopped",
+                "deleting",
+                "deleted",
+                "failed",
+                "completed"
+              ]
+            },
+            "stop_scope": {
+              "enum": [
+                "agent",
+                "all"
+              ]
+            },
+            "stopped": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "properties": {
+        "agents": {
+          "items": {
+            "$ref": "#/$defs/AgentSummary"
+          },
+          "type": "array"
+        },
+        "next_page_token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "agents"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "List approvals, pending ones by default. Tool names and arguments are agent-written data under \"untrusted\".",
+    "inputSchema": {
+      "$defs": {
+        "AgentRef": {
+          "description": "Agent as <project>/<name>, <name> (default project), or ULID",
+          "pattern": "^([a-z][a-z0-9-]{0,30}/)?[a-z][a-z0-9-]{0,62}$|^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        },
+        "PageToken": {
+          "maxLength": 2048,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/AgentRef"
+        },
+        "page_size": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "page_token": {
+          "$ref": "#/$defs/PageToken"
+        },
+        "project": {
+          "type": "string"
+        },
+        "state": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "approved",
+            "denied",
+            "expired",
+            "refused",
+            "all"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "list_approvals",
+    "outputSchema": {
+      "$defs": {
+        "ApprovalSummary": {
+          "properties": {
+            "agent": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "project_id": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "approvals": {
+              "description": "two-person approvals (design/03 §3.15, APR-025): approves that count so far (never voided ones), approves needed, and who recorded each; voided approves are listed separately with their reason",
+              "properties": {
+                "approvers": {
+                  "items": {
+                    "properties": {
+                      "at": {
+                        "$ref": "#/$defs/Ts"
+                      },
+                      "principal": {
+                        "type": "string"
+                      },
+                      "via": {
+                        "enum": [
+                          "slack",
+                          "oidc",
+                          "probe"
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "recorded": {
+                  "type": "integer"
+                },
+                "required": {
+                  "type": "integer"
+                },
+                "voided": {
+                  "items": {
+                    "properties": {
+                      "principal": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/Ts"
+            },
+            "grant_hash_prefix": {
+              "description": "first 16 hex of the grant hash; identifies the exact call (APR-017)",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "requested_at": {
+              "$ref": "#/$defs/Ts"
+            },
+            "rule_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "server": {
+              "description": "tool server name (operator-defined)",
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "pending",
+                "approved",
+                "denied",
+                "expired",
+                "refused"
+              ]
+            },
+            "untrusted": {
+              "properties": {
+                "arguments": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "tool": {
+                  "$ref": "#/$defs/Untrusted"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "Untrusted": {
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "agent",
+                "runtime"
+              ]
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "untrusted": {
+              "const": true
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "untrusted",
+            "source",
+            "value",
+            "bytes",
+            "truncated",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "properties": {
+        "approvals": {
+          "items": {
+            "$ref": "#/$defs/ApprovalSummary"
+          },
+          "type": "array"
+        },
+        "next_page_token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "approvals"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Compare a local policy repo with the active bundle (or the one with the given hash). File contents are never returned.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "against": {
+          "default": "active",
+          "pattern": "^(active|[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "path": {
+          "default": ".",
+          "maxLength": 4096,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "policy_diff",
+    "outputSchema": {
+      "properties": {
+        "against": {
+          "type": "string"
+        },
+        "bundle_hash": {
+          "type": "string"
+        },
+        "diagnostics": {
+          "items": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "error",
+                  "warning"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "diagnostics_truncated": {
+          "type": "boolean"
+        },
+        "diff": {
+          "properties": {
+            "agents_added": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "agents_changed": {
+              "items": {
+                "properties": {
+                  "agent": {
+                    "type": "string"
+                  },
+                  "fields": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "requires_restart": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "agents_removed": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "projects_added": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "projects_removed": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "tools_added": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "tools_changed": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "tools_removed": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "diff_truncated": {
+          "type": "boolean"
+        },
+        "valid": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "valid",
+        "bundle_hash"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Query the evidence ledger. Agent-written values appear only under \"untrusted\".",
+    "inputSchema": {
+      "$defs": {
+        "AgentRef": {
+          "description": "Agent as <project>/<name>, <name> (default project), or ULID",
+          "pattern": "^([a-z][a-z0-9-]{0,30}/)?[a-z][a-z0-9-]{0,62}$|^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        },
+        "ApprovalId": {
+          "pattern": "^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$",
+          "type": "string"
+        },
+        "PageToken": {
+          "maxLength": 2048,
+          "type": "string"
+        },
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/AgentRef"
+        },
+        "approval_id": {
+          "$ref": "#/$defs/ApprovalId"
+        },
+        "include_raw": {
+          "default": false,
+          "type": "boolean"
+        },
+        "kinds": {
+          "items": {
+            "pattern": "^[a-z_]{2,40}$",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "order": {
+          "default": "desc",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        "page_token": {
+          "$ref": "#/$defs/PageToken"
+        },
+        "reason_code": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "since": {
+          "$ref": "#/$defs/Ts"
+        },
+        "stream_id": {
+          "pattern": "^(system|gateway|agent:[0-9A-HJKMNP-TV-Z]{26}|tools:[0-9A-HJKMNP-TV-Z]{26})$",
+          "type": "string"
+        },
+        "until": {
+          "$ref": "#/$defs/Ts"
+        }
+      },
+      "type": "object"
+    },
+    "name": "query_ledger",
+    "outputSchema": {
+      "$defs": {
+        "LedgerEntrySummary": {
+          "properties": {
+            "actor": {
+              "description": "system | runtime | agent:<id> | principal:<display>",
+              "type": "string"
+            },
+            "approval_id": {
+              "type": "string"
+            },
+            "hash": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "rule_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "seq": {
+              "type": "integer"
+            },
+            "stream_id": {
+              "type": "string"
+            },
+            "ts": {
+              "$ref": "#/$defs/Ts"
+            },
+            "untrusted": {
+              "properties": {
+                "arguments": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "ocsf_summary": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "raw": {
+                  "$ref": "#/$defs/Untrusted"
+                },
+                "tool": {
+                  "$ref": "#/$defs/Untrusted"
+                }
+              },
+              "type": "object"
+            },
+            "verdict": {
+              "enum": [
+                "allow",
+                "ask",
+                "deny"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "Untrusted": {
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "agent",
+                "runtime"
+              ]
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "untrusted": {
+              "const": true
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "untrusted",
+            "source",
+            "value",
+            "bytes",
+            "truncated",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/LedgerEntrySummary"
+          },
+          "type": "array"
+        },
+        "next_page_token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Counts of agents by state, pending approvals, projects, tool servers and ledger entries.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "stats",
+    "outputSchema": {
+      "$defs": {
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "agents": {
+          "properties": {
+            "completed": {
+              "type": "integer"
+            },
+            "crashed": {
+              "type": "integer"
+            },
+            "creating": {
+              "type": "integer"
+            },
+            "deleted": {
+              "type": "integer"
+            },
+            "deleting": {
+              "type": "integer"
+            },
+            "failed": {
+              "type": "integer"
+            },
+            "pending": {
+              "type": "integer"
+            },
+            "restarting": {
+              "type": "integer"
+            },
+            "running": {
+              "type": "integer"
+            },
+            "stopped": {
+              "type": "integer"
+            },
+            "stopping": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            },
+            "updating": {
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "approvals": {
+          "properties": {
+            "pending": {
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "boot_time": {
+          "$ref": "#/$defs/Ts"
+        },
+        "gate_decisions_since_boot": {
+          "type": "integer"
+        },
+        "ledger": {
+          "properties": {
+            "entries": {
+              "type": "integer"
+            },
+            "streams": {
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "projects": {
+          "type": "integer"
+        },
+        "tool_servers": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "description": "Stop one agent now: every governed tool call it makes is denied until an admin releases the stop. Releasing is not available here.",
+    "inputSchema": {
+      "$defs": {
+        "AgentRef": {
+          "description": "Agent as <project>/<name>, <name> (default project), or ULID",
+          "pattern": "^([a-z][a-z0-9-]{0,30}/)?[a-z][a-z0-9-]{0,62}$|^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/AgentRef"
+        },
+        "reason": {
+          "description": "Fort keeps the first 256 characters (design/03 StopReason)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent"
+      ],
+      "type": "object"
+    },
+    "name": "stop_agent",
+    "outputSchema": {
+      "$defs": {
+        "AgentSummary": {
+          "properties": {
+            "bundle_hash": {
+              "type": "string"
+            },
+            "generation": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "image_digest": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "project": {
+              "type": "string"
+            },
+            "providers": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "status": {
+              "enum": [
+                "pending",
+                "creating",
+                "running",
+                "updating",
+                "restarting",
+                "crashed",
+                "stopping",
+                "stopped",
+                "deleting",
+                "deleted",
+                "failed",
+                "completed"
+              ]
+            },
+            "stop_scope": {
+              "enum": [
+                "agent",
+                "all"
+              ]
+            },
+            "stopped": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/AgentSummary"
+        },
+        "already_stopped": {
+          "type": "boolean"
+        },
+        "release": {
+          "const": "Releasing a stop is not available here. A principal with system:admin runs `fort agent release <agent>` in a terminal.",
+          "type": "string"
+        },
+        "runtime_stop_pending": {
+          "description": "true: this call engaged the stop (the gate already denies the agent's calls); sandbox shutdown is not yet confirmed. false: the agent was already stopped before this call; it does not mean the sandbox has stopped.",
+          "type": "boolean"
+        },
+        "stopped": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "stopped",
+        "agent"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Stop ALL agents now. It needs a confirmation: a dialog when the client supports one, otherwise a second call with the confirmation value this tool returns.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmation": {
+          "description": "Value returned by a previous stop_all call, when the client cannot show a confirmation dialog",
+          "pattern": "^[A-Z2-7]{26}$",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Fort keeps the first 256 characters (design/03 StopReason)",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "stop_all",
+    "outputSchema": {
+      "$defs": {
+        "Ts": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "agents_affected": {
+          "type": "integer"
+        },
+        "confirmation": {
+          "type": "string"
+        },
+        "confirmation_expires_at": {
+          "$ref": "#/$defs/Ts"
+        },
+        "next": {
+          "type": "string"
+        },
+        "persisted": {
+          "description": "false: in effect in memory only while Fort retries saving it (STP-007)",
+          "type": "boolean"
+        },
+        "refused_approvals": {
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "stopped",
+            "confirmation_required",
+            "cancelled"
+          ]
+        },
+        "stop_id": {
+          "type": "string"
+        },
+        "warning": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "Verify the evidence ledger's hash chains and signatures: on the server, or from a local export tar under the allowed folders.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "mode": {
+              "const": "server"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        {
+          "properties": {
+            "mode": {
+              "const": "export"
+            }
+          },
+          "required": [
+            "mode",
+            "export_path"
+          ]
+        }
+      ],
+      "properties": {
+        "baseline_path": {
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "export_path": {
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "from_seq": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "server",
+            "export"
+          ]
+        },
+        "stream_id": {
+          "type": "string"
+        },
+        "to_seq": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "trusted_key": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "verify_ledger",
+    "outputSchema": {
+      "properties": {
+        "anchored": {
+          "description": "export mode: verified against trusted_key",
+          "type": "boolean"
+        },
+        "checkpoints_checked": {
+          "type": "integer"
+        },
+        "entries_checked": {
+          "type": "integer"
+        },
+        "findings": {
+          "items": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "seq": {
+                "type": "integer"
+              },
+              "severity": {
+                "enum": [
+                  "error",
+                  "warn",
+                  "info"
+                ]
+              },
+              "stream_id": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "findings_truncated": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "server",
+            "export"
+          ]
+        },
+        "valid": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "valid",
+        "findings"
+      ],
+      "type": "object"
+    }
+  }
+]

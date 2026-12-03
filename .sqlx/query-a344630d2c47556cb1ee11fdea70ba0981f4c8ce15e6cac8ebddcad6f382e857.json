@@ -1,0 +1,47 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT stream_id AS \"stream_id!\", min(seq) AS \"min!: i64\", max(seq) AS \"max!: i64\",\n           count(*) AS \"n!: i64\" FROM entries GROUP BY stream_id ORDER BY stream_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "stream_id!",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "stream_id"
+          }
+        }
+      },
+      {
+        "name": "min!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "max!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a344630d2c47556cb1ee11fdea70ba0981f4c8ce15e6cac8ebddcad6f382e857"
+}

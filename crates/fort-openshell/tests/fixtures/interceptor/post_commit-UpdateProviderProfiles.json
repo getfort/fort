@@ -1,0 +1,20 @@
+{
+  "method": "UpdateProviderProfiles",
+  "principal": {
+    "certificate_sha256": "e05b5125ff3ec2c702ed0b01e873494dc731a10a2c68838ba2798eea3dcdff93",
+    "kind": "operator",
+    "provider": "mtls",
+    "subject": "arcologyd"
+  },
+  "committed_response": {
+    "diagnostics": [
+      {
+        "field": "id",
+        "message": "provider profile 'arc-anthropic' is managed by source 'interceptor/arcology' and cannot be updated",
+        "profileId": "arc-anthropic",
+        "severity": "error",
+        "source": "arc-anthropic"
+      }
+    ]
+  }
+}

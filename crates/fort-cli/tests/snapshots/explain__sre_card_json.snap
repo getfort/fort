@@ -1,0 +1,215 @@
+---
+source: crates/fort-cli/tests/explain.rs
+expression: "serde_json::to_string_pretty(&v).unwrap()"
+---
+{
+  "cardVersion": 1,
+  "agent": "sre/sre-agent",
+  "description": "Investigates unhealthy deployments and remediates with human approval",
+  "bundleHash": "sha256:<bundle>",
+  "irHash": "sha256:<ir>",
+  "defaultPosture": "DENY",
+  "providers": [
+    "anthropic"
+  ],
+  "servers": [
+    {
+      "server": "ops",
+      "description": "Kubernetes and observability operations (no delete or scale tools, SRE-003)",
+      "tools": [
+        {
+          "tool": "describe_deployment",
+          "summary": "TOOL_SUMMARY_CONDITIONAL",
+          "lines": [
+            {
+              "outcome": "CARD_OUTCOME_DENY",
+              "ruleId": "sre/rulesets/ops-guardrails#no-protected-namespaces",
+              "reason": "protected_namespace",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: fort, kube-public, kube-system, monitoring"
+                }
+              ]
+            },
+            {
+              "outcome": "CARD_OUTCOME_ALLOW",
+              "ruleId": "sre/rulesets/ops-read#reads",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: checkout, payments, staging"
+                }
+              ]
+            }
+          ],
+          "otherwise": "CARD_OUTCOME_DENY"
+        },
+        {
+          "tool": "get_logs",
+          "summary": "TOOL_SUMMARY_CONDITIONAL",
+          "lines": [
+            {
+              "outcome": "CARD_OUTCOME_DENY",
+              "ruleId": "sre/rulesets/ops-guardrails#no-protected-namespaces",
+              "reason": "protected_namespace",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: fort, kube-public, kube-system, monitoring"
+                }
+              ]
+            },
+            {
+              "outcome": "CARD_OUTCOME_ALLOW",
+              "ruleId": "sre/rulesets/ops-read#reads",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: checkout, payments, staging"
+                }
+              ]
+            }
+          ],
+          "otherwise": "CARD_OUTCOME_DENY"
+        },
+        {
+          "tool": "list_deployments",
+          "summary": "TOOL_SUMMARY_CONDITIONAL",
+          "lines": [
+            {
+              "outcome": "CARD_OUTCOME_DENY",
+              "ruleId": "sre/rulesets/ops-guardrails#no-protected-namespaces",
+              "reason": "protected_namespace",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: fort, kube-public, kube-system, monitoring"
+                }
+              ]
+            },
+            {
+              "outcome": "CARD_OUTCOME_ALLOW",
+              "ruleId": "sre/rulesets/ops-read#reads",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: checkout, payments, staging"
+                }
+              ]
+            }
+          ],
+          "otherwise": "CARD_OUTCOME_DENY"
+        },
+        {
+          "tool": "query_metrics",
+          "summary": "TOOL_SUMMARY_CONDITIONAL",
+          "lines": [
+            {
+              "outcome": "CARD_OUTCOME_DENY",
+              "ruleId": "sre/rulesets/ops-guardrails#no-protected-namespaces",
+              "reason": "protected_namespace",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: fort, kube-public, kube-system, monitoring"
+                }
+              ]
+            },
+            {
+              "outcome": "CARD_OUTCOME_ALLOW",
+              "ruleId": "sre/rulesets/ops-read#reads",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: checkout, payments, staging"
+                }
+              ]
+            }
+          ],
+          "otherwise": "CARD_OUTCOME_DENY"
+        },
+        {
+          "tool": "restart_deployment",
+          "destructive": true,
+          "summary": "TOOL_SUMMARY_CONDITIONAL",
+          "lines": [
+            {
+              "outcome": "CARD_OUTCOME_DENY",
+              "ruleId": "sre/rulesets/ops-guardrails#no-protected-namespaces",
+              "reason": "protected_namespace",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: fort, kube-public, kube-system, monitoring"
+                }
+              ]
+            },
+            {
+              "outcome": "CARD_OUTCOME_ASK",
+              "ruleId": "sre/agents/sre-agent#remediation",
+              "reason": "change_requires_approval",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: checkout, payments, staging"
+                }
+              ],
+              "ask": {
+                "expiry": "900s",
+                "runGrantAllowed": true,
+                "stepUp": "ANY",
+                "summary": "Restart or roll back a deployment",
+                "requiredApprovals": 1
+              }
+            }
+          ],
+          "otherwise": "CARD_OUTCOME_DENY"
+        },
+        {
+          "tool": "rollback_deployment",
+          "destructive": true,
+          "summary": "TOOL_SUMMARY_CONDITIONAL",
+          "lines": [
+            {
+              "outcome": "CARD_OUTCOME_DENY",
+              "ruleId": "sre/rulesets/ops-guardrails#no-protected-namespaces",
+              "reason": "protected_namespace",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: fort, kube-public, kube-system, monitoring"
+                }
+              ]
+            },
+            {
+              "outcome": "CARD_OUTCOME_ASK",
+              "ruleId": "sre/agents/sre-agent#remediation",
+              "reason": "change_requires_approval",
+              "conditions": [
+                {
+                  "path": "namespace",
+                  "phrase": "namespace is one of: checkout, payments, staging"
+                }
+              ],
+              "ask": {
+                "expiry": "900s",
+                "runGrantAllowed": true,
+                "stepUp": "ANY",
+                "summary": "Restart or roll back a deployment",
+                "requiredApprovals": 1
+              }
+            }
+          ],
+          "otherwise": "CARD_OUTCOME_DENY"
+        }
+      ],
+      "undeclaredTools": "CARD_OUTCOME_DENY"
+    }
+  ],
+  "ruleIds": [
+    "sre/agents/sre-agent#remediation",
+    "sre/rulesets/ops-guardrails#no-protected-namespaces",
+    "sre/rulesets/ops-read#reads"
+  ]
+}

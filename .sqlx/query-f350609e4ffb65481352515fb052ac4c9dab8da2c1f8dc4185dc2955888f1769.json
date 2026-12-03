@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM runtime_ops WHERE state <> 'issued' AND updated_at < ?1 AND id > ?2 ORDER BY id LIMIT 64",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f350609e4ffb65481352515fb052ac4c9dab8da2c1f8dc4185dc2955888f1769"
+}

@@ -1,0 +1,15 @@
+# A weak forward (`dep?/feature`) on an optional dependency that another feature turns on
+# ships `test-support` in the all-features build (TLH-014). `testing` alone would not
+# activate the dependency; `shipped` does.
+expect = ["TLH-014: fort-api's production build enables fort-toolhost's `test-support` feature (fort-api -> fort-toolhost); only [dev-dependencies] may (TLH-014)"]
+
+[crates.fort-toolhost]
+manifest = "[features]\ntest-support = []"
+[crates.fort-api]
+manifest = '''
+[dependencies]
+fort-toolhost = { workspace = true, optional = true }
+[features]
+shipped = ["dep:fort-toolhost"]
+testing = ["fort-toolhost?/test-support"]
+'''

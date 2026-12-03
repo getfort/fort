@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS \"n!: i64\" FROM apply_step_ups\n               WHERE challenger_id = ?1 AND state = 'waiting' AND expires_at > ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "n!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3e85f02580df5e150e1ab15eec957cbfb4f6b9be7a119766e3df6f4610a66b20"
+}

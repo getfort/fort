@@ -1,0 +1,35 @@
+name: sre-agent
+
+# The SRE reference agent and fake LLM (build-plan M17b): pytest and the image lint (SRE-002).
+# Runs only when those paths (or the agent's policy, whose `binaries` the lint checks) change,
+# to save Actions minutes.
+on:
+  pull_request:
+    # Draft PRs don't run CI; marking a PR ready for review starts it (AGENTS.md step 6).
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ["examples/sre/agent/**", "examples/sre/fake-llm/**", "examples/sre/policy/projects/sre/agents/**", ".github/workflows/sre-agent.yml"]
+  push:
+    branches: [main]
+    paths: ["examples/sre/agent/**", "examples/sre/fake-llm/**", "examples/sre/policy/projects/sre/agents/**", ".github/workflows/sre-agent.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sre-agent-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: sre-agent
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        run: pipx install uv==0.13.5
+      - name: pytest
+        working-directory: examples/sre/agent
+        run: uv run --locked pytest
+      - name: image lint (SRE-002)
+        run: examples/sre/agent/lint_image.sh

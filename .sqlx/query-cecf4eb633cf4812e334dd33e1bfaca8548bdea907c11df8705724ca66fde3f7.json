@@ -1,0 +1,80 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT\n                 (SELECT count(*) FROM approvals WHERE id = ?1) AS \"taken!: i64\",\n                 (SELECT count(*) FROM projects WHERE id = ?2) AS \"project!: i64\",\n                 (SELECT count(*) FROM agents WHERE id = ?3) AS \"agent!: i64\",\n                 (SELECT count(*) FROM bundles WHERE hash = ?4) AS \"bundle!: i64\",\n                 (SELECT count(*) FROM sandboxes WHERE sandbox_id = ?5) AS \"sandbox!: i64\",\n                 (SELECT project_id FROM agents WHERE id = ?3) AS \"agent_project: String\",\n                 (SELECT org_id FROM agents WHERE id = ?3) AS \"agent_org: String\",\n                 (SELECT count(*) FROM applies WHERE id = ?6) AS \"apply!: i64\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "taken!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "project!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "agent!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "bundle!: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "sandbox!: i64",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "agent_project: String",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "project_id"
+          }
+        }
+      },
+      {
+        "name": "agent_org: String",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "apply!: i64",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "cecf4eb633cf4812e334dd33e1bfaca8548bdea907c11df8705724ca66fde3f7"
+}

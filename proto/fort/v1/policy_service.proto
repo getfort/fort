@@ -1,0 +1,294 @@
+// proto/fort/v1/policy_service.proto
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/approval_service.proto";
+import "fort/v1/common.proto";
+import "fort/v1/options.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+
+service PolicyService {
+  // The four reads take an optional `project` (design/05 §2.11 per-RPC table): unset, `policy:read`
+  // is checked at global scope and the answer covers every file; set, it is checked at that
+  // project and the answer keeps only that project's files and changes (SPA-621).
+  rpc ValidateBundle(ValidateBundleRequest) returns (ValidateBundleResponse) {
+    option (permission) = "policy:read";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT_OR_GLOBAL, field: "project" };
+  }
+  rpc DiffBundle(DiffBundleRequest) returns (DiffBundleResponse) {
+    option (permission) = "policy:read";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT_OR_GLOBAL, field: "project" };
+  }
+  rpc GetActiveBundle(GetActiveBundleRequest) returns (GetActiveBundleResponse) {
+    option (permission) = "policy:read";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT_OR_GLOBAL, field: "project" };
+  }
+  rpc GetRule(GetRuleRequest) returns (GetRuleResponse) {
+    option (permission) = "policy:read";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT_OR_GLOBAL, field: "project" };
+  }
+  // Plain-English agent card generated from the active bundle's IR (design/16; TRU-001, TRU-002).
+  rpc ExplainAgent(ExplainAgentRequest) returns (ExplainAgentResponse) {
+    option (permission) = "agents:read";
+    option (scope) = { source: SCOPE_SOURCE_AGENT, field: "agent_id" };
+  }
+  rpc ApplyBundle(ApplyBundleRequest) returns (ApplyBundleResponse) {
+    option (permission) = "policy:apply";
+    option (scope) = { source: SCOPE_SOURCE_DEFERRED };
+  }
+  // Human step-up for an apply that widens (O1, AUTH-019): the handler checks the per-diff
+  // permissions of ApplyBundle; Get and Cancel check that the caller is the challenger and holds
+  // policy:apply somewhere.
+  rpc BeginApplyStepUp(BeginApplyStepUpRequest) returns (BeginApplyStepUpResponse) {
+    option (permission) = "policy:apply";
+    option (scope) = { source: SCOPE_SOURCE_DEFERRED };
+  }
+  rpc GetApplyStepUp(GetApplyStepUpRequest) returns (GetApplyStepUpResponse) {
+    option (permission) = "policy:apply";
+    option (scope) = { source: SCOPE_SOURCE_DEFERRED };
+  }
+  rpc CancelApplyStepUp(CancelApplyStepUpRequest) returns (CancelApplyStepUpResponse) {
+    option (permission) = "policy:apply";
+    option (scope) = { source: SCOPE_SOURCE_DEFERRED };
+  }
+}
+
+enum BundleFormat {
+  BUNDLE_FORMAT_UNSPECIFIED = 0;
+  BUNDLE_FORMAT_TAR = 1;        // ustar, as produced by `fort` (doc 01 canonical form)
+  BUNDLE_FORMAT_TAR_GZIP = 2;
+}
+
+message BundleSource {
+  BundleFormat format = 1;
+  bytes archive = 2;            // <= 16 MiB (API-009)
+}
+
+message ValidateBundleRequest {
+  BundleSource bundle = 1;
+  string project = 2;           // "" = global; else a project id or name (only its files' diagnostics)
+}
+message ValidateBundleResponse {
+  bool ok = 1;                  // false iff any ERROR diagnostic, hidden ones included
+  string bundle_hash = 2;       // set when ok
+  repeated Diagnostic diagnostics = 3;
+  uint32 hidden_diagnostics = 4; // with `project`: diagnostics of files outside that project, withheld
+}
+
+enum ChangeKind {
+  CHANGE_KIND_UNSPECIFIED = 0;
+  CHANGE_KIND_ADDED = 1;
+  CHANGE_KIND_REMOVED = 2;
+  CHANGE_KIND_CHANGED = 3;             // never used for a name removed and re-added: that is REMOVED + ADDED with a new id (R55)
+}
+
+// What the reconciler will do to the runtime because of a change.
+enum RuntimeEffect {
+  RUNTIME_EFFECT_UNSPECIFIED = 0;
+  RUNTIME_EFFECT_NONE = 1;              // e.g. only tool rules changed (gate-only: the gate evaluates the active bundle, R58)
+  RUNTIME_EFFECT_CREATE = 2;
+  RUNTIME_EFFECT_UPDATE_IN_PLACE = 3;   // UpdateConfig (network sections only)
+  RUNTIME_EFFECT_RECREATE = 4;          // new generation
+  RUNTIME_EFFECT_DELETE = 5;
+}
+
+message ObjectChange {
+  ChangeKind kind = 1;
+  string project = 2;                   // project name
+  string name = 3;                      // object name ("" for a project change)
+  repeated string sections = 4;         // e.g. "image", "egress", "tools", "providers", "rules"
+  RuntimeEffect effect = 5;
+}
+
+message BundleDiff {
+  repeated ObjectChange projects = 1;
+  repeated ObjectChange agents = 2;
+  repeated ObjectChange tool_servers = 3;
+  bool global_sections_changed = 4;     // bundle-level settings (needs policy:apply globally)
+}
+
+message DiffBundleRequest {
+  BundleSource bundle = 1;
+  // "" = global. Else a project id or name: the diff keeps only that project's changes,
+  // `global_sections_changed` is always false, and diagnostics of other files are withheld.
+  string project = 2;
+}
+message DiffBundleResponse {
+  string active_bundle_hash = 1;        // "" when nothing applied yet
+  string bundle_hash = 2;
+  BundleDiff diff = 3;
+  repeated Diagnostic diagnostics = 4;  // warnings only; errors -> BUNDLE_INVALID
+  uint32 hidden_diagnostics = 5;        // with `project`: warnings of files outside that project, withheld
+}
+
+message GetActiveBundleRequest {
+  bool include_source = 1;              // needs `project` unset (INVALID_ARGUMENT otherwise)
+  string project = 2;                   // "" = global; else a project id or name (counts are that project's)
+}
+message GetActiveBundleResponse {
+  string bundle_hash = 1;               // NOT_FOUND when nothing applied yet
+  uint32 schema_version = 2;
+  string engine_id = 3;                 // "cedar@4.14.0"
+  PrincipalRef applied_by = 4;
+  google.protobuf.Timestamp applied_time = 5;
+  string apply_id = 6;
+  BundleSource source = 7;              // only when include_source
+  uint32 project_count = 8;             // with `project`: 1, or 0 if the bundle lacks it
+  uint32 agent_count = 9;
+  uint32 tool_server_count = 10;
+}
+
+// One rule of a stored bundle (design/01 full rule id); used by `explain_denial` (design/09).
+message GetRuleRequest {
+  string bundle_hash = 1;               // any stored bundle, not only the active one
+  string rule_id = 2;                   // "<project>/<agents|rulesets>/<file>#<id>"
+  string project = 3;                   // "" = global; else a project id or name, which must be the rule's
+}
+message GetRuleResponse {
+  string rule_id = 1;
+  string outcome = 2;                   // "allow" | "ask" | "deny"
+  string reason = 3;                    // reason slug ("" for allow)
+  string description = 4;
+  string source_file = 5;               // repo-relative path inside the bundle
+  uint32 source_line = 6;
+  string bundle_hash = 7;
+}
+
+// Agent card (design/16 §2.1; field meanings there). Every string is operator-authored policy text or IR data.
+// `fort explain agent -o json` and the operator MCP tool `explain_agent` emit the proto3 JSON mapping of AgentCard (R77).
+message ExplainAgentRequest { string agent_id = 1; }
+message ExplainAgentResponse {
+  AgentCard card = 1;
+  string text = 2;                      // render_text(card, 100)
+  google.protobuf.Timestamp generated_time = 3;
+}
+enum CardOutcome { CARD_OUTCOME_UNSPECIFIED = 0; CARD_OUTCOME_ALLOW = 1; CARD_OUTCOME_ASK = 2; CARD_OUTCOME_DENY = 3; }
+enum ToolSummary {
+  TOOL_SUMMARY_UNSPECIFIED = 0; TOOL_SUMMARY_ALWAYS_ALLOWED = 1; TOOL_SUMMARY_ALWAYS_NEEDS_APPROVAL = 2;
+  TOOL_SUMMARY_ALWAYS_DENIED = 3; TOOL_SUMMARY_CONDITIONAL = 4; TOOL_SUMMARY_NEVER_ALLOWED = 5;
+}
+message CardCondition { string path = 1; string phrase = 2; }
+message CardAsk { google.protobuf.Duration expiry = 1; bool run_grant_allowed = 2; string step_up = 3 /* "ANY" | "OIDC" */; string summary = 4;
+                  uint32 required_approvals = 5; /* ask.quorum, 1..=5 (design/03 §3.15), raised to the install's approvals.required_approvals by ExplainAgent; added by M23d */ }
+message CardOutcomeLine {
+  CardOutcome outcome = 1; string rule_id = 2; string reason = 3;
+  repeated CardCondition conditions = 4;          // ANDed; empty = always
+  CardAsk ask = 5;                                // set iff outcome = ASK
+}
+message CardTool {
+  string tool = 1; bool destructive = 2; ToolSummary summary = 3;
+  repeated CardOutcomeLine lines = 4;             // POL-008 precedence order
+  CardOutcome otherwise = 5;                      // UNSPECIFIED when a condition-free allow/ask covers every call
+}
+message CardServer {
+  string server = 1; string description = 2; repeated string extra_methods = 3;
+  repeated CardTool tools = 4;                    // every declared tool (TRU-002)
+  CardOutcome undeclared_tools = 5;               // always DENY
+}
+message CardEgress {
+  string name = 1; string host = 2; repeated uint32 ports = 3; repeated string allowed_ips = 4;
+  string access = 5; repeated string rules = 6; repeated string binaries = 7;
+}
+message AgentCard {
+  uint32 card_version = 1;                        // 1
+  string agent = 2;                               // "<project>/<agent>"
+  string description = 3;
+  string bundle_hash = 4;
+  string ir_hash = 5;
+  string default_posture = 6;                     // "DENY"
+  repeated string providers = 7;
+  repeated CardServer servers = 8;
+  repeated CardEgress egress = 9;
+  repeated CardEgress tcp_egress = 10;            // O9: listed separately
+  repeated string rule_ids = 11;
+}
+
+message ApplyBundleRequest {
+  BundleSource bundle = 1;
+  // Optimistic concurrency. Required: "" means "no bundle applied yet".
+  string expected_active_bundle_hash = 2;
+  bool dry_run = 3;                     // authorise + diff, no effect
+  string request_id = 4;                // UUIDv4; replay within 24 h (API-007)
+  // Confirms that this apply may remove projects (API-012). Without it, an apply whose diff
+  // removes a project is FAILED_PRECONDITION `project_removal_not_confirmed`; a dry run is
+  // never refused for it. Part of the request's identity for replay (API-007).
+  bool allow_removals = 5;
+  // A completed APPLY step-up challenge of this caller (BeginApplyStepUp), or a PREAPPROVE one
+  // for a service account. Needed when the diff widens (API-013); not part of the
+  // request's identity for replay (API-007).
+  string step_up_challenge_id = 6;
+}
+message ApplyBundleResponse {
+  string apply_id = 1;                  // "" for dry_run and noop
+  string bundle_hash = 2;
+  string previous_bundle_hash = 3;
+  BundleDiff diff = 4;
+  bool noop = 5;                        // bundle identical to active
+  repeated Diagnostic diagnostics = 6;  // warnings
+}
+
+// ---- Apply step-up (O1, AUTH-019, design/03 §3.18) ----
+
+enum ApplyStepUpPurpose {
+  APPLY_STEP_UP_PURPOSE_UNSPECIFIED = 0;
+  APPLY_STEP_UP_PURPOSE_APPLY = 1;       // a human proves this apply, for their own ApplyBundle
+  APPLY_STEP_UP_PURPOSE_PREAPPROVE = 2;  // a human approves this bundle on this active bundle for a CI service account
+}
+
+message BeginApplyStepUpRequest {
+  BundleSource bundle = 1;
+  // As ApplyBundle: "" means "no bundle applied yet"; a different active bundle is ABORTED.
+  string expected_active_bundle_hash = 2;
+  ApplyStepUpPurpose purpose = 3;
+  // The human who will confirm when the caller is not that human (M08h5). "" means the caller.
+  // A service account or break-glass caller names a local person by login, with purpose
+  // PREAPPROVE (FAILED_PRECONDITION approver_needs_preapprove otherwise); an OIDC user naming
+  // one is FAILED_PRECONDITION approver_unsupported, and an approver that is not a valid local
+  // person is FAILED_PRECONDITION approver_invalid. The response's verification_uri_complete is
+  // the console page they open.
+  string approver = 4;
+}
+
+// One widening of the diff the human is asked to confirm.
+message ApplyStepUpWidening {
+  string d_code = 1;
+  string scope = 2;     // the project, or ""
+  string subject = 3;   // the agent, or "agent#rule"
+  string detail = 4;
+}
+
+// What the human confirms: the server's own snapshot, never the request's.
+message ApplyStepUpSummary {
+  string bundle_hash = 1;
+  string base_bundle_hash = 2;         // "" when nothing is applied yet
+  string base_ir_hash = 3;
+  string new_ir_hash = 4;
+  repeated ApplyStepUpWidening widenings = 5;
+  repeated string requirements = 6;    // permission@scope pairs the apply needs
+}
+
+message BeginApplyStepUpResponse {
+  string challenge_id = 1;
+  string verification_uri = 2;
+  string verification_uri_complete = 3;
+  string user_code = 4;
+  google.protobuf.Timestamp expires_time = 5;
+  google.protobuf.Duration poll_interval = 6;
+  ApplyStepUpSummary summary = 7;
+}
+
+message GetApplyStepUpRequest {
+  string challenge_id = 1;
+  google.protobuf.Duration wait = 2;   // long-poll; capped at 25 s
+}
+message GetApplyStepUpResponse {
+  string challenge_id = 1;
+  ChallengeState state = 2;
+  string failure = 3;                  // snake_case StepUpFailure when FAILED
+  google.protobuf.Timestamp expires_time = 4;
+  google.protobuf.Timestamp valid_until = 5;   // when COMPLETED: until when the proof may be used
+  ApplyStepUpPurpose purpose = 6;
+}
+message CancelApplyStepUpRequest { string challenge_id = 1; }
+message CancelApplyStepUpResponse { ChallengeState state = 1; }

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO approval_decisions (id, org_id, approval_id, decided_by, principal_id, via,\n           step_up_ref, decision, grant_scope, comment, decided_at, policy_apply_id, local_credential_epoch, seq)\n         VALUES (?1, ?11, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?12, ?13,\n           (SELECT 1 + COALESCE(MAX(seq), 0) FROM approval_decisions WHERE approval_id = ?2))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 13
+    },
+    "nullable": []
+  },
+  "hash": "a56ef9abd2b679828589e95453eb78c0c5091e6fb846b60d040f21ea718bd8f8"
+}

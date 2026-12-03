@@ -1,0 +1,60 @@
+// proto/fort/v1/project_service.proto
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/options.proto";
+import "google/protobuf/timestamp.proto";
+
+service ProjectService {
+  // An empty project before its first apply, so providers and tool secrets can be registered
+  // for it first (design/06 §3.13; M24a). The first apply that declares it adopts it.
+  rpc CreateProject(CreateProjectRequest) returns (CreateProjectResponse) {
+    option (permission) = "projects:create";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc ListProjects(ListProjectsRequest) returns (ListProjectsResponse) {
+    option (permission) = "projects:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST };
+  }
+  rpc GetProject(GetProjectRequest) returns (GetProjectResponse) {
+    option (permission) = "projects:read";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT, field: "project" };
+  }
+}
+
+enum ProjectState {
+  PROJECT_STATE_UNSPECIFIED = 0;
+  PROJECT_STATE_PENDING = 1;    // workspace not ensured yet
+  PROJECT_STATE_READY = 2;
+  PROJECT_STATE_DELETING = 3;
+  PROJECT_STATE_DELETED = 4;
+}
+
+message Project {
+  string id = 1;
+  string name = 2;
+  string workspace = 3;         // OpenShell workspace name
+  ProjectState state = 4;
+  string state_reason = 5;
+  uint32 agent_count = 6;
+  uint32 tool_server_count = 7;
+  google.protobuf.Timestamp created_time = 8;
+}
+
+message ListProjectsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+  bool include_deleted = 3;
+}
+message ListProjectsResponse {        // ordered by name
+  repeated Project projects = 1;
+  string next_page_token = 2;
+}
+message GetProjectRequest { string project = 1; }
+message GetProjectResponse { Project project = 1; }
+
+message CreateProjectRequest {
+  string name = 1;                      // ^[a-z][a-z0-9-]{0,18}$; `fort-probe` and any `fort-` name are refused
+  string request_id = 2;                // idempotency key, 24 h (API-007)
+}
+message CreateProjectResponse { Project project = 1; }   // state PENDING until the reconciler ensures the workspace

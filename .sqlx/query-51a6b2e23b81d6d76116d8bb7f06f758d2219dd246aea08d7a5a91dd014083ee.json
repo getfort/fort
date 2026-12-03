@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM api_requests\n             WHERE org_id = ?1 AND request_id = ?2 AND method = ?3 AND fingerprint = ?4\n               AND key_id = ?5 AND result_json = ?6",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "51a6b2e23b81d6d76116d8bb7f06f758d2219dd246aea08d7a5a91dd014083ee"
+}

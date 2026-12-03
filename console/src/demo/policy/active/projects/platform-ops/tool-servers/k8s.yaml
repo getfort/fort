@@ -1,0 +1,15 @@
+kind: ToolServer
+name: k8s
+description: Read nodes and pods, scale deployments
+image: registry.acme.example/tools/k8s-tools@sha256:6e0b3f9d2c7a15486e0b3f9d2c7a15486e0b3f9d2c7a15486e0b3f9d2c7a1548
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+credentials:
+  - { secret: prod-kube-token, env: KUBE_TOKEN }
+backends:
+  - { host: k8s-api.prod.internal.acme.example, ports: [6443] }
+tools:
+  - { name: get_nodes }
+  - { name: get_pods }
+  - { name: scale_deployment, destructive: true }
+  - { name: drain_node, destructive: true }

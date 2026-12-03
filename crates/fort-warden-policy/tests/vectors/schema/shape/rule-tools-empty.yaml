@@ -1,0 +1,7 @@
+# file: projects/p/rulesets/r.yaml
+# expect: E0202
+kind: Ruleset
+name: r
+server: s
+rules:
+  - { id: r1, tools: [], outcome: allow }

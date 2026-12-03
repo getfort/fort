@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE apply_step_ups SET state = ?1, evidence_json = ?2, completed_at = ?3,\n               valid_until = ?4 WHERE id = ?5 AND state = 'waiting'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "a0b24a4cf1dbea1833472ce90ad7e68a5519cfc3cdd2a682b30f581ff92b99d3"
+}

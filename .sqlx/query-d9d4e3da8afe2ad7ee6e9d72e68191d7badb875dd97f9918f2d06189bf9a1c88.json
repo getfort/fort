@@ -1,0 +1,266 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT t.id, t.org_id, t.project_id, p.name AS project_name, t.name, t.image_digest,\n               t.spec_json, t.spec_version, t.spec_hash, t.desired, t.rev, t.container_id,\n               t.status, t.status_reason, t.restarts, t.relay_token_nonce, t.relay_token_ct,\n               t.relay_token_kek_id, t.created_at, t.updated_at, t.deleted_at\n             FROM tool_servers t JOIN projects p ON p.id = t.project_id\n             WHERE t.org_id = ?1 AND (?2 IS NULL OR t.project_id = ?2)\n               AND (?3 OR t.deleted_at IS NULL)\n               AND (?4 IS NULL OR (p.name, t.name, t.id) > (?4, ?5, ?6))\n             ORDER BY p.name, t.name, t.id LIMIT ?7",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "project_id",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "project_id"
+          }
+        }
+      },
+      {
+        "name": "project_name",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "image_digest",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "image_digest"
+          }
+        }
+      },
+      {
+        "name": "spec_json",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "spec_json"
+          }
+        }
+      },
+      {
+        "name": "spec_version",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "spec_version"
+          }
+        }
+      },
+      {
+        "name": "spec_hash",
+        "ordinal": 8,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "spec_hash"
+          }
+        }
+      },
+      {
+        "name": "desired",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "desired"
+          }
+        }
+      },
+      {
+        "name": "rev",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "rev"
+          }
+        }
+      },
+      {
+        "name": "container_id",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "container_id"
+          }
+        }
+      },
+      {
+        "name": "status",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "name": "status_reason",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "status_reason"
+          }
+        }
+      },
+      {
+        "name": "restarts",
+        "ordinal": 14,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "restarts"
+          }
+        }
+      },
+      {
+        "name": "relay_token_nonce",
+        "ordinal": 15,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "relay_token_nonce"
+          }
+        }
+      },
+      {
+        "name": "relay_token_ct",
+        "ordinal": 16,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "relay_token_ct"
+          }
+        }
+      },
+      {
+        "name": "relay_token_kek_id",
+        "ordinal": 17,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "relay_token_kek_id"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 18,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "updated_at",
+        "ordinal": 19,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "name": "deleted_at",
+        "ordinal": 20,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "deleted_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "d9d4e3da8afe2ad7ee6e9d72e68191d7badb875dd97f9918f2d06189bf9a1c88"
+}

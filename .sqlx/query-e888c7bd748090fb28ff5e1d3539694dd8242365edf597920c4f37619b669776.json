@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE agents SET widening_apply_id = ?1 WHERE id = ?2 AND widening_apply_id IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "e888c7bd748090fb28ff5e1d3539694dd8242365edf597920c4f37619b669776"
+}

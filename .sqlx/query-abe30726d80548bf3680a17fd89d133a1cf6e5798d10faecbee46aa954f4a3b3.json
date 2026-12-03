@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE streams SET head_seq = ?2, head_hash = ?3, head_ts_ms = ?4 WHERE stream_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "abe30726d80548bf3680a17fd89d133a1cf6e5798d10faecbee46aa954f4a3b3"
+}

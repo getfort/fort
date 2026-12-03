@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE agents SET restart_request_json = ?1 WHERE id = ?2 AND deleted_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "743a7ea81992a9cf23076137bc3d45ddf32006ee218861d30cb6fa31690e5052"
+}

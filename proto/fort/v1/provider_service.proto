@@ -1,0 +1,110 @@
+// proto/fort/v1/provider_service.proto       (behaviour and message fields: design/08 §2.3)
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/options.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+service ProviderService {
+  rpc ListProviders(ListProvidersRequest) returns (ListProvidersResponse) {
+    option (permission) = "providers:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project" };
+  }
+  rpc GetProvider(GetProviderRequest) returns (GetProviderResponse) {
+    option (permission) = "providers:read";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT, field: "project" };
+  }
+  // First message MUST be `header`; then `secret` parts; then half-close (limits: design/08 §2.3).
+  // A second `header` is INVALID_ARGUMENT (the scope is checked on the first only).
+  rpc RegisterProvider(stream RegisterProviderRequest) returns (RegisterProviderResponse) {
+    option (permission) = "providers:manage";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT, field: "header.project" };
+  }
+  // First message MUST be `header`; then `secret` parts; then half-close.
+  // A second `header` is INVALID_ARGUMENT (the scope is checked on the first only).
+  rpc RotateProvider(stream RotateProviderRequest) returns (RotateProviderResponse) {
+    option (permission) = "providers:manage";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT, field: "header.project" };
+  }
+  rpc DeleteProvider(DeleteProviderRequest) returns (DeleteProviderResponse) {
+    option (permission) = "providers:manage";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT, field: "project" };
+  }
+}
+
+enum ProviderKind {
+  PROVIDER_KIND_UNSPECIFIED = 0;
+  PROVIDER_KIND_ANTHROPIC = 1;
+  PROVIDER_KIND_OPENAI = 2;
+  PROVIDER_KIND_OPENAI_COMPATIBLE = 3;
+  PROVIDER_KIND_BEDROCK = 4;
+  PROVIDER_KIND_VERTEX = 5;
+  PROVIDER_KIND_AZURE_OPENAI = 6;
+}
+enum CredentialMode {
+  CREDENTIAL_MODE_UNSPECIFIED = 0;
+  CREDENTIAL_MODE_API_KEY = 1;
+  CREDENTIAL_MODE_NONE = 2;
+  CREDENTIAL_MODE_AWS_ASSUME_ROLE = 3;
+  CREDENTIAL_MODE_AWS_ASSUME_ROLE_SOURCE_KEYS = 4;
+  CREDENTIAL_MODE_AWS_STATIC_KEYS = 5;
+  CREDENTIAL_MODE_GCP_SERVICE_ACCOUNT = 6;
+}
+enum SecretField {
+  SECRET_FIELD_UNSPECIFIED = 0;
+  SECRET_FIELD_API_KEY = 1;
+  SECRET_FIELD_AWS_ACCESS_KEY_ID = 2;
+  SECRET_FIELD_AWS_SECRET_ACCESS_KEY = 3;
+  SECRET_FIELD_AWS_SESSION_TOKEN = 4;
+  SECRET_FIELD_GCP_PRIVATE_KEY = 5;
+}
+enum RotationKind {
+  ROTATION_KIND_UNSPECIFIED = 0;
+  ROTATION_KIND_STATIC_UPDATE = 1;
+  ROTATION_KIND_REFRESH_ROTATE = 2;
+  ROTATION_KIND_REFRESH_RECONFIGURE = 3;
+}
+
+message RegisterProviderRequest { oneof msg { RegisterHeader header = 1; SecretPart secret = 2; } }
+message RegisterHeader {
+  string project = 1; string name = 2; ProviderKind kind = 3; CredentialMode mode = 4;
+  google.protobuf.Struct params = 5;     // ProviderParams JSON (deny unknown fields server-side)
+  string request_id = 6;                 // client UUIDv4; idempotency for 24 h
+}
+message SecretPart { SecretField field = 1; bytes chunk = 2; }   // chunks of one field are concatenated in order
+message RegisterProviderResponse { Provider provider = 1; }
+
+message RotateProviderRequest { oneof msg { RotateHeader header = 1; SecretPart secret = 2; } }
+message RotateHeader { string project = 1; string name = 2; google.protobuf.Struct params = 3; /* only role_arn, external_id, session_name, client_email may change */ string request_id = 4; }
+message SandboxRotationOutcome {
+  string agent = 1;
+  string sandbox_id = 2;
+  string state = 3;                      // ready | pending | failed | withheld | timed_out
+}
+message RotateProviderResponse {
+  Provider provider = 1;
+  RotationKind kind = 2;
+  repeated SandboxRotationOutcome sandboxes = 3;
+  repeated string restarted_agents = 4;  // REFRESH_RECONFIGURE only
+}
+
+message Provider {
+  string id = 1; string project = 2; string name = 3; ProviderKind kind = 4; CredentialMode mode = 5;
+  google.protobuf.Struct params = 6;     // non-secret
+  string profile_id = 7; string profile_sha256 = 8; uint32 template_version = 9;
+  repeated string credential_env = 10;   // names only
+  repeated string config_env = 11;       // names only
+  string status = 12;                    // registering | ready | degraded | orphaned | deleting
+  string recovery = 13;                  // OpenShell refresh recovery action when degraded: retry|reauthorize|fix_configuration|investigate
+  google.protobuf.Timestamp credential_expires_at = 14;   // refresh-managed kinds
+  repeated string referenced_by = 15;    // "<project>/<agent>" in the active bundle
+  google.protobuf.Timestamp created_at = 16; string created_by = 17;
+  google.protobuf.Timestamp rotated_at = 18; string rotated_by = 19;
+}
+message ListProvidersRequest { string project = 1; uint32 page_size = 2; /* default 100, max 500 */ string page_token = 3; }
+message ListProvidersResponse { repeated Provider providers = 1; string next_page_token = 2; }
+message GetProviderRequest { string project = 1; string name = 2; }
+message GetProviderResponse { Provider provider = 1; }
+message DeleteProviderRequest { string project = 1; string name = 2; string request_id = 3; }
+message DeleteProviderResponse {}

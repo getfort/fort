@@ -1,0 +1,42 @@
+---
+source: crates/fort-warden-policy/src/card/card_tests.rs
+expression: "texts(&vector_ir(\"example-b\"))"
+---
+Agent support/support-triage
+Generated from the applied policy (bundle b0b0b0b0…, IR 5e064a08…). Not hand-written.
+Default: anything not listed below is DENIED.
+
+Model providers
+  openai
+
+Tools on server "tickets"
+  add_comment
+    NEEDS APPROVAL  when visibility is public
+                    (reason public_reply_requires_review;
+                    rule support/agents/support-triage#public-replies-ask)
+                    approval expires after 2h; one approval allows one call;
+                    approval by Slack button or browser sign-in
+    ALLOWED         when visibility is internal and body does not match the regular expression
+                    "(?is).*(password|api[_-]?key|BEGIN [A-Z ]*PRIVATE KEY).*"
+                    (rule support/agents/support-triage#internal-notes)
+    otherwise       DENIED (no_matching_rule)
+  close_ticket (destructive), delete_ticket (destructive)
+    DENIED          always
+                    (reason ticket_lifecycle_is_human_only;
+                    rule support/agents/support-triage#lifecycle-is-human)
+    otherwise       DENIED (no_matching_rule)
+  get_ticket, search_tickets
+    ALLOWED         always   (rule support/agents/support-triage#read)
+  set_priority
+    ALLOWED         when priority is one of: high, low, normal and every item of tags matches the
+                    pattern "triage-*"
+                    (rule support/agents/support-triage#triage-priority)
+    otherwise       DENIED (no_matching_rule)
+  Other MCP methods: only the defaults (initialize, notifications/initialized,
+    notifications/cancelled, tools/list, ping)
+  Tools not declared by "tickets" are denied.
+
+Network
+  No direct network access besides its tool servers and model providers.
+
+Anything not listed above is denied.

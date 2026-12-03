@@ -1,0 +1,13 @@
+# The smoke suite's one agent: the pinned default image, the harness's fake model server as
+# its provider (registered by the suite before the apply), and no other network access.
+kind: Agent
+name: smoke-agent
+description: M18a smoke fixture (policy v2)
+image: nvcr.io/nvidia/base/ubuntu@sha256:7e0f726d635d440d28a7f18e6498d3bdb76c7038bd4c90a090c21eb7c9f40686
+command: ["/bin/sleep", "infinity"]
+binaries: ["/bin/sleep"]
+env: {}
+resources: { cpus: 0.5, memory_mb: 384 }
+restart: always
+providers: [fake-model]
+egress: []

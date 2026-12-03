@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT first_seq, head_seq FROM streams WHERE stream_id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "first_seq",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "first_seq"
+          }
+        }
+      },
+      {
+        "name": "head_seq",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "head_seq"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "0b111e8e9abb5d1d2d1bd262b2c63f327f93f25f1c6bbf8fed5f7bd3f54ba107"
+}

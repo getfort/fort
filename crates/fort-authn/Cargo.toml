@@ -1,0 +1,38 @@
+[package]
+name = "fort-authn"
+description = "Human authentication: OIDC device flow, step-up, JWT validation, local tokens and the CLI credential cache"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+fort-config.workspace = true
+fort-store.workspace = true
+fort-proto.workspace = true
+argon2.workspace = true
+async-trait.workspace = true
+hmac.workspace = true
+jsonwebtoken.workspace = true
+openidconnect.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tokio-util.workspace = true
+toml.workspace = true
+tracing.workspace = true
+ulid.workspace = true
+unicode-normalization.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+fort-testkit.workspace = true
+tracing-subscriber.workspace = true

@@ -1,0 +1,13 @@
+# A normal dependency two hops away: both the intermediary and its dependent ship
+# `test-support`; the finding names the whole path (TLH-014).
+expect = [
+    "TLH-014: fort-api's production build enables fort-toolhost's `test-support` feature (fort-api -> fort-reconciler -> fort-toolhost); only [dev-dependencies] may (TLH-014)",
+    "TLH-014: fort-reconciler's production build enables fort-toolhost's `test-support` feature (fort-reconciler -> fort-toolhost); only [dev-dependencies] may (TLH-014)",
+]
+
+[crates.fort-toolhost]
+manifest = "[features]\ntest-support = []"
+[crates.fort-reconciler]
+manifest = "[dependencies]\nfort-toolhost = { workspace = true, features = [\"test-support\"] }"
+[crates.fort-api]
+manifest = "[dependencies]\nfort-reconciler.workspace = true"

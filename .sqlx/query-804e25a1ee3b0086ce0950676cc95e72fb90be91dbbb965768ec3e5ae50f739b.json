@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE api_requests SET result_json = ?3 WHERE org_id = ?1 AND request_id = ?2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "804e25a1ee3b0086ce0950676cc95e72fb90be91dbbb965768ec3e5ae50f739b"
+}

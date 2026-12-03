@@ -1,0 +1,19 @@
+Unicode Character Database: CaseFolding.txt
+Copyright © 2025 Unicode®, Inc.
+
+CaseFolding.txt is copied unmodified from the Unicode Character Database,
+version 17.0.0:
+https://www.unicode.org/Public/17.0.0/ucd/CaseFolding.txt
+SHA-256: ff8d8fefbf123574205085d6714c36149eb946d717a0c585c27f0f4ef58c4183
+
+It is licensed under the Unicode License v3 (SPDX Unicode-3.0); the licence
+text, copied unmodified from https://www.unicode.org/license.txt, is in
+LICENSE next to this file.
+
+Only crates/fort-warden-inspect/src/json_fold_tests.rs reads it, through
+include_str!, to check the strict JSON parser's key folding (design/02 §5.2).
+No product code reads it. That test also checks the SHA-256 above and that the
+version matches the toolchain's char::UNICODE_VERSION.
+To update: download the CaseFolding.txt of the toolchain's Unicode version,
+replace the file, update the version, URL and SHA-256 above, and run
+cargo nextest run -p fort-warden-inspect fold.

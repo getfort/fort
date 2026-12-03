@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE tool_servers SET spec_json = ?1, spec_version = ?2, spec_hash = ?3\n                 WHERE id = ?4 AND desired = 'present' AND deleted_at IS NULL\n                   AND (spec_json <> ?1 OR spec_version <> ?2 OR spec_hash <> ?3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "45a91b2214ee77779e4b86bed39ef3cef2ac8185f6fa90db0adb0ee51bd372a2"
+}

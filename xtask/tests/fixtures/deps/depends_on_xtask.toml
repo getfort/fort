@@ -1,0 +1,5 @@
+expect = ["ARC-017: fort-api may not depend on xtask (repository tooling is not a product dependency)"]
+
+[crates.xtask]
+[crates.fort-api]
+manifest = "[dependencies]\nxtask.workspace = true"

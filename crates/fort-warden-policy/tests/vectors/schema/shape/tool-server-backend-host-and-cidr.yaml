@@ -1,0 +1,9 @@
+# file: projects/p/tool-servers/s.yaml
+# expect: E0204
+kind: ToolServer
+name: s
+image: ghcr.io/acme/s@sha256:1111111111111111111111111111111111111111111111111111111111111111
+backends:
+  - { host: k8s.example.com, cidr: 10.0.0.0/8 }
+tools:
+  - name: t

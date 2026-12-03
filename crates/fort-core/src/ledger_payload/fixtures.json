@@ -1,0 +1,1304 @@
+[
+ {
+  "kind": "tool_call_decided",
+  "payload": {
+   "decision_id": "01JB2K70000000000000000001",
+   "request_id": "5b0c6c1e",
+   "sandbox_id": "sbx-7f3a",
+   "deployment_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "http_method": "POST",
+   "server": {
+    "scheme": "http",
+    "host": "host.openshell.internal",
+    "port": 7450,
+    "path": "/tools/ops/mcp"
+   },
+   "transport": "post",
+   "mcp_revision": "2025-11-25",
+   "batch": false,
+   "items": [
+    {
+     "index": 0,
+     "kind": "call",
+     "method": "tools/call",
+     "tool": "delete_namespace",
+     "call": {
+      "server": {
+       "scheme": "http",
+       "host": "host.openshell.internal",
+       "port": 7450,
+       "path": "/tools/ops/mcp"
+      },
+      "tool": "delete_namespace",
+      "arguments": {
+       "namespace": "prod",
+       "n": 1.5
+      }
+     },
+     "call_bytes": 156,
+     "call_omitted": "too_large",
+     "call_hash": "9999999999999999999999999999999999999999999999999999999999999999",
+     "grant_hash": "8888888888888888888888888888888888888888888888888888888888888888",
+     "verdict": "deny",
+     "reason_code": "arc_deny_no_delete",
+     "rule_ids": [
+      "ops/agents/sre#deny-delete"
+     ],
+     "approval_id": "01JB2K70000000000000000002",
+     "grant_id": "01JB2K70000000000000000003"
+    }
+   ],
+   "latency_us": 840,
+   "grant_consumed_without_allow": true
+  }
+ },
+ {
+  "kind": "mcp_decided",
+  "payload": {
+   "decision_id": "01JB2K70000000000000000001",
+   "request_id": "5b0c6c1e",
+   "sandbox_id": "sbx-7f3a",
+   "deployment_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "http_method": "POST",
+   "server": {
+    "scheme": "http",
+    "host": "host.openshell.internal",
+    "port": 7450,
+    "path": "/tools/ops/mcp"
+   },
+   "transport": "get_stream",
+   "mcp_revision": "2025-11-25",
+   "batch": false,
+   "items": [],
+   "latency_us": 840,
+   "grant_consumed_without_allow": true
+  }
+ },
+ {
+  "kind": "gate_overload",
+  "payload": {
+   "window_ms": 10000,
+   "counts_by_code": {
+    "arc_fail_overloaded": 3
+   }
+  }
+ },
+ {
+  "kind": "approval_opened",
+  "payload": {
+   "approval_id": "01JB2K70000000000000000002",
+   "generation": 3,
+   "tool": "delete_namespace",
+   "server": {
+    "scheme": "http",
+    "host": "host.openshell.internal",
+    "port": 7450,
+    "path": "/tools/ops/mcp"
+   },
+   "expires_at": "2026-10-22T09:00:05.250Z",
+   "required_approvals": 1
+  }
+ },
+ {
+  "kind": "step_up_started",
+  "payload": {
+   "approval_id": "01JB2K70000000000000000002",
+   "challenge_id": "01JB2K70000000000000000004",
+   "requested": "approve",
+   "widen_scope": "run",
+   "method": "oidc_device",
+   "expires_at": "2026-10-22T09:00:05.250Z"
+  }
+ },
+ {
+  "kind": "step_up_failed",
+  "payload": {
+   "approval_id": "01JB2K70000000000000000002",
+   "challenge_id": "01JB2K70000000000000000004",
+   "cause": "cancelled"
+  }
+ },
+ {
+  "kind": "approval_decided",
+  "payload": {
+   "approval_id": "01JB2K70000000000000000002",
+   "decision": "approve",
+   "scope": "once",
+   "grant_id": "01JB2K70000000000000000003",
+   "grant_expires_at": "2026-10-22T09:00:05.250Z",
+   "comment": "ok",
+   "step_up": {
+    "method": "oidc_device",
+    "challenge_id": "01JB2K70000000000000000004",
+    "idp_iss": "https://idp.example",
+    "auth_time": "2026-10-22T09:00:05.250Z",
+    "slack_user_id": "U123"
+   }
+  }
+ },
+ {
+  "kind": "approval_decision_recorded",
+  "payload": {
+   "approval_id": "01JB2K70000000000000000002",
+   "decision": "approve",
+   "scope": "once",
+   "required_approvals": 2,
+   "comment": "ok",
+   "step_up": {
+    "method": "oidc_device",
+    "challenge_id": "01JB2K70000000000000000004",
+    "idp_iss": "https://idp.example",
+    "auth_time": "2026-10-22T09:00:05.250Z",
+    "slack_user_id": "U123"
+   }
+  }
+ },
+ {
+  "kind": "approval_decision_voided",
+  "payload": {
+   "approval_id": "01JB2K70000000000000000002",
+   "principal_id": "01JB2K70000000000000000008",
+   "reason": "policy_changed"
+  }
+ },
+ {
+  "kind": "approval_expired",
+  "payload": {
+   "approval_id": "01JB2K70000000000000000002",
+   "expired_at": "2026-10-22T09:00:05.250Z"
+  }
+ },
+ {
+  "kind": "approval_refused",
+  "payload": {
+   "approval_id": "01JB2K70000000000000000002",
+   "cause": "policy_changed"
+  }
+ },
+ {
+  "kind": "grant_created",
+  "payload": {
+   "grant_id": "01JB2K70000000000000000003",
+   "approval_id": "01JB2K70000000000000000002",
+   "scope": "run",
+   "max_uses": 10,
+   "expires_at": "2026-10-22T09:00:05.250Z"
+  }
+ },
+ {
+  "kind": "grant_revoked",
+  "payload": {
+   "grant_id": "01JB2K70000000000000000003",
+   "approval_id": "01JB2K70000000000000000002",
+   "cause": "superseded"
+  }
+ },
+ {
+  "kind": "grant_expired",
+  "payload": {
+   "grant_id": "01JB2K70000000000000000003",
+   "approval_id": "01JB2K70000000000000000002"
+  }
+ },
+ {
+  "kind": "stop_applied",
+  "payload": {
+   "stop_id": "01JB2K70000000000000000005",
+   "scope": "all",
+   "target": "*",
+   "reason": "incident 42",
+   "via": "slack"
+  }
+ },
+ {
+  "kind": "stop_released",
+  "payload": {
+   "stop_id": "01JB2K70000000000000000005",
+   "scope": "agent",
+   "target": "01JB2K70000000000000000006",
+   "via": "cli",
+   "reason": "incident closed"
+  }
+ },
+ {
+  "kind": "tool_call_result",
+  "payload": {
+   "decision_id": "01JB2K70000000000000000001",
+   "server": "ops",
+   "method": "tools/call",
+   "status": 200,
+   "duration_ms": 12,
+   "req_bytes": 156,
+   "resp_bytes": 900,
+   "rev": 2
+  }
+ },
+ {
+  "kind": "agent_desired",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "apply_id": "01JB2K70000000000000000007",
+   "change": "changed",
+   "sections": [
+    "network",
+    "rules"
+   ]
+  }
+ },
+ {
+  "kind": "deploy_requested",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_name": "aabc",
+   "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  }
+ },
+ {
+  "kind": "runtime_write_requested",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "write": "stop",
+   "target": "sbx-7f3a",
+   "cause": "stop_switch"
+  }
+ },
+ {
+  "kind": "deployed",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "sandbox_name": "aabc",
+   "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "policy_version": 1,
+   "policy_hash": "ph1"
+  }
+ },
+ {
+  "kind": "deploy_failed",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "error_code": "unavailable",
+   "detail": "gateway down"
+  }
+ },
+ {
+  "kind": "policy_update_requested",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "from_policy_hash": "ph1"
+  }
+ },
+ {
+  "kind": "policy_updated",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "policy_version": 2,
+   "policy_hash": "ph2"
+  }
+ },
+ {
+  "kind": "policy_update_failed",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "attempt": 2,
+   "error_code": "rejected"
+  }
+ },
+ {
+  "kind": "redeploy_requested",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "cause": "image_drift"
+  }
+ },
+ {
+  "kind": "agent_removal_requested",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a"
+  }
+ },
+ {
+  "kind": "sandbox_deleted",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "outcome": "accepted_gone"
+  }
+ },
+ {
+  "kind": "agent_deleted",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+ },
+ {
+  "kind": "agent_restarted",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "sandbox_id": "sbx-7f3a",
+   "restart_count": 2,
+   "exit_code": -9
+  }
+ },
+ {
+  "kind": "agent_crash_loop",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "restart_count": 6,
+   "limit": 5
+  }
+ },
+ {
+  "kind": "sandbox_lost",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "sandbox_id": "sbx-7f3a",
+   "phase": "error",
+   "failure_count": 3
+  }
+ },
+ {
+  "kind": "sandbox_restart_after_gateway",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "sandbox_id": "sbx-7f3a",
+   "cause": "gateway_extension_auth"
+  }
+ },
+ {
+  "kind": "agent_completed",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "sandbox_id": "sbx-7f3a",
+   "exit_code": 0
+  }
+ },
+ {
+  "kind": "agent_stop_requested",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "stop_id": "01JB2K70000000000000000005"
+  }
+ },
+ {
+  "kind": "agent_stopped",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a"
+  }
+ },
+ {
+  "kind": "agent_start_requested",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a"
+  }
+ },
+ {
+  "kind": "stop_violation_corrected",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "observed_phase": "ready"
+  }
+ },
+ {
+  "kind": "runtime_ungoverned_stop",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "cause": "global_policy_active"
+  }
+ },
+ {
+  "kind": "sandbox_adopted",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "sandbox_id": "sbx-7f3a",
+   "sandbox_name": "aabc"
+  }
+ },
+ {
+  "kind": "drift_detected",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "sandbox_id": "sbx-7f3a",
+   "drift": "policy_changed",
+   "expected": "ph1",
+   "observed": "ph9"
+  }
+ },
+ {
+  "kind": "drift_corrected",
+  "payload": {
+   "generation": 3,
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "intent_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "sandbox_id": "sbx-7f3a",
+   "drift": "sandbox_lost",
+   "action": "recreate"
+  }
+ },
+ {
+  "kind": "runtime_sandbox_committed",
+  "payload": {
+   "rpc": "CreateSandbox",
+   "sandbox_id": "sbx-7f3a",
+   "sandbox_name": "aabc",
+   "workspace": "sre",
+   "caller": {
+    "kind": "operator",
+    "fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "mutation_id": "m1",
+   "policy_version": 1,
+   "policy_hash": "ph1",
+   "labels": {
+    "fort.io/agent": "01JB2K70000000000000000006"
+   }
+  }
+ },
+ {
+  "kind": "runtime_sandbox_delete_committed",
+  "payload": {
+   "rpc": "DeleteSandbox",
+   "sandbox_id": "sbx-7f3a",
+   "sandbox_name": "aabc",
+   "workspace": "sre",
+   "caller": {
+    "kind": "operator",
+    "fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "mutation_id": "m2"
+  }
+ },
+ {
+  "kind": "runtime_policy_committed",
+  "payload": {
+   "rpc": "UpdateConfig",
+   "sandbox_id": "sbx-7f3a",
+   "caller": {
+    "kind": "operator",
+    "fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "mutation_id": "m3",
+   "policy_version": 2,
+   "policy_hash": "ph2",
+   "settings_revision": 7
+  }
+ },
+ {
+  "kind": "ocsf",
+  "payload": {
+   "origin": "supervisor",
+   "routing": "record_attribute",
+   "sandbox_id": "sbx-7f3a",
+   "metadata_uid": "8a1e",
+   "class_uid": 4001,
+   "activity_id": 6,
+   "severity_id": 1,
+   "time_ms": 1792659605250,
+   "observed_ms": 1792659605300,
+   "summary": {
+    "status_detail": "middleware_denied:fort-mcp:arc_deny_no_delete",
+    "action": "denied",
+    "disposition": "blocked",
+    "firewall_rule_type": "l7-mcp",
+    "dst_host": "host.openshell.internal",
+    "dst_port": 7450,
+    "http_method": "POST",
+    "url_path": "/tools/ops/mcp",
+    "finding_title": "t",
+    "reason_code_ref": "arc_deny_no_delete",
+    "provider": "anthropic"
+   },
+   "body": "{\"class_uid\":4001,\"x\":1.5}",
+   "body_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+  }
+ },
+ {
+  "kind": "loss",
+  "payload": {
+   "source": "openshell_otlp",
+   "cause": "openshell_reported",
+   "origin": "gateway",
+   "sandbox_id": "sbx-7f3a",
+   "gateway_name": "gw",
+   "dropped": 12,
+   "since_unix_ms": 1792659605250,
+   "sample_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+  }
+ },
+ {
+  "kind": "tool_server_deployed",
+  "payload": {
+   "rev": 2,
+   "name": "ops",
+   "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "container_id": "c1",
+   "spec_hash": "5555555555555555555555555555555555555555555555555555555555555555",
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ },
+ {
+  "kind": "tool_server_restarted",
+  "payload": {
+   "rev": 2,
+   "container_id": "c2",
+   "previous_container_id": "c1",
+   "exit_code": 137,
+   "restarts": 1,
+   "cause": "unhealthy"
+  }
+ },
+ {
+  "kind": "tool_server_unhealthy",
+  "payload": {
+   "rev": 2,
+   "container_id": "c2",
+   "consecutive_failures": 3
+  }
+ },
+ {
+  "kind": "tool_server_failed",
+  "payload": {
+   "rev": 3,
+   "kind": "digest_mismatch"
+  }
+ },
+ {
+  "kind": "tool_server_stopped",
+  "payload": {
+   "container_id": "c2",
+   "cause": "removed_from_bundle"
+  }
+ },
+ {
+  "kind": "tool_secret_set",
+  "payload": {
+   "project_id": "01JB2K70000000000000000P01",
+   "name": "kube-token",
+   "version": 2,
+   "by": "principal:01JB2K70000000000000000008"
+  }
+ },
+ {
+  "kind": "tool_secret_deleted",
+  "payload": {
+   "project_id": "01JB2K70000000000000000P01",
+   "name": "kube-token",
+   "by": "break-glass:0"
+  }
+ },
+ {
+  "kind": "runtime_connected",
+  "payload": {
+   "gateway_version": "0.1.5",
+   "extensions": [
+    "interceptor"
+   ]
+  }
+ },
+ {
+  "kind": "runtime_disconnected",
+  "payload": {
+   "error_code": "unavailable"
+  }
+ },
+ {
+  "kind": "runtime_not_governed",
+  "payload": {
+   "missing": [
+    "fort-audit"
+   ]
+  }
+ },
+ {
+  "kind": "runtime_degraded",
+  "payload": {
+   "reason": "gateway_extension_auth",
+   "since": 1767225600000,
+   "count": 3
+  }
+ },
+ {
+  "kind": "runtime_recovered",
+  "payload": {
+   "reason": "gateway_extension_auth",
+   "since": 1767225600000,
+   "duration_ms": 600000,
+   "confirmed": true
+  }
+ },
+ {
+  "kind": "global_policy_detected",
+  "payload": {
+   "policy_version": 4,
+   "policy_hash": "gp"
+  }
+ },
+ {
+  "kind": "global_policy_cleared",
+  "payload": {}
+ },
+ {
+  "kind": "project_created",
+  "payload": {
+   "project_id": "01JB2K70000000000000000009",
+   "name": "sre"
+  }
+ },
+ {
+  "kind": "project_ready",
+  "payload": {
+   "project_id": "01JB2K70000000000000000009",
+   "name": "sre",
+   "workspace": "sre"
+  }
+ },
+ {
+  "kind": "project_deleted",
+  "payload": {
+   "project_id": "01JB2K70000000000000000009",
+   "name": "sre",
+   "workspace": "sre"
+  }
+ },
+ {
+  "kind": "sandbox_orphaned",
+  "payload": {
+   "sandbox_id": "sbx-9",
+   "sandbox_name": "azz",
+   "labels": {
+    "fort.io/managed-by": "fortd"
+   },
+   "action": "stopped_deleted"
+  }
+ },
+ {
+  "kind": "runtime_write_denied",
+  "payload": {
+   "op_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+   "rpc": "CreateSandbox",
+   "target": "aabc",
+   "grpc_code": "PERMISSION_DENIED"
+  }
+ },
+ {
+  "kind": "runtime_provider_committed",
+  "payload": {
+   "rpc": "CreateProvider",
+   "workspace": "sre",
+   "provider_name": "anthropic",
+   "caller": {
+    "kind": "operator",
+    "fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "mutation_id": "m4"
+  }
+ },
+ {
+  "kind": "runtime_profiles_committed",
+  "payload": {
+   "rpc": "UpdateProviderProfiles",
+   "profile_ids": [
+    "p1",
+    "p2"
+   ],
+   "caller": {
+    "kind": "operator",
+    "fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   }
+  }
+ },
+ {
+  "kind": "runtime_unattributed_commit",
+  "payload": {
+   "rpc": "UpdateConfig",
+   "sandbox_id": "sbx-7f3a"
+  }
+ },
+ {
+  "kind": "runtime_validate_denied",
+  "payload": {
+   "rpc": "UpdateConfig",
+   "caller_kind": "user",
+   "counts_by_reason": {
+    "global_policy_forbidden": 9,
+    "settings_forbidden": 3
+   },
+   "window_ms": 10000
+  }
+ },
+ {
+  "kind": "interceptor_observation_lost",
+  "payload": {
+   "count": 3,
+   "since": "2026-10-22T09:00:05.250Z"
+  }
+ },
+ {
+  "kind": "relay_rejected",
+  "payload": {
+   "reason": "attest_replay",
+   "sandbox_id": "sbx-7f3a",
+   "count": 2
+  }
+ },
+ {
+  "kind": "relay_unavailable",
+  "payload": {
+   "cause": "bind failed"
+  }
+ },
+ {
+  "kind": "purge",
+  "payload": {
+   "purged": {
+    "from_seq": 1,
+    "to_seq": 1000
+   },
+   "cumulative_from_seq": 1,
+   "boundary": {
+    "seq": 1000,
+    "hash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "checkpoint": {
+     "body": {
+      "v": 1,
+      "ledger_id": "01JB2K70000000000000000020",
+      "epoch": 1,
+      "stream_id": "agent:01JB2K70000000000000000006",
+      "seq": 1000,
+      "head_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "ts": "2026-10-22T09:00:05.250Z",
+      "key_id": "ed25519:ffffffffffffffffffffffffffffffff",
+      "prev_checkpoint": {
+       "seq": 500,
+       "digest": "2222222222222222222222222222222222222222222222222222222222222222"
+      }
+     },
+     "signature": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+   },
+   "retention": {
+    "max_age_days": 365
+   },
+   "entries_deleted": 1000,
+   "prior_purge": {
+    "seq": 7
+   },
+   "signature": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "key_id": "ed25519:ffffffffffffffffffffffffffffffff"
+  }
+ },
+ {
+  "kind": "daemon_start",
+  "payload": {
+   "fort_version": "0.1.0",
+   "config_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+   "ledger_schema_version": 1,
+   "state_schema_version": 1,
+   "first_start": true,
+   "previous_stop": {
+    "clean": false,
+    "last_ts": "2026-10-22T09:00:05.250Z",
+    "downtime_ms": 4000
+   },
+   "openshell_version": "0.1.5"
+  }
+ },
+ {
+  "kind": "daemon_stop",
+  "payload": {
+   "cause": "sigterm",
+   "uptime_ms": 86400000,
+   "drained": true
+  }
+ },
+ {
+  "kind": "bundle_applied",
+  "payload": {
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "previous_bundle_hash": "7777777777777777777777777777777777777777777777777777777777777777",
+   "schema_version": 1,
+   "engine_id": "cedar@4.14.0",
+   "diff": {
+    "projects_added": [
+     "sre"
+    ],
+    "projects_removed": [],
+    "agents_added": [
+     "sre/agent"
+    ],
+    "agents_changed": [],
+    "agents_removed": [],
+    "tools_added": [
+     "sre/ops"
+    ],
+    "tools_changed": [],
+    "tools_removed": []
+   },
+   "authorised_by": {
+    "kind": "preapproval",
+    "principal": "01JB2K70000000000000000008",
+    "method": "oidc_device",
+    "idp_iss": "https://idp.example.com",
+    "auth_time": "2026-10-22T09:00:00.000Z",
+    "step_up_ref": "oidc:01JB2K70000000000000000009:0123456789abcdef"
+   }
+  }
+ },
+ {
+  "kind": "bundle_preapproved",
+  "payload": {
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "base_hash": "7777777777777777777777777777777777777777777777777777777777777777",
+   "by": "01JB2K70000000000000000008",
+   "challenger": "principal:01JB2K70000000000000000008",
+   "method": "oidc_device",
+   "idp_iss": "https://idp.example.com",
+   "auth_time": "2026-10-22T09:00:00.000Z",
+   "step_up_ref": "oidc:01JB2K70000000000000000009:0123456789abcdef",
+   "valid_until": "2026-10-23T09:00:00.000Z",
+   "widenings": [
+    {
+     "d_code": "D101",
+     "scope": "sre",
+     "subject": "sre/agent",
+     "detail": "adds an allow rule"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "bundle_recompiled",
+  "payload": {
+   "bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "old_ir_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+   "new_ir_hash": "2222222222222222222222222222222222222222222222222222222222222222",
+   "compiler_version": "fort-warden-policy@0.1.0"
+  }
+ },
+ {
+  "kind": "key_introduced",
+  "payload": {
+   "key_id": "ed25519:ffffffffffffffffffffffffffffffff",
+   "alg": "ed25519",
+   "public_key": "3333333333333333333333333333333333333333333333333333333333333333",
+   "purpose": "checkpoint"
+  }
+ },
+ {
+  "kind": "key_retired",
+  "payload": {
+   "key_id": "ed25519:ffffffffffffffffffffffffffffffff",
+   "successor_key_id": "ed25519:00000000000000000000000000000000"
+  }
+ },
+ {
+  "kind": "ledger_exported",
+  "payload": {
+   "export_id": "01JB2K70000000000000000010",
+   "manifest_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+   "streams": [
+    {
+     "stream_id": "system",
+     "from_seq": 1,
+     "to_seq": 9
+    }
+   ]
+  }
+ },
+ {
+  "kind": "ledger_recovered",
+  "payload": {
+   "previous_epoch": 1,
+   "reason": "chain_tail_invalid",
+   "quarantined_file_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+   "last_known_heads": [
+    {
+     "stream_id": "gateway",
+     "seq": 3,
+     "hash": "6666666666666666666666666666666666666666666666666666666666666666"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "ledger_heads_accepted",
+  "payload": {
+   "suspected_since": "2026-11-11T13:00:00.000Z",
+   "epoch": 1,
+   "heads": [
+    {
+     "stream_id": "system",
+     "seq": 12,
+     "hash": "8888888888888888888888888888888888888888888888888888888888888888"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "ledger_rollback_suspected",
+  "payload": {
+   "streams": [
+    {
+     "stream_id": "tools:01JB2K70000000000000000011",
+     "state_db_seq": 9,
+     "state_db_head": "7777777777777777777777777777777777777777777777777777777777777777",
+     "ledger_db_seq": 4
+    }
+   ]
+  }
+ },
+ {
+  "kind": "clock_anomaly",
+  "payload": {
+   "direction": "backwards",
+   "drift_ms": -90000,
+   "refused_approvals": 2,
+   "revoked_grants": 1
+  }
+ },
+ {
+  "kind": "probe_run",
+  "payload": {
+   "probe_id": "01JB2K70000000000000000012",
+   "bundle_hash": "8888888888888888888888888888888888888888888888888888888888888888",
+   "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "attempts": [
+    {
+     "id": "P05",
+     "from": "sandbox",
+     "target": "10.0.0.1:443",
+     "outcome": "blocked",
+     "evidence": "arc_deny_x"
+    }
+   ],
+   "blocked": 1,
+   "succeeded": 0,
+   "errors": 0,
+   "exit_code": 0,
+   "duration_ms": 31000
+  }
+ },
+ {
+  "kind": "probe_cleanup_failed",
+  "payload": {
+   "probe_ids": [
+    "01JB2K70000000000000000012"
+   ],
+   "error_kind": "runtime_unavailable",
+   "attempt": 2
+  }
+ },
+ {
+  "kind": "identity_changed",
+  "payload": {
+   "change": "principal_created",
+   "by": "system",
+   "principal_id": "01JB2K70000000000000000008",
+   "kind": "human",
+   "oidc_issuer": "https://idp.example",
+   "oidc_subject": "abc",
+   "name": "alice",
+   "display": "Alice",
+   "via": "jit"
+  }
+ },
+ {
+  "kind": "role_changed",
+  "payload": {
+   "change": "binding_added",
+   "by": "principal:01JB2K70000000000000000008",
+   "binding_id": "01JB2K70000000000000000013",
+   "subject": {
+    "kind": "group",
+    "issuer": "https://idp.example",
+    "name": "sre-oncall"
+   },
+   "role": "approver",
+   "scope": "project:01JB2K70000000000000000009"
+  }
+ },
+ {
+  "kind": "break_glass_session",
+  "payload": {
+   "uid": 0,
+   "gid": 0,
+   "pid": 4242,
+   "exe": "/usr/bin/fort"
+  }
+ },
+ {
+  "kind": "auth_config_loaded",
+  "payload": {
+   "issuers": [
+    {
+     "name": "corp",
+     "issuer": "https://idp.example",
+     "client_id": "fort",
+     "audience": "fort",
+     "groups_claim": "groups"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "api_access_denied",
+  "payload": {
+   "principal_id": "01JB2K70000000000000000008",
+   "actor": "principal:01JB2K70000000000000000008",
+   "rpc": "PolicyService.ApplyBundle",
+   "permission": "policy:apply",
+   "scope": "global",
+   "count": 1
+  }
+ },
+ {
+  "kind": "console_login",
+  "payload": {
+   "principal": "01JB2K70000000000000000008",
+   "issuer": "corp",
+   "session": "3fa2c91b",
+   "peer_ip": "10.0.0.7"
+  }
+ },
+ {
+  "kind": "console_local_login",
+  "payload": {
+   "principal": "01JB2K70000000000000000008",
+   "credential_epoch": 2,
+   "session_ref": "01JB2K7000000000000000000S",
+   "peer_ip": "10.0.0.7"
+  }
+ },
+ {
+  "kind": "console_logout",
+  "payload": {
+   "principal": "01JB2K70000000000000000008",
+   "session": "3fa2c91b",
+   "reason": "refresh_failed"
+  }
+ },
+ {
+  "kind": "console_listener",
+  "payload": {
+   "state": "started",
+   "listen": "10.0.0.5:7451",
+   "tls": true
+  }
+ },
+ {
+  "kind": "provider_registered",
+  "payload": {
+   "provider_id": "01JB2K70000000000000000014",
+   "project_id": "01JB2K70000000000000000009",
+   "name": "bedrock-east",
+   "kind": "bedrock",
+   "mode": "aws-assume-role",
+   "profile_id": "fort-b",
+   "profile_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+   "template_version": 1,
+   "credential_env": [
+    "AWS_ACCESS_KEY_ID"
+   ],
+   "config_env": [
+    "AWS_REGION"
+   ],
+   "params": {
+    "kind": "bedrock",
+    "regions": [
+     "us-east-1"
+    ],
+    "fips": true,
+    "role_arn": "arn:aws:iam::123456789012:role/fort",
+    "external_id": "x",
+    "session_name": "fort-b"
+   }
+  }
+ },
+ {
+  "kind": "provider_registration_failed",
+  "payload": {
+   "project_id": "01JB2K70000000000000000009",
+   "name": "bedrock-east",
+   "kind": "bedrock",
+   "stage": "create",
+   "error_code": "unavailable"
+  }
+ },
+ {
+  "kind": "provider_rotated",
+  "payload": {
+   "provider_id": "01JB2K70000000000000000014",
+   "name": "bedrock-east",
+   "rotation": "static_update",
+   "sandboxes": [
+    {
+     "sandbox_id": "sbx-7f3a",
+     "state": "withheld"
+    }
+   ],
+   "restarted_agents": [
+    "01JB2K70000000000000000006"
+   ]
+  }
+ },
+ {
+  "kind": "provider_status_changed",
+  "payload": {
+   "provider_id": "01JB2K70000000000000000014",
+   "name": "bedrock-east",
+   "from": "ready",
+   "to": "degraded",
+   "recovery": "reauthorize",
+   "failure_code": "sts_denied"
+  }
+ },
+ {
+  "kind": "provider_deleted",
+  "payload": {
+   "provider_id": "01JB2K70000000000000000014",
+   "name": "bedrock-east"
+  }
+ },
+ {
+  "kind": "install_override",
+  "payload": {
+   "check": "kernel_landlock",
+   "by": "break-glass:0"
+  }
+ },
+ {
+  "kind": "schema_migrated",
+  "payload": {
+   "db": "state",
+   "from": 1,
+   "to": 2,
+   "backup": "/var/lib/fort/backups/state-1.db"
+  }
+ },
+ {
+  "kind": "config_drift",
+  "payload": {
+   "path": "/etc/fort/fortd.toml",
+   "expected": "1111111111111111111111111111111111111111111111111111111111111111",
+   "actual": "2222222222222222222222222222222222222222222222222222222222222222"
+  }
+ },
+ {
+  "kind": "upgraded",
+  "payload": {
+   "from": "0.1.0",
+   "to": "0.1.1"
+  }
+ },
+ {
+  "kind": "rolled_back",
+  "payload": {
+   "from": "0.1.1",
+   "to": "0.1.0",
+   "reason": "failed health",
+   "lost_from": "2026-10-22T09:00:05.250Z",
+   "lost_to": "2026-10-22T09:00:05.250Z"
+  }
+ },
+ {
+  "kind": "restored_from_backup",
+  "payload": {
+   "archive_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+   "created_at": "2026-10-22T09:00:05.250Z"
+  }
+ },
+ {
+  "kind": "disk_low",
+  "payload": {
+   "path": "/var/lib/fort",
+   "free_bytes": 1048576,
+   "threshold": "critical"
+  }
+ },
+ {
+  "kind": "disk_ok",
+  "payload": {
+   "path": "/var/lib/fort",
+   "free_bytes": 9999999
+  }
+ }
+]

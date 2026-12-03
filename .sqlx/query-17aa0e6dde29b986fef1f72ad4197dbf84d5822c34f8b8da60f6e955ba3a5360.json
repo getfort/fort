@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE runtime_ops SET state = 'abandoned', last_error = 'legacy_never_issued', updated_at = ?2\n         WHERE id = ?1 AND state = 'issued' AND attempts = 0 AND stop_context IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "17aa0e6dde29b986fef1f72ad4197dbf84d5822c34f8b8da60f6e955ba3a5360"
+}

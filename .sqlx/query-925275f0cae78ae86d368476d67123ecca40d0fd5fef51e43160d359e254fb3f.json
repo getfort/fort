@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT a.id FROM approvals a\n         WHERE a.state IN ('approved', 'denied', 'expired', 'refused')\n           AND coalesce(a.decided_at, a.expires_at) < ?1\n           AND NOT EXISTS (SELECT 1 FROM grants g WHERE g.approval_id = a.id AND g.state = 'active')\n         ORDER BY a.id LIMIT ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "925275f0cae78ae86d368476d67123ecca40d0fd5fef51e43160d359e254fb3f"
+}

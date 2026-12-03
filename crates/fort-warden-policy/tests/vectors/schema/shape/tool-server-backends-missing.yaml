@@ -1,0 +1,7 @@
+# file: projects/p/tool-servers/s.yaml
+# expect: E0202
+kind: ToolServer
+name: s
+image: ghcr.io/acme/s@sha256:1111111111111111111111111111111111111111111111111111111111111111
+tools:
+  - name: t

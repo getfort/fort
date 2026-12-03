@@ -1,0 +1,14 @@
+// RBAC-003 fixture (design/06 §7.2 V10): an RPC without (fort.v1.permission).
+syntax = "proto3";
+package fixture.v1;
+
+import "fort/v1/options.proto";
+
+service FixtureService {
+  rpc NoPermission(NoPermissionRequest) returns (NoPermissionResponse) {
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+}
+
+message NoPermissionRequest {}
+message NoPermissionResponse {}

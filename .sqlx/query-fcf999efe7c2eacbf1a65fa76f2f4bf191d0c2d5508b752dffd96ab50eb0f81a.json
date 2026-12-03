@@ -1,0 +1,28 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT (SELECT count(*) FROM applies WHERE id = ?1) AS \"id!: i64\",\n             (SELECT count(*) FROM applies WHERE org_id = ?2 AND request_id = ?3) AS \"request!: i64\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "request!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "fcf999efe7c2eacbf1a65fa76f2f4bf191d0c2d5508b752dffd96ab50eb0f81a"
+}

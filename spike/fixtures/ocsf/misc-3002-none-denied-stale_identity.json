@@ -1,0 +1,85 @@
+{
+ "event_name": "",
+ "attributes": {
+  "ocsf.activity_id": 1,
+  "ocsf.class_uid": 3002,
+  "ocsf.metadata.uid": "1b3961c7-9665-4a5f-9436-a0732b8425f8",
+  "ocsf.severity_id": 3
+ },
+ "resource": {
+  "openshell.gateway.compute_driver": "docker",
+  "openshell.gateway.name": "arcology",
+  "service.name": "openshell-gateway",
+  "service.version": "0.1.5",
+  "telemetry.sdk.language": "rust",
+  "telemetry.sdk.name": "opentelemetry",
+  "telemetry.sdk.version": "0.32.1"
+ },
+ "body": {
+  "action": "Denied",
+  "action_id": 2,
+  "activity_id": 1,
+  "activity_name": "Logon",
+  "auth_protocol": "sandbox_jwt",
+  "auth_protocol_id": 99,
+  "category_name": "Identity & Access Management",
+  "category_uid": 3,
+  "class_name": "Authentication",
+  "class_uid": 3002,
+  "device": {
+   "hostname": "9cb32d8a-d0d2-426c-8ff9-43aff3d7998b",
+   "name": "arcology",
+   "os": {
+    "name": "Linux",
+    "type": "Linux",
+    "type_id": 200
+   },
+   "type": "Server",
+   "type_id": 1,
+   "uid": "arcology"
+  },
+  "disposition": "Blocked",
+  "disposition_id": 2,
+  "http_request": {
+   "http_method": "POST",
+   "url": {
+    "path": "/openshell.v1.OpenShell/GetSandboxConfig"
+   }
+  },
+  "message": "authentication failed: stale_identity",
+  "metadata": {
+   "correlation_uid": "5f8ff8b7-cda5-42e8-bf9a-559d5fe32f1e",
+   "product": {
+    "name": "OpenShell Gateway",
+    "vendor_name": "OpenShell",
+    "version": "0.1.5"
+   },
+   "profiles": [
+    "security_control",
+    "host"
+   ],
+   "uid": "1b3961c7-9665-4a5f-9436-a0732b8425f8",
+   "version": "1.8.0"
+  },
+  "service": {
+   "name": "openshell-gateway"
+  },
+  "severity": "Medium",
+  "severity_id": 3,
+  "src_endpoint": {
+   "ip": "127.0.0.1",
+   "port": 36378
+  },
+  "status": "Failure",
+  "status_detail": "stale_identity",
+  "status_id": 2,
+  "time": 1792693544456,
+  "type_name": "Authentication: Logon",
+  "type_uid": 300201,
+  "user": {
+   "name": "unknown",
+   "type": "Unknown",
+   "type_id": 0
+  }
+ }
+}

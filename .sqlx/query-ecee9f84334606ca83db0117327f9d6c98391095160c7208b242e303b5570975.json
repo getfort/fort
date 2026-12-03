@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT issuer, group_name FROM principal_groups WHERE principal_id = ?1\n         ORDER BY issuer, group_name",
+  "describe": {
+    "columns": [
+      {
+        "name": "issuer",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principal_groups",
+            "name": "issuer"
+          }
+        }
+      },
+      {
+        "name": "group_name",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principal_groups",
+            "name": "group_name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "ecee9f84334606ca83db0117327f9d6c98391095160c7208b242e303b5570975"
+}

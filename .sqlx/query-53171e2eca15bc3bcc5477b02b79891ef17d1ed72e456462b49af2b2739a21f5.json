@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, relay_token_nonce AS \"nonce!\", relay_token_ct AS \"ct!\",\n                  relay_token_kek_id AS \"kek_id!\"\n           FROM tool_servers WHERE relay_token_ct IS NOT NULL ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "nonce!",
+        "ordinal": 1,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "relay_token_nonce"
+          }
+        }
+      },
+      {
+        "name": "ct!",
+        "ordinal": 2,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "relay_token_ct"
+          }
+        }
+      },
+      {
+        "name": "kek_id!",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "relay_token_kek_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "53171e2eca15bc3bcc5477b02b79891ef17d1ed72e456462b49af2b2739a21f5"
+}

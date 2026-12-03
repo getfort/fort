@@ -1,0 +1,54 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT\n                 (SELECT count(*) FROM step_up_challenges\n                    WHERE principal_id = ?3 AND state = 'waiting' AND expires_at > ?4)\n                   AS \"open!: i64\",\n                 (SELECT count(*) FROM step_up_challenges WHERE id = ?1) AS \"taken!: i64\",\n                 (SELECT count(*) FROM approvals WHERE id = ?2) AS \"approval!: i64\",\n                 (SELECT count(*) FROM principals WHERE id = ?3) AS \"principal!: i64\",\n                 (SELECT grant_hash FROM approvals WHERE id = ?2) AS \"call: Vec<u8>\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "open!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "taken!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "approval!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "principal!: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "call: Vec<u8>",
+        "ordinal": 4,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "grant_hash"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "af74444e49290856ff409d949c5061b0c03768391636b5aeb43f49be9d35d0a8"
+}

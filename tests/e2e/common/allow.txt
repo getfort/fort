@@ -1,0 +1,12 @@
+# registries (images are pulled before the guard goes up, and again on demand)
+ghcr.io
+*.ghcr.io
+pkg-containers.githubusercontent.com
+*.pkg.github.com
+nvcr.io
+*.nvcr.io
+authn.nvidia.com
+# the harness
+localhost
+fort-e2e-idp.test
+fort-e2e-model.test

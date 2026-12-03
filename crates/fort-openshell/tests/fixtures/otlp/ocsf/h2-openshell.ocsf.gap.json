@@ -1,0 +1,30 @@
+{
+  "attribute_types": {
+    "openshell.ocsf.gap.dropped": "int",
+    "openshell.ocsf.gap.since_unix_ms": "int"
+  },
+  "attributes": {
+    "openshell.ocsf.gap.dropped": 6512,
+    "openshell.ocsf.gap.since_unix_ms": 1792699895848
+  },
+  "body": "OCSF log records dropped before export: 6512",
+  "body_type": "string",
+  "body_wire_bytes": 46,
+  "dump": "1792699898228-1865484-2",
+  "event_name": "openshell.ocsf.gap",
+  "record_wire_bytes": 174,
+  "req": 2,
+  "resource": {
+    "openshell.gateway.name": "arcology",
+    "openshell.sandbox.id": "0a3a2cdd-7e32-4ffb-8bd0-6b50e5c1a551",
+    "service.name": "openshell-supervisor",
+    "service.version": "0.1.5",
+    "telemetry.sdk.language": "rust",
+    "telemetry.sdk.name": "opentelemetry",
+    "telemetry.sdk.version": "0.32.1"
+  },
+  "scope": "openshell.ocsf",
+  "severity": "WARN",
+  "time_unix_nano": 1792699898227612362,
+  "ts": "2026-10-22T20:11:38.249491367Z"
+}

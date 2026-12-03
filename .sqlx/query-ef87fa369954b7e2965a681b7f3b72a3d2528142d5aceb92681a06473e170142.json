@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT hash, engine_id, compiler_version, created_at, created_by FROM bundles\n             WHERE ?1 IS NULL OR (created_at, hash) < (?1, ?2)\n             ORDER BY created_at DESC, hash DESC LIMIT ?3",
+  "describe": {
+    "columns": [
+      {
+        "name": "hash",
+        "ordinal": 0,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "hash"
+          }
+        }
+      },
+      {
+        "name": "engine_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "engine_id"
+          }
+        }
+      },
+      {
+        "name": "compiler_version",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "compiler_version"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "created_by",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "created_by"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "ef87fa369954b7e2965a681b7f3b72a3d2528142d5aceb92681a06473e170142"
+}

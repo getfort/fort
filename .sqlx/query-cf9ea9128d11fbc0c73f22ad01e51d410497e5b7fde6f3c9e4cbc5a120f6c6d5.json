@@ -1,0 +1,338 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, org_id, project_id, agent_id, generation, bundle_hash, grant_hash,\n               server_json, tool, call_jcs, rule_ids_json, required_approvals, widen_allowed,\n               step_up, state, refusal_reason, requested_at, expires_at, decided_at,\n               origin_sandbox_id, origin_decision_id, origin_request_id, slack_channel_id,\n               slack_message_ts, slack_card_nonce, caller_chain_json, opening_apply\n             FROM approvals WHERE id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "project_id",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "project_id"
+          }
+        }
+      },
+      {
+        "name": "agent_id",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "name": "generation",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "generation"
+          }
+        }
+      },
+      {
+        "name": "bundle_hash",
+        "ordinal": 5,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "bundle_hash"
+          }
+        }
+      },
+      {
+        "name": "grant_hash",
+        "ordinal": 6,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "grant_hash"
+          }
+        }
+      },
+      {
+        "name": "server_json",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "server_json"
+          }
+        }
+      },
+      {
+        "name": "tool",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "tool"
+          }
+        }
+      },
+      {
+        "name": "call_jcs",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "call_jcs"
+          }
+        }
+      },
+      {
+        "name": "rule_ids_json",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "rule_ids_json"
+          }
+        }
+      },
+      {
+        "name": "required_approvals",
+        "ordinal": 11,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "required_approvals"
+          }
+        }
+      },
+      {
+        "name": "widen_allowed",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "widen_allowed"
+          }
+        }
+      },
+      {
+        "name": "step_up",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "step_up"
+          }
+        }
+      },
+      {
+        "name": "state",
+        "ordinal": 14,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "name": "refusal_reason",
+        "ordinal": 15,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "refusal_reason"
+          }
+        }
+      },
+      {
+        "name": "requested_at",
+        "ordinal": 16,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "requested_at"
+          }
+        }
+      },
+      {
+        "name": "expires_at",
+        "ordinal": 17,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "expires_at"
+          }
+        }
+      },
+      {
+        "name": "decided_at",
+        "ordinal": 18,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "decided_at"
+          }
+        }
+      },
+      {
+        "name": "origin_sandbox_id",
+        "ordinal": 19,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "origin_sandbox_id"
+          }
+        }
+      },
+      {
+        "name": "origin_decision_id",
+        "ordinal": 20,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "origin_decision_id"
+          }
+        }
+      },
+      {
+        "name": "origin_request_id",
+        "ordinal": 21,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "origin_request_id"
+          }
+        }
+      },
+      {
+        "name": "slack_channel_id",
+        "ordinal": 22,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "slack_channel_id"
+          }
+        }
+      },
+      {
+        "name": "slack_message_ts",
+        "ordinal": 23,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "slack_message_ts"
+          }
+        }
+      },
+      {
+        "name": "slack_card_nonce",
+        "ordinal": 24,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "slack_card_nonce"
+          }
+        }
+      },
+      {
+        "name": "caller_chain_json",
+        "ordinal": 25,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "caller_chain_json"
+          }
+        }
+      },
+      {
+        "name": "opening_apply",
+        "ordinal": 26,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "opening_apply"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "cf9ea9128d11fbc0c73f22ad01e51d410497e5b7fde6f3c9e4cbc5a120f6c6d5"
+}

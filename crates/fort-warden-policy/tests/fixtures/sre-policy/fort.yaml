@@ -1,0 +1,3 @@
+kind: Bundle
+schema_version: 1
+description: SRE reference agent (examples/sre)

@@ -1,0 +1,170 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT approval_id, decided_by, principal_id, via, step_up_ref, decision, grant_scope,\n               comment, decided_at, voided_at, void_reason, seq, local_credential_epoch\n             FROM approval_decisions WHERE approval_id = ?1 ORDER BY seq",
+  "describe": {
+    "columns": [
+      {
+        "name": "approval_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "approval_id"
+          }
+        }
+      },
+      {
+        "name": "decided_by",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "decided_by"
+          }
+        }
+      },
+      {
+        "name": "principal_id",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "principal_id"
+          }
+        }
+      },
+      {
+        "name": "via",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "via"
+          }
+        }
+      },
+      {
+        "name": "step_up_ref",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "step_up_ref"
+          }
+        }
+      },
+      {
+        "name": "decision",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "decision"
+          }
+        }
+      },
+      {
+        "name": "grant_scope",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "grant_scope"
+          }
+        }
+      },
+      {
+        "name": "comment",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "comment"
+          }
+        }
+      },
+      {
+        "name": "decided_at",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "decided_at"
+          }
+        }
+      },
+      {
+        "name": "voided_at",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "voided_at"
+          }
+        }
+      },
+      {
+        "name": "void_reason",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "void_reason"
+          }
+        }
+      },
+      {
+        "name": "seq",
+        "ordinal": 11,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "seq"
+          }
+        }
+      },
+      {
+        "name": "local_credential_epoch",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "local_credential_epoch"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "3980a09b00fc564c2322d76160db84412393e3b0e940086ab172673f03875964"
+}

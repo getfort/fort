@@ -1,0 +1,11 @@
+kind: Ruleset
+name: ops-guardrails
+server: ops
+applies_to: all                             # every agent with access to ops gets it
+rules:
+  - id: no-protected-namespaces             # → arc_deny_protected_namespace
+    tools: ["*"]
+    when:
+      - { arg: $.namespace, in: [kube-system, kube-public, fort, monitoring] }
+    outcome: deny
+    reason: protected_namespace

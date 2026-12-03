@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT org_id,kind,disabled_at FROM principals WHERE id=?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "org_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "disabled_at",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "disabled_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "14cb852118a1e128b70dabecae3ccaabd2084fe5c3239fb7fb7a34502f0e2dad"
+}

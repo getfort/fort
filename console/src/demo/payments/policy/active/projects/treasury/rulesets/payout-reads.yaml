@@ -1,0 +1,12 @@
+kind: Ruleset
+name: payout-reads
+server: payouts
+applies_to: all
+rules:
+  - id: reads
+    tools: [list_payout_batches, get_beneficiary]
+    outcome: allow
+  - id: never-bank-details
+    tools: [change_beneficiary_bank_details]
+    outcome: deny
+    reason: bank_details

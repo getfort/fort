@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE grants SET remaining_uses = remaining_uses - 1,\n                   state = CASE WHEN remaining_uses = 1 THEN 'exhausted' ELSE state END,\n                   last_used_at = ?1, last_decision_id = ?2\n                 WHERE id = ?3 AND state = 'active' AND remaining_uses = ?4\n                   AND remaining_uses > 0 AND expires_at > ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "f7fda38c0d9166bda7bd051ee21537e981ed837c39f985ada91fc688a280159e"
+}

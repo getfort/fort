@@ -1,0 +1,1151 @@
+[
+ {
+  "name": "T-POL-007-a",
+  "test": "pol_007",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: k8s\n    host: k8s-api.prod.internal.acme.com\n    ports: [6443]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0601",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-b",
+  "test": "pol_007",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: k8s\n    host: \"*.internal.acme.com\"\n    ports: [6443]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": []
+ },
+ {
+  "name": "T-POL-007-b2",
+  "test": "pol_007",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: k8s\n    host: \"*.prod.internal.acme.com\"\n    ports: [6443]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0601",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-c",
+  "test": "pol_007",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: all\n    host: \"**.acme.com\"\n    ports: [443]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0601",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-d",
+  "test": "pol_007",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: api\n    host: api.acme.com\n    ports: [443]\n    protocol: tcp\n    allowed_ips: [10.20.1.0/24]\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0601",
+    "projects/sre/agents/sre-agent.yaml",
+    22,
+    19
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-e",
+  "test": "pol_007",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: pg\n    host: 10.20.3.4\n    ports: [5432]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0601",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-f",
+  "test": "pol_007",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: k8s\n    host: k8s-api.prod.internal.acme.com\n    ports: [443]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": []
+ },
+ {
+  "name": "T-POL-007-g",
+  "test": "pol_007",
+  "edits": [
+   {
+    "file": "projects/b/project.yaml",
+    "content": "kind: Project\nname: b\n"
+   },
+   {
+    "file": "projects/b/tool-servers/db.yaml",
+    "content": "kind: ToolServer\nname: db\nimage: ghcr.io/acme/db@sha256:3333333333333333333333333333333333333333333333333333333333333333\nrun_as: \"10001:10001\"\nbackends: [{ host: db.b.internal, ports: [5432] }]\ntools:\n  - { name: query }\n"
+   },
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: db\n    host: db.b.internal\n    ports: [5432]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0601",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-i tools subnet",
+  "test": "pol_007_i",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "172.30.0.5"
+    ]
+   }
+  },
+  "edits": [],
+  "expect": [
+   [
+    "E0606",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-i docker0 in allowed_ips",
+  "test": "pol_007_i",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "api.anthropic.com",
+     "172.17.0.0/16"
+    ]
+   }
+  },
+  "edits": [],
+  "expect": [
+   [
+    "E0606",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-i loopback",
+  "test": "pol_007_i",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "127.0.0.1"
+    ]
+   }
+  },
+  "edits": [],
+  "expect": [
+   [
+    "E0606",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-i relay host",
+  "test": "pol_007_i",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "host.openshell.internal"
+    ]
+   }
+  },
+  "edits": [],
+  "expect": [
+   [
+    "E0606",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-i ipv4 inside ipv6",
+  "test": "pol_007_i",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "64:ff9b::/95"
+    ]
+   }
+  },
+  "edits": [],
+  "expect": [
+   [
+    "E0602",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    13
+   ],
+   [
+    "E0606",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "6to4 holds loopback",
+  "test": "pol_007_ipv4_space_in_ipv6",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: v6\n    host: \"*.v6.example.com\"\n    ports: [443]\n    protocol: tcp\n    allowed_ips: [\"2002::/15\"]\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0601",
+    "projects/sre/agents/sre-agent.yaml",
+    22,
+    19
+   ],
+   [
+    "E0607",
+    "projects/sre/agents/sre-agent.yaml",
+    22,
+    19
+   ]
+  ]
+ },
+ {
+  "name": "NAT64 holds loopback",
+  "test": "pol_007_ipv4_space_in_ipv6",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: v6\n    host: \"*.v6.example.com\"\n    ports: [443]\n    protocol: tcp\n    allowed_ips: [\"64:ff9b::/32\"]\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0601",
+    "projects/sre/agents/sre-agent.yaml",
+    22,
+    19
+   ],
+   [
+    "E0607",
+    "projects/sre/agents/sre-agent.yaml",
+    22,
+    19
+   ]
+  ]
+ },
+ {
+  "name": "6to4 holds the tools subnet (server)",
+  "test": "pol_007_ipv4_space_in_ipv6",
+  "server": {},
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: v6\n    host: \"*.v6.example.com\"\n    ports: [443]\n    protocol: tcp\n    allowed_ips: [\"2002::/15\"]\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0601",
+    "projects/sre/agents/sre-agent.yaml",
+    22,
+    19
+   ],
+   [
+    "E0606",
+    "projects/sre/agents/sre-agent.yaml",
+    22,
+    19
+   ],
+   [
+    "E0607",
+    "projects/sre/agents/sre-agent.yaml",
+    22,
+    19
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-013-a shipped host",
+  "test": "pol_013",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: llm\n    host: api.anthropic.com\n    ports: [443]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0603",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-013-a wildcard over a shipped host",
+  "test": "pol_013",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: llm\n    host: \"*.openai.com\"\n    ports: [443]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0603",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-013-a registered, not declared",
+  "test": "pol_013",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "api.anthropic.com"
+    ],
+    "inhouse": [
+     "llm.acme.com"
+    ]
+   }
+  },
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: llm\n    host: llm.acme.com\n    ports: [443]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0603",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-014-a protocol mcp",
+  "test": "pol_014",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: mcp\n    host: mcp.acme.com\n    ports: [443]\n    protocol: mcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0604",
+    "projects/sre/agents/sre-agent.yaml",
+    21,
+    15
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-014-a relay host",
+  "test": "pol_014",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: relay\n    host: host.openshell.internal\n    ports: [7450]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0607",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-014-a metadata",
+  "test": "pol_014",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "    access: read-only\n",
+    "replace": "    access: read-only\n  - name: md\n    host: 169.254.169.254\n    ports: [80]\n    protocol: tcp\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0607",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-015-a nested quantifier",
+  "test": "pol_015",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "        reason: scale_requires_approval\n",
+    "replace": "        reason: scale_requires_approval\n      - id: re\n        tools: [get_logs]\n        when:\n          - { arg: $.q, regex: \"(a+)+b\" }\n        outcome: deny\n        reason: blocked\n"
+   }
+  ],
+  "expect": []
+ },
+ {
+  "name": "T-POL-015-a backreference",
+  "test": "pol_015",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "        reason: scale_requires_approval\n",
+    "replace": "        reason: scale_requires_approval\n      - id: re\n        tools: [get_logs]\n        when:\n          - { arg: $.q, regex: \"(a)\\\\1\" }\n        outcome: deny\n        reason: blocked\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0502",
+    "projects/sre/agents/sre-agent.yaml",
+    39,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-015-a lookahead",
+  "test": "pol_015",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "        reason: scale_requires_approval\n",
+    "replace": "        reason: scale_requires_approval\n      - id: re\n        tools: [get_logs]\n        when:\n          - { arg: $.q, regex: \"(?=x)x\" }\n        outcome: deny\n        reason: blocked\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0502",
+    "projects/sre/agents/sre-agent.yaml",
+    39,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-015-a 600 bytes",
+  "test": "pol_015",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "        reason: scale_requires_approval\n",
+    "replace": "        reason: scale_requires_approval\n      - id: re\n        tools: [get_logs]\n        when:\n          - { arg: $.q, regex: \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" }\n        outcome: deny\n        reason: blocked\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0502",
+    "projects/sre/agents/sre-agent.yaml",
+    39,
+    32
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-015-a compiled size",
+  "test": "pol_015",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "        reason: scale_requires_approval\n",
+    "replace": "        reason: scale_requires_approval\n      - id: re\n        tools: [get_logs]\n        when:\n          - { arg: $.q, regex: \"[\\\\p{L}]{1000}{1000}\" }\n        outcome: deny\n        reason: blocked\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0502",
+    "projects/sre/agents/sre-agent.yaml",
+    39,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "reserved prefix",
+  "test": "env",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: info\n  FORT_MODE: x\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0605",
+    "projects/sre/agents/sre-agent.yaml",
+    9,
+    3
+   ]
+  ]
+ },
+ {
+  "name": "proxy any case",
+  "test": "env",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: info\n  http_proxy: x\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0605",
+    "projects/sre/agents/sre-agent.yaml",
+    9,
+    3
+   ]
+  ]
+ },
+ {
+  "name": "provider credential name",
+  "test": "env",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: info\n  ANTHROPIC_API_KEY: x\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0605",
+    "projects/sre/agents/sre-agent.yaml",
+    9,
+    3
+   ]
+  ],
+  "warnings": [
+   [
+    "W0101",
+    "projects/sre/agents/sre-agent.yaml",
+    9,
+    3
+   ]
+  ]
+ },
+ {
+  "name": "placeholder value",
+  "test": "env",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: \"openshell:resolve:env:X\"\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0605",
+    "projects/sre/agents/sre-agent.yaml",
+    8,
+    14
+   ]
+  ]
+ },
+ {
+  "name": "tool server env and credential",
+  "test": "env",
+  "edits": [
+   {
+    "file": "projects/sre/tool-servers/ops.yaml",
+    "find": "KUBE_TOKEN }",
+    "replace": "OPENSHELL_TOKEN }"
+   },
+   {
+    "file": "projects/sre/tool-servers/ops.yaml",
+    "find": "  OPS_ALLOWED_NAMESPACES: checkout,payments,staging\n",
+    "replace": "  OPS_ALLOWED_NAMESPACES: checkout,payments,staging\n  LD_PRELOAD: /x.so\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0605",
+    "projects/sre/tool-servers/ops.yaml",
+    9,
+    3
+   ],
+   [
+    "E0605",
+    "projects/sre/tool-servers/ops.yaml",
+    11,
+    37
+   ]
+  ]
+ },
+ {
+  "name": "secret-looking name",
+  "test": "env",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: info\n  DB_PASSWORD: x\n"
+   }
+  ],
+  "expect": [],
+  "warnings": [
+   [
+    "W0101",
+    "projects/sre/agents/sre-agent.yaml",
+    9,
+    3
+   ]
+  ]
+ },
+ {
+  "name": "unknown tool server",
+  "test": "refs",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  - server: ops\n",
+    "replace": "  - server: nope\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0401",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "unknown ruleset",
+  "test": "refs",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "rulesets: [ops-read]",
+    "replace": "rulesets: [ops-read, nope]"
+   }
+  ],
+  "expect": [
+   [
+    "E0403",
+    "projects/sre/agents/sre-agent.yaml",
+    20,
+    26
+   ]
+  ]
+ },
+ {
+  "name": "ruleset of another server",
+  "test": "refs",
+  "edits": [
+   {
+    "file": "projects/sre/tool-servers/other.yaml",
+    "content": "kind: ToolServer\nname: other\nimage: ghcr.io/acme/other@sha256:3333333333333333333333333333333333333333333333333333333333333333\nrun_as: \"10001:10001\"\nbackends: []\ntools:\n  - { name: ping_it }\n"
+   },
+   {
+    "file": "projects/sre/rulesets/other-r.yaml",
+    "content": "kind: Ruleset\nname: other-r\nserver: other\nrules:\n  - id: r\n    tools: [ping_it]\n    outcome: allow\n"
+   },
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "rulesets: [ops-read]",
+    "replace": "rulesets: [ops-read, other-r]"
+   }
+  ],
+  "expect": [
+   [
+    "E0406",
+    "projects/sre/agents/sre-agent.yaml",
+    20,
+    26
+   ]
+  ]
+ },
+ {
+  "name": "tool secret missing (server)",
+  "test": "refs",
+  "server": {
+   "secrets": [
+    "prod-kube-token"
+   ]
+  },
+  "edits": [],
+  "expect": [
+   [
+    "E0407",
+    "projects/sre/tool-servers/ops.yaml",
+    11,
+    15
+   ]
+  ]
+ },
+ {
+  "name": "value kinds conflict",
+  "test": "refs",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "        reason: scale_requires_approval\n",
+    "replace": "        reason: scale_requires_approval\n      - id: str-replicas\n        tools: [scale_deployment]\n        when:\n          - { arg: $.replicas, equals: \"x\" }\n        outcome: deny\n        reason: blocked\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0504",
+    "projects/sre/agents/sre-agent.yaml",
+    39,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "no allow or ask rule",
+  "test": "refs",
+  "edits": [
+   {
+    "file": "projects/sre/tool-servers/other.yaml",
+    "content": "kind: ToolServer\nname: other\nimage: ghcr.io/acme/other@sha256:3333333333333333333333333333333333333333333333333333333333333333\nrun_as: \"10001:10001\"\nbackends: []\ntools:\n  - { name: ping_it }\n"
+   },
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  - server: ops\n",
+    "replace": "  - server: other\n  - server: ops\n"
+   }
+  ],
+  "expect": [],
+  "warnings": [
+   [
+    "W0406",
+    "projects/sre/agents/sre-agent.yaml",
+    19,
+    5
+   ]
+  ]
+ },
+ {
+  "name": "predicate-free allow on a destructive tool",
+  "test": "refs",
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "        reason: scale_requires_approval\n",
+    "replace": "        reason: scale_requires_approval\n      - id: yolo\n        tools: [delete_pod]\n        outcome: allow\n"
+   }
+  ],
+  "expect": [],
+  "warnings": [
+   [
+    "W0602",
+    "projects/sre/agents/sre-agent.yaml",
+    36,
+    9
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-h provider host is a backend host",
+  "test": "pol_007_h",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "grafana.internal.acme.com"
+    ]
+   }
+  },
+  "edits": [],
+  "expect": [
+   [
+    "E0602",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-h provider host is a backend of another project",
+  "test": "pol_007_h",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "db.b.internal"
+    ]
+   }
+  },
+  "edits": [
+   {
+    "file": "projects/b/project.yaml",
+    "content": "kind: Project\nname: b\n"
+   },
+   {
+    "file": "projects/b/tool-servers/db.yaml",
+    "content": "kind: ToolServer\nname: db\nimage: ghcr.io/acme/db@sha256:3333333333333333333333333333333333333333333333333333333333333333\nrun_as: \"10001:10001\"\nbackends: [{ host: db.b.internal, ports: [5432] }]\ntools:\n  - { name: query }\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0602",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-h provider allowed_ips covers a CIDR backend",
+  "test": "pol_007_h",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "api.anthropic.com",
+     "10.20.4.0/24"
+    ]
+   }
+  },
+  "edits": [],
+  "expect": [
+   [
+    "E0602",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "T-POL-007-h no overlap",
+  "test": "pol_007_h",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "api.anthropic.com",
+     "203.0.113.0/24"
+    ]
+   }
+  },
+  "edits": [],
+  "expect": []
+ },
+ {
+  "name": "PRV-006 two providers share an env name",
+  "test": "prv_006",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "api.anthropic.com"
+    ],
+    "local": [
+     "llm.acme.com"
+    ]
+   },
+   "provider_env": {
+    "anthropic": [
+     "ANTHROPIC_API_KEY"
+    ],
+    "local": [
+     "ANTHROPIC_API_KEY",
+     "OPENAI_BASE_URL"
+    ]
+   }
+  },
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "providers: [anthropic]\n",
+    "replace": "providers: [anthropic, local]\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0608",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    24
+   ]
+  ]
+ },
+ {
+  "name": "PRV-006 disjoint env names",
+  "test": "prv_006",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "api.anthropic.com"
+    ],
+    "local": [
+     "llm.acme.com"
+    ]
+   },
+   "provider_env": {
+    "anthropic": [
+     "ANTHROPIC_API_KEY"
+    ],
+    "local": [
+     "OPENAI_API_KEY",
+     "OPENAI_BASE_URL"
+    ]
+   }
+  },
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "providers: [anthropic]\n",
+    "replace": "providers: [anthropic, local]\n"
+   }
+  ],
+  "expect": []
+ },
+ {
+  "name": "PRV-006 registered provider with no env entry",
+  "test": "prv_006",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "api.anthropic.com"
+    ],
+    "local": [
+     "llm.acme.com"
+    ]
+   },
+   "provider_env": {
+    "anthropic": [
+     "ANTHROPIC_API_KEY"
+    ]
+   }
+  },
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "providers: [anthropic]\n",
+    "replace": "providers: [anthropic, local]\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0608",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    24
+   ]
+  ]
+ },
+ {
+  "name": "PRV-006 no env entries given for the second provider",
+  "test": "prv_006",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "api.anthropic.com"
+    ],
+    "local": [
+     "llm.acme.com"
+    ]
+   }
+  },
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "providers: [anthropic]\n",
+    "replace": "providers: [anthropic, local]\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0608",
+    "projects/sre/agents/sre-agent.yaml",
+    12,
+    24
+   ]
+  ]
+ },
+ {
+  "name": "PRV-006 agent env sets a provider's custom env name",
+  "test": "prv_006",
+  "server": {
+   "provider_env": {
+    "anthropic": [
+     "ANTHROPIC_API_KEY",
+     "LLM_KEY"
+    ]
+   }
+  },
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: info\n  LLM_KEY: x\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0605",
+    "projects/sre/agents/sre-agent.yaml",
+    9,
+    3
+   ]
+  ]
+ },
+ {
+  "name": "PRV-006 a shipped credential name in agent env is reported once",
+  "test": "prv_006",
+  "server": {},
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: info\n  ANTHROPIC_API_KEY: x\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0605",
+    "projects/sre/agents/sre-agent.yaml",
+    9,
+    3
+   ]
+  ]
+ },
+ {
+  "name": "PRV-001 opt-out name in agent env with an anthropic provider",
+  "test": "prv_001_optout",
+  "server": {},
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: info\n  DISABLE_TELEMETRY: \"0\"\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0605",
+    "projects/sre/agents/sre-agent.yaml",
+    9,
+    3
+   ]
+  ]
+ },
+ {
+  "name": "PRV-001 the other opt-out name",
+  "test": "prv_001_optout",
+  "server": {},
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: info\n  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: \"0\"\n"
+   }
+  ],
+  "expect": [
+   [
+    "E0605",
+    "projects/sre/agents/sre-agent.yaml",
+    9,
+    3
+   ]
+  ]
+ },
+ {
+  "name": "PRV-001 opt-out name without an anthropic provider",
+  "test": "prv_001_optout",
+  "server": {
+   "providers": {
+    "anthropic": [
+     "llm.acme.com"
+    ]
+   }
+  },
+  "edits": [
+   {
+    "file": "projects/sre/agents/sre-agent.yaml",
+    "find": "  LOG_LEVEL: info\n",
+    "replace": "  LOG_LEVEL: info\n  DISABLE_TELEMETRY: \"0\"\n"
+   }
+  ],
+  "expect": []
+ }
+]

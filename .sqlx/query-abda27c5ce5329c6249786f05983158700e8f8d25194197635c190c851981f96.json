@@ -1,0 +1,42 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT (SELECT 1 FROM projects WHERE id = ?1) AS project,\n           (SELECT 1 FROM providers WHERE project_id = ?1 AND name = ?2) AS name,\n           (SELECT 1 FROM providers WHERE profile_id = ?3) AS profile,\n           (SELECT 1 FROM providers WHERE id = ?4) AS pkey",
+  "describe": {
+    "columns": [
+      {
+        "name": "project",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "name",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "profile",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "pkey",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "abda27c5ce5329c6249786f05983158700e8f8d25194197635c190c851981f96"
+}

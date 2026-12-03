@@ -1,0 +1,8 @@
+{ "version": 1, "run_id": "${run_id}", "server": "echo",
+  "steps": [
+    { "label": "echo", "call": "echo", "args": { "text": "hi" } },
+    { "label": "guarded-ok", "call": "guarded", "args": { "target": "ok" } },
+    { "label": "guarded-protected", "call": "guarded", "args": { "target": "protected" } },
+    { "label": "undeclared", "call": "undeclared_delete", "args": {} },
+    { "label": "danger", "call": "danger", "args": { "n": 1 } }
+  ] }

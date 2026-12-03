@@ -1,0 +1,177 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "bins/*", "xtask", "tests/e2e/harness"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.94"
+license = "PolyForm-Noncommercial-1.0.0 OR LicenseRef-PolyForm-Free-Trial-1.0.0"
+repository = "https://github.com/getfort/fort"
+publish = false
+
+# Every dependency version is pinned here and only here (ARC-005); members use
+# `workspace = true`. Versions follow architecture §H; bumping one is its own PR.
+[workspace.dependencies]
+# Workspace crates.
+fort-api = { path = "crates/fort-api" }
+fort-authn = { path = "crates/fort-authn" }
+fort-authz = { path = "crates/fort-authz" }
+fort-cli = { path = "crates/fort-cli" }
+fort-config = { path = "crates/fort-config" }
+fort-console = { path = "crates/fort-console" }
+fort-core = { path = "crates/fort-core" }
+# Test-only tooling (architecture §B); only xtask depends on it.
+fort-e2e = { path = "tests/e2e/harness" }
+# Members pick `store` or `verify-only` explicitly (architecture §B).
+fort-ledger = { path = "crates/fort-ledger", default-features = false }
+fort-notify-slack = { path = "crates/fort-notify-slack" }
+# Members pick features explicitly; `fort-cli` takes only `render` and `profiles` (architecture §B).
+fort-openshell = { path = "crates/fort-openshell", default-features = false }
+fort-operator-mcp = { path = "crates/fort-operator-mcp" }
+fort-proto = { path = "crates/fort-proto" }
+fort-reconciler = { path = "crates/fort-reconciler" }
+fort-store = { path = "crates/fort-store" }
+fort-testkit = { path = "crates/fort-testkit" }
+fort-toolhost = { path = "crates/fort-toolhost" }
+fort-warden-approvals = { path = "crates/fort-warden-approvals" }
+fort-warden-cedar = { path = "crates/fort-warden-cedar" }
+fort-warden-gate = { path = "crates/fort-warden-gate" }
+fort-warden-inspect = { path = "crates/fort-warden-inspect" }
+fort-warden-policy = { path = "crates/fort-warden-policy" }
+
+# Async, gRPC, HTTP.
+# Lock-free snapshots of the gate's state (design/02 §4.1; owner decision on #122).
+arc-swap = "1.7"
+async-trait = "0.1.89"
+# The `Stream` trait only: `fort-core::runtime::Runtime::watch` returns a boxed stream (design/06 §2.7).
+futures-core = { version = "0.3.31", default-features = false, features = ["alloc"] }
+# `StreamExt`/`SinkExt` on the Slack Socket Mode WebSocket (M14a).
+futures-util = { version = "0.3.31", default-features = false, features = ["sink", "std"] }
+axum = "0.8"
+hyper = "1"
+# The relay's upstream HTTP/1.1 client and body helpers (M12c; owner decision on #130). Already in
+# the lock through axum.
+hyper-util = { version = "0.1.21", default-features = false }
+http-body-util = "0.1.5"
+# The console's embedded `console/dist` (design/17 §2.3; M22b). `debug-embed`: debug builds and
+# tests serve the same embedded bytes as release builds. MIT/Apache-2.0.
+rust-embed = { version = "8.13", default-features = false, features = ["debug-embed"] }
+prost = "0.14"
+prost-reflect = "0.16"
+# Well-known types (`Struct`, `Timestamp`, `Duration`) the fort.v1 and OpenShell protos use.
+prost-types = "0.14"
+rustls = "0.23"
+# Async TLS for the testkit's fake HTTPS servers (M10d): axum serves no TLS itself. Already in the
+# lock through reqwest.
+tokio-rustls = "0.26"
+# No default features; each member opts into what it uses (fort-core: `sync` only, R105).
+tokio = { version = "1.54", default-features = false }
+tonic = "0.14"
+tonic-prost = "0.14"
+tonic-prost-build = "0.14"
+# Pure-Rust protobuf compiler for build scripts (fort-proto, fort-openshell): no system or vendored
+# protoc binary, and its descriptor pool carries the custom options the RBAC-003 check reads
+# (design/06 §2.6).
+protox = "0.10"
+tonic-types = "0.14"
+# gRPC-web for the operator console (design/17 §2.3, M22a); only `fort-console` may use it.
+tonic-web = "0.14"
+tower = "0.5"
+# `CancellationToken` and `TaskTracker` for listener shutdown (design/06 §3.3, design/07 §2.5).
+tokio-util = { version = "0.7.20", default-features = false, features = ["rt"] }
+# The Slack Socket Mode WebSocket (M14a); the version slack-morphism 2.31 already pulls in.
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "rustls-tls-native-roots"] }
+
+# Storage, policy, runtime integration.
+bollard = "0.21"
+cedar-policy = "4.14"
+nix = { version = "0.31", default-features = false }
+# The `open(2)` flags and errno values of the lifecycle files (`O_NOFOLLOW` differs by architecture,
+# so none is written out by hand); already in the lock through tokio and nix.
+libc = { version = "0.2.191", default-features = false }
+# fortd's global allocator, and the gate bench's so it measures what ships: musl's own allocator
+# has one lock, which cost the static fortd ENF-009 (SPA-672). Pinned exactly; `secure` adds guard
+# pages and encoded free lists. Never set by a library crate.
+mimalloc = { version = "=0.1.52", default-features = false, features = ["secure"] }
+opentelemetry-proto = { version = "0.33", default-features = false, features = ["gen-tonic", "logs"] }
+rmcp = "3.9"
+# Linear-time regex engine for `regex`/`glob` predicates (POL-015: no backreferences or
+# look-around, size limits); already in the lock through cedar-policy.
+regex = "1.13"
+# The event parser of `saphyr` (design/01 §9 [decision] 1): its loader resolves aliases and
+# merges duplicate keys before the strict dialect could refuse them.
+saphyr-parser = "0.2"
+slack-morphism = "2.31"
+sqlx = { version = "0.9", default-features = false, features = ["sqlite", "runtime-tokio", "macros", "migrate"] }
+
+# Crypto and identity.
+aes-gcm = "0.11"
+# The OS random source for generated keys (design/11 §3.5); already in the lock.
+getrandom = "0.4"
+argon2 = "0.6"
+base64 = "0.23"
+ed25519-dalek = "3"
+hmac = "0.13"
+# aws-lc-rs is already rustls's provider; `rust_crypto` would add `rsa` (RUSTSEC-2023-0071).
+jsonwebtoken = { version = "11", features = ["aws_lc_rs"] }
+openidconnect = "4.0"
+# `x509-parser` lets `fort up` load the existing Fort CA to issue leaves (M15c).
+rcgen = { version = "0.14", features = ["x509-parser"] }
+serde_jcs = "0.2"
+sha2 = "0.11"
+# Reads and checks the certificates `fort up` issues or reuses (M15c); `verify-aws` uses
+# aws-lc-rs, already the workspace's crypto provider.
+x509-parser = { version = "0.18", features = ["verify-aws"] }
+zeroize = "1.9"
+
+# Data, errors, CLI, diagnostics.
+clap = { version = "4.6", features = ["derive"] }
+miette = "7"
+schemars = "1.2"
+serde = { version = "1.0.228", features = ["derive"] }
+# `preserve_order`: JSON objects keep insertion order in every build. cedar-policy-core turns it
+# on anyway, so without this a crate tested alone sorted keys and the workspace did not (SPA-549).
+# Canonical bytes never depend on it: hashed and signed JSON goes through serde_jcs.
+serde_json = { version = "1.0.145", features = ["preserve_order"] }
+thiserror = "2"
+# Certificate validity from the injected clock (M15c); already in the lock through rcgen.
+time = "0.3"
+# statvfs for the pre-migration free-space check (M08i1); already in the lock through tokio.
+rustix = { version = "1.1", default-features = false, features = ["fs"] }
+toml = "1.1"
+tracing = "0.1.41"
+tracing-subscriber = "0.3.20"
+ulid = { version = "3", features = ["serde"] }
+# NFKC folding for the local-password blocklist comparison only (M25b, coordinator decision 5a
+# on #362); already in the lock.
+unicode-normalization = "0.1.26"
+
+# Test-only.
+insta = "1.49"
+proptest = "1.12"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+# Thresholds live in clippy.toml; CI runs clippy with `-D warnings`.
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Reviewed pedantic allow-list (engineering-standards §9). Add a reason for each entry.
+# `#[must_use]` goes on types whose loss is a bug (decisions, outcomes), not on every
+# pure getter that this lint would flag.
+must_use_candidate = "allow"
+# Error enums are documented on the type; per-fn `# Errors` sections repeat them.
+missing_errors_doc = "allow"
+# No panics in production paths (engineering-standards §5); tests are allowed via clippy.toml.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+unimplemented = "deny"
+todo = "deny"
+# Size and shape (engineering-standards §1).
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+too_many_arguments = "warn"

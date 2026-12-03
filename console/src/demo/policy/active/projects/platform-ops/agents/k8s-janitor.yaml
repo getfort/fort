@@ -1,0 +1,25 @@
+kind: Agent
+name: k8s-janitor
+description: Scales idle batch workloads down outside business hours
+image: registry.acme.example/agents/k8s-janitor@sha256:9a3c5e7f1b2d40869a3c5e7f1b2d40869a3c5e7f1b2d40869a3c5e7f1b2d4086
+command: ["/app/janitor"]
+binaries: ["/app/janitor"]
+resources: { cpus: 0.5, memory_mb: 512 }
+restart: on_failure
+providers: [openai]
+egress: []
+tool_access:
+  - server: k8s
+    rules:
+      - id: scale-to-zero
+        tools: [scale_deployment]
+        when:
+          - { arg: $.replicas, between: [0, 0] }
+        outcome: ask
+        reason: scale_to_zero
+        ask:
+          expiry: 30m
+          summary: Scale a deployment to zero
+      - id: reads
+        tools: [get_nodes, get_pods]
+        outcome: allow

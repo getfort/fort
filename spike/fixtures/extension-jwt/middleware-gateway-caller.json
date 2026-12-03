@@ -1,0 +1,18 @@
+{
+  "caller": "gateway",
+  "rpc": "ValidateConfig",
+  "header": {
+    "alg": "EdDSA",
+    "kid": "dfdd53eaa35cfc91",
+    "typ": "openshell-ext+jwt"
+  },
+  "claims": {
+    "aud": "urn:openshell:extension:middleware:arcology-mcp",
+    "caller_kind": "gateway",
+    "exp": 1792706752,
+    "iat": 1792703152,
+    "iss": "openshell-gateway:arcology",
+    "jti": "86b14ee6-5718-491f-a8f8-53af97dc1762",
+    "sub": "openshell-gateway:arcology"
+  }
+}

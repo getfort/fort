@@ -1,0 +1,40 @@
+kind: Agent
+name: sre-agent
+description: Investigates alerts and remediates with human approval
+image: registry.acme.example/agents/sre-agent@sha256:4b1e9d07c2a5f3e84b1e9d07c2a5f3e84b1e9d07c2a5f3e84b1e9d07c2a5f3e8
+command: ["/usr/local/bin/python3.12", "-m", "sre_agent"]
+binaries: ["/usr/local/bin/python3.12"]
+env:
+  LOG_LEVEL: info
+resources: { cpus: 1.0, memory_mb: 1024 }
+restart: on_failure
+providers: [anthropic]
+egress:
+  - name: pagerduty
+    host: api.pagerduty.com
+    ports: [443]
+    access: read-only
+tool_access:
+  - server: ops
+    rulesets: [ops-read]
+    rules:
+      - id: restart-prod
+        tools: [restart_deployment]
+        when:
+          - { arg: $.namespace, in: [checkout, payments] }
+        outcome: ask
+        reason: restart_prod
+        ask:
+          expiry: 15m
+          allow_run_grant: false
+          step_up: oidc
+          summary: Restart a production deployment
+      - id: deny-destructive
+        tools: [delete_pod, delete_deployment]
+        outcome: deny
+        reason: destructive
+  - server: k8s
+    rules:
+      - id: k8s-reads
+        tools: [get_nodes, get_pods]
+        outcome: allow

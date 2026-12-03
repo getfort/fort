@@ -1,0 +1,12 @@
+# fort-cli takes only `render` and `profiles` from the adapter (architecture §B).
+expect = [
+  "ARC-017: fort-cli may depend on fort-openshell only with features render, profiles (architecture §B); it enables `gateway`",
+  "ARC-017: fort-cli may depend on fort-openshell only with features render, profiles (architecture §B); it is built with `gateway`",
+]
+
+[crates.fort-core]
+[crates.fort-openshell]
+workspace_dep = '{ path = "crates/fort-openshell", default-features = false }'
+manifest = "[dependencies]\nfort-core.workspace = true\n[features]\nrender = []\nprofiles = []\ngateway = []"
+[crates.fort-cli]
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-openshell = { workspace = true, features = [\"render\", \"gateway\"] }"

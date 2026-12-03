@@ -1,0 +1,12 @@
+kind: ToolServer
+name: ledger-db
+description: Read access to the settlement ledger
+image: registry.sorami-pay.example/tools/ledger-db@sha256:5b2d8f405b2d8f405b2d8f405b2d8f405b2d8f405b2d8f405b2d8f405b2d8f40
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+credentials:
+  - { secret: ledger-db-dsn, env: API_TOKEN }
+backends:
+  - { host: ledger-db.internal.sorami-pay.example, ports: [443] }
+tools:
+  - { name: query }

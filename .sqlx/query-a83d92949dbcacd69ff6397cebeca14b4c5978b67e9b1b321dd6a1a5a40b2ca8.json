@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS \"n!: i64\" FROM approval_decisions\n           WHERE approval_id = ?1 AND decision = 'approve' AND voided_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "n!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a83d92949dbcacd69ff6397cebeca14b4c5978b67e9b1b321dd6a1a5a40b2ca8"
+}

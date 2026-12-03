@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE agents SET status = 'pending', status_reason = '', failure_count = 0,\n               failure_window_start = NULL, next_attempt_at = NULL\n             WHERE id = ?1 AND status IN ('crashed', 'failed')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "01c13b61029e5a2ad5645b98f1fea1e8cd7fffecd5c3a978012bcf4744a354fa"
+}

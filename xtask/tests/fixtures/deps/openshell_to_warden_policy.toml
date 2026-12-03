@@ -1,0 +1,7 @@
+expect = ["ARC-017: fort-openshell may not depend on fort-warden-policy (architecture §B)"]
+
+[crates.fort-core]
+[crates.fort-warden-policy]
+manifest = "[dependencies]\nfort-core.workspace = true"
+[crates.fort-openshell]
+manifest = "[build-dependencies]\nfort-warden-policy.workspace = true"

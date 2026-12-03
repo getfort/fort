@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# SPA-297: T-POL-016-a replaced `o` with `{"i": …}`, creating a path a `present` predicate matched.
+cc 37ccdf75aeb171f3ff5959ccc530e1145344b37b0e3ca25b4bdcdacc309c30ee
+cc 264885786b8280a69d4d80845bfbb47d1e187cd47448586018b892bcdab99137

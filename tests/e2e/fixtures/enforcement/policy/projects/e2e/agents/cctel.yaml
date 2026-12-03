@@ -1,0 +1,18 @@
+# Claude Code: idles; the test runs claude -p through exec (PRV-001). The binary is named by its resolved path (L-E1).
+kind: Agent
+name: cctel
+description: M18b Claude Code agent
+image: ${IMAGE_AGENT}
+command: ["/usr/local/bin/python3.12", "-I", "/app/probe.py", "idle"]
+binaries:
+  - /usr/local/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe
+  - /usr/local/bin/python3.12
+env: {}
+resources: { cpus: 1.0, memory_mb: 1024 }
+restart: always
+providers: [claude]
+egress: []
+tool_access:
+  - server: echo
+    rules:
+      - { id: echo, tools: [echo], outcome: allow }

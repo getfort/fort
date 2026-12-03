@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE providers SET status = ?1, recovery = ?2, updated_at = coalesce(?3, updated_at)\n         WHERE id = ?4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "2582d796d0bbfa684242f95b560e107d5b99ea685845411f7b291289b7397d06"
+}

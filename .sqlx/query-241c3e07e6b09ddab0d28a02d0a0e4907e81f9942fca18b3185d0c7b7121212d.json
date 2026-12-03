@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE tool_servers SET rev = ?1, container_id = ?2, updated_at = ?3 WHERE id = ?4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "241c3e07e6b09ddab0d28a02d0a0e4907e81f9942fca18b3185d0c7b7121212d"
+}

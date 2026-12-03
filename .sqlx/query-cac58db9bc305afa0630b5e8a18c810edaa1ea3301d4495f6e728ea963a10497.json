@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO ledger_outbox (id, stream_id, kind, payload_version, record_json, created_at)\n             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "cac58db9bc305afa0630b5e8a18c810edaa1ea3301d4495f6e728ea963a10497"
+}

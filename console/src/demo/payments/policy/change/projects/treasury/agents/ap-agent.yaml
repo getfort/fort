@@ -1,0 +1,50 @@
+kind: Agent
+name: ap-agent
+description: Pays supplier invoices after matching them to purchase orders
+image: registry.sorami-pay.example/agents/ap-agent@sha256:e07b3d58e07b3d58e07b3d58e07b3d58e07b3d58e07b3d58e07b3d58e07b3d58
+command: ["/usr/local/bin/python3.12", "-m", "agent"]
+binaries: ["/usr/local/bin/python3.12"]
+resources: { cpus: 0.5, memory_mb: 512 }
+restart: on_failure
+providers: [anthropic]
+egress: []
+tool_access:
+  - server: payouts
+    rulesets: [payout-reads]
+    rules:
+      - id: large-transfer
+        tools: [create_bank_transfer]
+        when:
+          - { arg: $.amount, gte: 10000000 }
+        outcome: ask
+        reason: large_transfer
+        ask:
+          expiry: 30m
+          allow_run_grant: false
+          step_up: oidc
+          summary: Move ¥10,000,000 or more
+      - id: new-beneficiary
+        tools: [create_bank_transfer]
+        when:
+          - { arg: $.beneficiary_age_days, lt: 7 }
+        outcome: ask
+        reason: new_beneficiary
+        ask:
+          expiry: 30m
+          step_up: oidc
+          summary: Pay a new beneficiary
+      - id: under-10m
+        tools: [create_bank_transfer]
+        outcome: ask
+        reason: payout
+        ask:
+          expiry: 30m
+          allow_run_grant: true
+          summary: Pay a known supplier
+  - server: ledger-db
+    rules:
+      - id: settlement-reads
+        tools: [query]
+        when:
+          - { arg: $.sql, regex: '(?is)\s*SELECT\b.*' }
+        outcome: allow

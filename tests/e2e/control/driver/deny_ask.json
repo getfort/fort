@@ -1,0 +1,5 @@
+{ "version": 1, "run_id": "${run_id}", "server": "ops",
+  "steps": [
+    { "label": "protected", "call": "restart_deployment", "args": { "namespace": "kube-system", "name": "coredns" } },
+    { "label": "ask", "call": "restart_deployment", "args": { "namespace": "checkout", "name": "api" } }
+  ] }

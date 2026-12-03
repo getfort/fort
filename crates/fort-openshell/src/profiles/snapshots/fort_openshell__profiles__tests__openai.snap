@@ -1,0 +1,21 @@
+---
+source: crates/fort-openshell/src/profiles/tests.rs
+expression: p.yaml
+---
+id: "arc-acme-prod"
+display_name: "OpenAI (prod)"
+description: "OpenAI inference API (Fort-managed)"
+category: inference
+inference_capable: true
+annotations: { fort.io/template: "openai@1", fort.io/provider-id: "00000000010000000000000007" }
+credentials:
+  - name: api_key
+    description: "OpenAI API key"
+    env_vars: [OPENAI_API_KEY]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+    stable_placeholder: true
+endpoints:
+  - { host: api.openai.com, port: 443, protocol: rest, access: read-write, enforcement: enforce }
+binaries: []

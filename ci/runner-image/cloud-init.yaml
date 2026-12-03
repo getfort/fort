@@ -1,0 +1,47 @@
+#cloud-config
+# The golden image of the e2e VM (M18a, build-plan §8.1): Ubuntu 24.04, Docker 28, the Rust
+# toolchain and the tools `cargo xtask e2e` calls, plus /etc/fort-e2e-disposable, the marker
+# only this file writes and the only way `cargo xtask e2e` runs in place outside a GitHub-hosted
+# runner. Used by the local Multipass path (`multipass launch --cloud-init`), and by
+# self-hosted runners if the owner ever chooses them.
+package_update: true
+package_upgrade: false
+packages:
+  - build-essential
+  - ca-certificates
+  - curl
+  - git
+  - gnupg
+  - iproute2
+  - iputils-ping
+  - libssl-dev
+  - nftables
+  - pkg-config
+  - python3
+  - tar
+write_files:
+  - path: /etc/fort-e2e-disposable
+    permissions: "0644"
+    content: |
+      This machine is disposable: cargo xtask e2e may install Fort on it and change its
+      firewall and resolver.
+  - path: /etc/profile.d/fort-e2e.sh
+    permissions: "0644"
+    content: |
+      export RUSTUP_HOME=/opt/rustup
+      export CARGO_HOME=/opt/cargo
+      export PATH=/opt/cargo/bin:$PATH
+runcmd:
+  # Docker 28 from Docker's apt repository, held so an upgrade never moves it.
+  - install -m 0755 -d /etc/apt/keyrings
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+  - chmod a+r /etc/apt/keyrings/docker.asc
+  - echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" > /etc/apt/sources.list.d/docker.list
+  - apt-get update
+  - apt-get install -y 'docker-ce=5:28.*' 'docker-ce-cli=5:28.*' containerd.io
+  - apt-mark hold docker-ce docker-ce-cli containerd.io
+  - systemctl enable --now docker
+  # rustup with no toolchain: the checkout's rust-toolchain.toml selects the pinned one on
+  # the first cargo call, before the egress guard goes up.
+  - curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo sh -s -- -y --no-modify-path --default-toolchain none
+  - mkdir -p /opt/fort-src

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE providers SET spec_json = ?1, openshell_request_id = ?2, updated_at = ?3\n             WHERE id = ?4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "77987d738d74d59993c2f72b06f4e0f5466c30c7afd89e3538c88cab0634970e"
+}

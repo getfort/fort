@@ -1,0 +1,206 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, approval_id, principal_id, decision, grant_scope, grant_hash,\n               binding_digest, method, issuer, nonce, state, failure, created_at, expires_at,\n               consumed_at,local_credential_epoch\n             FROM step_up_challenges WHERE id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "approval_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "approval_id"
+          }
+        }
+      },
+      {
+        "name": "principal_id",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "principal_id"
+          }
+        }
+      },
+      {
+        "name": "decision",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "decision"
+          }
+        }
+      },
+      {
+        "name": "grant_scope",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "grant_scope"
+          }
+        }
+      },
+      {
+        "name": "grant_hash",
+        "ordinal": 5,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "grant_hash"
+          }
+        }
+      },
+      {
+        "name": "binding_digest",
+        "ordinal": 6,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "binding_digest"
+          }
+        }
+      },
+      {
+        "name": "method",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "method"
+          }
+        }
+      },
+      {
+        "name": "issuer",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "issuer"
+          }
+        }
+      },
+      {
+        "name": "nonce",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "nonce"
+          }
+        }
+      },
+      {
+        "name": "state",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "name": "failure",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "failure"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "expires_at",
+        "ordinal": 13,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "expires_at"
+          }
+        }
+      },
+      {
+        "name": "consumed_at",
+        "ordinal": 14,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "consumed_at"
+          }
+        }
+      },
+      {
+        "name": "local_credential_epoch",
+        "ordinal": 15,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "local_credential_epoch"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "64351ee59f171706067adf29764d5b5af85b1190556d4da4fe548378272ed3ca"
+}

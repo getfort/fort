@@ -1,0 +1,446 @@
+name: release
+
+# The Fort release (build-plan M20a; RELEASING.md). The owner pushes every tag: `probe-<v>` pushes
+# the probe image; `v<v>` runs every gate on the tagged commit and makes a draft (`-rc[.N]`: a dry
+# run, never published). Only a tag whose commit is on main, with main's signing key, is built,
+# signed or published. The owner signs on their Mac; a `publish` dispatch verifies the draft is
+# exactly what that commit's successful push run assembled and tested, then publishes.
+# `assemble` needs every gate.
+#
+# Fixed style, checked by `xtask/src/release/workflow.rs`: jobs at two spaces, keys at four,
+# `needs:` and matrix lists inline.
+
+on:
+  push:
+    tags: ["v*", "probe-*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "The signed draft's tag to publish (never an rc)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  # `gh` for artefacts and the draft; each job's `permissions` bound what it can do.
+  GH_TOKEN: ${{ github.token }}
+  TAG: ${{ inputs.publish || github.ref_name }}
+  PROBE: ghcr.io/getfort/fort-probe
+  # minisign from Ubuntu 24.04's signed archive, pinned to one version (#212 review; impl-plan).
+  MINISIGN_APT: "0.11-1"
+
+jobs:
+  probe-build:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'probe-')
+    strategy:
+      matrix:
+        platform: [amd64, arm64]
+    runs-on: ${{ matrix.platform == 'amd64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - run: docker buildx create --use
+      - name: Build and push by digest
+        run: |
+          docker buildx build examples/probe --platform "linux/${{ matrix.platform }}" --provenance=false \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.version=${TAG#probe-}" \
+            --label "org.opencontainers.image.licenses=$(sed -n 's/^license = "\(.*\)"/\1/p' Cargo.toml)" \
+            --output "type=image,name=${PROBE},push-by-digest=true,push=true" --metadata-file meta.json
+          jq -r '."containerimage.digest"' meta.json > digest-${{ matrix.platform }}.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: probe-digest-${{ matrix.platform }}
+          path: digest-${{ matrix.platform }}.txt
+
+  probe-index:
+    needs: [probe-build]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - run: gh run download "${GITHUB_RUN_ID}" -p 'probe-digest-*' -D digests
+      - name: Merge into one index and check it
+        run: |
+          sed "s|^|${PROBE}@|" digests/*/digest-*.txt | xargs docker buildx imagetools create -t "${PROBE}:${TAG#probe-}"
+          digest="$(docker buildx imagetools inspect "${PROBE}:${TAG#probe-}" --format '{{json .Manifest}}' | jq -r .digest)"
+          cargo xtask release probe-check "${PROBE}@${digest}"
+          echo "Pin in the release-prep PR: probe = \"${PROBE}@${digest}\"" >> "$GITHUB_STEP_SUMMARY"
+
+  preflight:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      rc: ${{ steps.pre.outputs.rc }}
+      previous: ${{ steps.pre.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - id: pre
+        run: cargo xtask release preflight --tag "$TAG" >> "$GITHUB_OUTPUT"
+
+  contracts:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: cargo xtask contracts
+
+  buf:
+    needs: [preflight]
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-24.04
+    env:
+      BUF_VERSION: "1.73.0"
+      BUF_SHA256: 8f2986298ad08f0cc1bf999b9797b7c383adf32d7edf0f73d6f1e1a701baeac1
+      PREVIOUS: ${{ needs.preflight.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Install buf (pinned, checksum-verified, as buf.yml)
+        run: |
+          sudo curl -sSfL -o /usr/local/bin/buf "https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/buf-Linux-x86_64"
+          echo "${BUF_SHA256}  /usr/local/bin/buf" | sha256sum --check --strict
+          sudo chmod +x /usr/local/bin/buf
+      - run: buf lint
+      - if: env.PREVIOUS == ''
+        run: echo "::notice::No previous release, so buf breaking is skipped until the first one (API-003)."
+      - if: env.PREVIOUS != ''
+        run: buf breaking --against ".git#tag=${PREVIOUS}"
+
+  bench:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'v')
+    uses: ./.github/workflows/bench.yml
+    with:
+      enforce: true
+    permissions:
+      contents: read
+      pull-requests: write
+
+  # The static build's bench, enforced like `bench`, on the same runner and for the same reason
+  # (bench.yml): the 2-CPU `ubuntu-24.04` cannot hold the gate and its load (SPA-672).
+  bench-musl:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'v')
+    runs-on: fort-ci
+    timeout-minutes: 40
+    env:
+      FORT_BENCH_ENFORCE: "1"
+      # It publishes nothing and needs no `gh`: the workflow's token stays off this self-hosted job.
+      GH_TOKEN: ""
+    steps:
+      # The self-hosted runner image is minimal: no C toolchain, no rustup (SPA-575). bench.yml's
+      # list, plus musl-tools and cmake for the C parts of the static build (aws-lc-sys, mimalloc).
+      - name: Install build tools (self-hosted runner)
+        if: runner.environment == 'self-hosted'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libssl-dev zstd git curl jq python3 unzip ca-certificates musl-tools cmake
+          if ! command -v rustup > /dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
+          fi
+          echo "${CARGO_HOME:-$HOME/.cargo}/bin" >> "$GITHUB_PATH"
+      - name: Install musl-tools (hosted runner)
+        if: runner.environment == 'github-hosted'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - run: rustup target add x86_64-unknown-linux-musl
+      - run: cargo bench --locked --target x86_64-unknown-linux-musl -p fort-warden-gate --bench gate
+
+  build:
+    needs: [preflight]
+    strategy:
+      matrix:
+        arch: [x86_64, aarch64]
+    runs-on: ${{ matrix.arch == 'x86_64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: command -v rustup || { curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none; echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"; }
+      - run: sudo apt-get update && sudo apt-get install -y musl-tools
+      # `release build` runs `cargo xtask console build` first (design/17 §2.5); console.yml's pins.
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22.23.4"
+      - run: npm install --global "pnpm@10.28.0" && node --version && pnpm --version
+      - run: cargo xtask release build --target "${{ matrix.arch }}-unknown-linux-musl" --out "dist/${{ matrix.arch }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-${{ matrix.arch }}
+          path: dist/${{ matrix.arch }}
+
+  e2e:
+    needs: [build]
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [enforcement, control, ops, security]
+        arch: [x86_64, aarch64]
+    runs-on: ${{ matrix.arch == 'x86_64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    # ops builds seven synthetic releases (75–95 min on a runner) before its suite (SPA-681).
+    timeout-minutes: ${{ matrix.suite == 'ops' && 210 || 120 }}
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          if ! command -v rustup; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
+            export PATH="$HOME/.cargo/bin:$PATH"
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+          rustup toolchain install
+      # GitHub's runner differs from a stock Ubuntu host in two ways the suites trip on (SPA-642):
+      # - At boot it writes XDG_CONFIG_HOME=/home/runner/.config into /etc/environment, and sudo's
+      #   pam_env hands that to every `sudo -u <user>` session (`-H` does not stop it), so another
+      #   user's `fort` writes to the runner's home and is refused.
+      # - /etc/hosts lacks the machine's own name, so every sudo looks it up in DNS, which the
+      #   egress check reports as names outside the allowlist.
+      - name: Make the runner a stock Ubuntu host
+        run: |
+          sudo sed -i '/^XDG_CONFIG_HOME=/d' /etc/environment
+          h=$(hostname)
+          # What the host resolves its own names with (SPA-681: the AWS-hosted runners).
+          echo "hostname: $h; hostname -f: $(hostname -f 2>/dev/null || echo '?')"
+          grep '^hosts:' /etc/nsswitch.conf || true
+          cat /etc/hosts
+          if ! awk -v h="$h" '{sub(/#.*/, ""); for (i = 2; i <= NF; i++) if ($i == h) f = 1} END {exit !f}' /etc/hosts; then
+            echo "127.0.1.1 $h" | sudo tee -a /etc/hosts
+          fi
+      # GitHub's runners start with too little free disk for the suites: ops needs 20 GiB for its
+      # loop filesystem after seven synthetic release builds, and below 1 GiB fortd's ledger
+      # rightly refuses OCSF (LED-019), as it did on x86 (SPA-681, coordinator decisions on
+      # #432). Only these four SDKs of the runner image go, which no suite uses (not Docker, not
+      # the toolchain); the step fails if it frees nothing.
+      - name: Free the runner's disk
+        run: |
+          before=$(df -B1 --output=avail / | tail -n 1 | tr -d ' ')
+          df -h /
+          removed=0
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; do
+            if [ -e "$d" ]; then
+              sudo rm -rf "$d"
+              removed=$((removed + 1))
+            fi
+          done
+          df -h /
+          after=$(df -B1 --output=avail / | tail -n 1 | tr -d ' ')
+          # An empty or garbled reading fails the step instead of skipping the comparison.
+          case "$before$after" in
+            *[!0-9]*) echo "::error::df gave no free-space reading (before '$before', after '$after')"; exit 1 ;;
+          esac
+          if [ -z "$before" ] || [ -z "$after" ] || [ "$removed" -eq 0 ] || [ "$after" -le "$before" ]; then
+            echo "::error::the disk cleanup freed nothing (removed $removed folders)"
+            exit 1
+          fi
+      # The gate's xtask is built as the runner user before root's cargo run takes `target/`, and
+      # is then called directly: no cargo runs as this user after the sudo one.
+      - run: cargo build --package xtask
+      - run: gh run download "${GITHUB_RUN_ID}" -n "dist-${{ matrix.arch }}" -D "dist/${{ matrix.arch }}"
+      - name: Restore the binaries' exec bits (artifacts store files 0644; the gates bind their hashes)
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: chmod 0755 "dist/${ARCH}/fort" "dist/${ARCH}/fortd"
+      - name: The suite on the shipped binaries, then its release gate
+        env:
+          GH_TOKEN: ""
+          FORT_E2E_BIN_DIR: dist/${{ matrix.arch }}
+          FORT_E2E_REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" cargo xtask e2e --suite "${{ matrix.suite }}"
+          code=$?
+          set -e
+          sudo chown -R "$USER" target/e2e
+          run="$(find target/e2e -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -n | tail -n 1 | cut -d' ' -f2)"
+          ./target/debug/xtask release e2e-result --run "$run" --dist "dist/${{ matrix.arch }}" --exit-code "$code" --out "gate-${{ matrix.suite }}-${{ matrix.arch }}.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gate-${{ matrix.suite }}-${{ matrix.arch }}
+          path: gate-${{ matrix.suite }}-${{ matrix.arch }}.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: e2e-${{ matrix.suite }}-${{ matrix.arch }}
+          path: target/e2e/
+
+  live:
+    needs: [preflight]
+    strategy:
+      matrix:
+        arch: [x86_64, aarch64]
+    runs-on: ${{ matrix.arch == 'x86_64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: command -v rustup || { curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none; echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"; }
+      - env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - run: cargo xtask release verify --live --arch "${{ matrix.arch }}"
+
+  assemble:
+    needs: [preflight, contracts, buf, bench, bench-musl, build, e2e, live]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: gh run download "${GITHUB_RUN_ID}" -p 'dist-*' -D downloads && gh run download "${GITHUB_RUN_ID}" -p 'gate-*' -D downloads
+      - name: Lay out dist/
+        run: |
+          mkdir -p dist/gates
+          mv downloads/dist-x86_64 dist/x86_64 && mv downloads/dist-aarch64 dist/aarch64
+          chmod 0755 dist/x86_64/fort dist/x86_64/fortd dist/aarch64/fort dist/aarch64/fortd
+          for f in downloads/gate-*/gate-*.json; do b="$(basename "$f")"; mv "$f" "dist/gates/${b#gate-}"; done
+      - run: cargo xtask release assemble --tag "$TAG" --in dist --out out
+      - run: cargo xtask release verify out --unsigned
+      # What `sign` and `publish` hold the draft to: byte for byte this run's SHA256SUMS.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: assembled-sums
+          path: out/SHA256SUMS
+      # What `dry-run-install` installs from: a draft is hidden from its read-only token.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: assembled-release
+          path: out/
+      - run: sudo apt-get update && sudo apt-get install -y "minisign=${MINISIGN_APT}"
+      - name: Ephemeral signing round trip (no secret in CI)
+        run: |
+          mkdir -p "$RUNNER_TEMP/rt" && cp out/SHA256SUMS "$RUNNER_TEMP/rt/"
+          minisign -G -W -p "$RUNNER_TEMP/eph.pub" -s "$RUNNER_TEMP/eph.key"
+          minisign -S -l -s "$RUNNER_TEMP/eph.key" -m "$RUNNER_TEMP/rt/SHA256SUMS"
+          cargo xtask release verify "$RUNNER_TEMP/rt" --signature-only --trusted-key "$RUNNER_TEMP/eph.pub"
+          cp "$RUNNER_TEMP/eph.pub" eph.pub
+      - name: Draft release
+        run: gh release create "$TAG" --draft --notes-file out/RELEASE-NOTES.md ${{ needs.preflight.outputs.rc == 'true' && '--prerelease' || '' }} out/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ephemeral-pubkey
+          path: eph.pub
+
+  dry-run-install:
+    needs: [assemble]
+    strategy:
+      matrix:
+        arch: [x86_64, aarch64]
+    runs-on: ${{ matrix.arch == 'x86_64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # `fort up` refuses a host with less than 10 GiB free (S01 disk); a stock runner can
+      # start below that, so this job frees the same folders the e2e jobs do.
+      - name: Free the runner's disk
+        run: |
+          before=$(df -B1 --output=avail / | tail -n 1 | tr -d ' ')
+          df -h /
+          removed=0
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; do
+            if [ -e "$d" ]; then
+              sudo rm -rf "$d"
+              removed=$((removed + 1))
+            fi
+          done
+          df -h /
+          after=$(df -B1 --output=avail / | tail -n 1 | tr -d ' ')
+          # An empty or garbled reading fails the step instead of skipping the comparison.
+          case "$before$after" in
+            *[!0-9]*) echo "::error::df gave no free-space reading (before '$before', after '$after')"; exit 1 ;;
+          esac
+          if [ -z "$before" ] || [ -z "$after" ] || [ "$removed" -eq 0 ] || [ "$after" -le "$before" ]; then
+            echo "::error::the disk cleanup freed nothing (removed $removed folders)"
+            exit 1
+          fi
+      - run: command -v rustup || { curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none; echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"; }
+      - run: sudo apt-get update && sudo apt-get install -y "minisign=${MINISIGN_APT}"
+      - run: gh run download "${GITHUB_RUN_ID}" -n assembled-release -D rel
+      # The private probe's path (plan decision 2a): logged in with this job's read-only token,
+      # on an empty image cache, `install.sh --probe-login` pre-pulls the pinned digest.
+      - env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: An empty image cache for the probe
+        run: |
+          docker image ls -q "$PROBE" | xargs -r docker image rm -f
+          [ -z "$(docker image ls -q "$PROBE")" ]
+      - name: Sign a copy with a fresh key, and install from it
+        run: |
+          minisign -G -W -p eph.pub -s eph.key
+          minisign -S -l -s eph.key -m rel/SHA256SUMS
+          cargo xtask release render-install --pubkey eph.pub --out rel/install.sh
+          sh rel/install.sh --from "$PWD/rel" --dir "$PWD/fort-install" --probe-login
+      - name: The pinned probe digest is present
+        run: |
+          pin="$(sed -n 's/^probe *= *"\([^"]*@sha256:[0-9a-f]\{64\}\)".*/\1/p' fort-install/release.toml)"
+          [ -n "$pin" ]
+          docker image inspect "$pin" > /dev/null
+      - name: A changed archive must not install
+        run: |
+          cp -r rel bad && f="$(ls bad/*-${{ matrix.arch }}-linux.tar.gz)"
+          # Flip every bit of one byte, so the copy always differs, whatever that byte was.
+          python3 -I -c 'import sys; p = sys.argv[1]; d = bytearray(open(p, "rb").read()); d[100] ^= 0xFF; open(p, "wb").write(d)' "$f"
+          if cmp -s "$f" "rel/$(basename "$f")"; then echo "the archive was not changed"; exit 1; fi
+          if sh bad/install.sh --from "$PWD/bad" --dir "$PWD/bad-install"; then echo "a tampered archive installed"; exit 1; fi
+      # `--no-console`: the console rightly refuses to plan with no identity provider, and
+      # dry-run-check reads only S05-S07 (the install guide's `fort up --dry-run --no-console`).
+      - name: The dry run, failing on its own exit status, not tee's
+        run: |
+          set -o pipefail
+          sudo ./fort-install/fort up --dry-run --yes --no-console | tee up.txt
+      - run: cargo xtask release dry-run-check --arch "${{ matrix.arch }}" up.txt
+
+  publish:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - run: case "$TAG" in *-rc*) echo "rc tags are never published"; exit 1;; esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.publish }}
+          fetch-depth: 0
+      # Signed verification runs the minisign executable, as in `assemble`.
+      - run: sudo apt-get update && sudo apt-get install -y "minisign=${MINISIGN_APT}"
+      # The tag on main with main's key; the draft byte for byte what this commit's successful
+      # push run assembled, its binaries the ones that run's e2e gates tested; signed; published.
+      - run: cargo xtask release publish --tag "$TAG"

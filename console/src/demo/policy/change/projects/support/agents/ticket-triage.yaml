@@ -1,0 +1,16 @@
+kind: Agent
+name: ticket-triage
+description: Tags and routes incoming support tickets
+image: registry.acme.example/agents/ticket-triage@sha256:5d7f9b1c3e0a24685d7f9b1c3e0a24685d7f9b1c3e0a24685d7f9b1c3e0a2468
+command: ["/app/triage"]
+binaries: ["/app/triage"]
+resources: { cpus: 0.5, memory_mb: 512 }
+restart: on_failure
+providers: [anthropic]
+egress: []
+tool_access:
+  - server: zendesk
+    rules:
+      - id: triage
+        tools: [get_ticket, tag_ticket, assign_ticket]
+        outcome: allow

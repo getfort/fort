@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO roles (org_id, name, description, permissions_json, builtin, created_at,\n           updated_at)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)\n         ON CONFLICT (org_id, name) DO UPDATE SET description = ?3, permissions_json = ?4,\n           builtin = ?5, updated_at = ?6",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "b03abd2f912bbc19965ed034fbd667ee2c5034ef60bf4d0fdb44940dbc885de6"
+}

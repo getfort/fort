@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO applies (id, org_id, bundle_hash, previous_hash, applied_by, request_id,\n           state, diff_json, diff_version, created_at)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'staged', ?7, ?8, ?9)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "fd7a3d611d8957cbbaa2d3fef28add02656a84663275ea20d8bf29f97cbbb540"
+}

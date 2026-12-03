@@ -1,0 +1,13 @@
+# A forwarding feature named `test-support` is allowed at its own crate, but a production
+# dependent that turns it on ships both features (TLH-014).
+expect = [
+    "TLH-014: fort-api's production build enables fort-reconciler's `test-support` feature (fort-api -> fort-reconciler); only [dev-dependencies] may (TLH-014)",
+    "TLH-014: fort-api's production build enables fort-toolhost's `test-support` feature (fort-api -> fort-reconciler -> fort-toolhost); only [dev-dependencies] may (TLH-014)",
+]
+
+[crates.fort-toolhost]
+manifest = "[features]\ntest-support = []"
+[crates.fort-reconciler]
+manifest = "[dependencies]\nfort-toolhost.workspace = true\n[features]\ntest-support = [\"fort-toolhost/test-support\"]"
+[crates.fort-api]
+manifest = "[dependencies]\nfort-reconciler = { workspace = true, features = [\"test-support\"] }"

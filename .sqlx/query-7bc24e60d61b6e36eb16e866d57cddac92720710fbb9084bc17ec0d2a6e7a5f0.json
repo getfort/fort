@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO providers (id, project_id, name, kind, credential_mode, spec_json,\n               spec_version, env_json, template_version, profile_id, profile_sha256, status,\n               recovery, openshell_request_id, created_at, created_by, updated_at)\n             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?15)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 16
+    },
+    "nullable": []
+  },
+  "hash": "7bc24e60d61b6e36eb16e866d57cddac92720710fbb9084bc17ec0d2a6e7a5f0"
+}

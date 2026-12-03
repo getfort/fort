@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO sandboxes (sandbox_id, org_id, agent_id, generation, sandbox_name, workspace,\n           bundle_hash, intent_static_hash, intent_network_hash, last_op_id, adopted, created_at)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 12
+    },
+    "nullable": []
+  },
+  "hash": "2f9162b7189731ef820e46d952e5fafbfffb7bb8c4c2941cd5d05910424e8fcb"
+}

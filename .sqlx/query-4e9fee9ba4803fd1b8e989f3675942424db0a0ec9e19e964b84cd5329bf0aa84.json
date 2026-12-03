@@ -1,0 +1,170 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT project_id, name, kind, version, alg, aad_context, kek_id, nonce, ciphertext,\n                    created_at, created_by, updated_at, updated_by\n             FROM tool_secrets WHERE project_id = ?1 AND name = ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "project_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "project_id"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "version",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "version"
+          }
+        }
+      },
+      {
+        "name": "alg",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "alg"
+          }
+        }
+      },
+      {
+        "name": "aad_context",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "aad_context"
+          }
+        }
+      },
+      {
+        "name": "kek_id",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "kek_id"
+          }
+        }
+      },
+      {
+        "name": "nonce",
+        "ordinal": 7,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "nonce"
+          }
+        }
+      },
+      {
+        "name": "ciphertext",
+        "ordinal": 8,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "ciphertext"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "created_by",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "created_by"
+          }
+        }
+      },
+      {
+        "name": "updated_at",
+        "ordinal": 11,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "name": "updated_by",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_secrets",
+            "name": "updated_by"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "4e9fee9ba4803fd1b8e989f3675942424db0a0ec9e19e964b84cd5329bf0aa84"
+}

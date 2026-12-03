@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, diff_version, diff_json FROM applies\n         WHERE state = 'committed' AND authorised_by IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "diff_version",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "diff_version"
+          }
+        }
+      },
+      {
+        "name": "diff_json",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "diff_json"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "60ddb18fb34a9bcf35fe609631e2af52c31a2d3cdf2bb55f0c95ff00be9b7a7d"
+}

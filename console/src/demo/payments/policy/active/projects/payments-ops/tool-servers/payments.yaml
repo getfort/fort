@@ -1,0 +1,14 @@
+kind: ToolServer
+name: payments
+description: Card payments, refunds and authorizations
+image: registry.sorami-pay.example/tools/payments@sha256:7c4e0a937c4e0a937c4e0a937c4e0a937c4e0a937c4e0a937c4e0a937c4e0a93
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+credentials:
+  - { secret: payments-api-token, env: API_TOKEN }
+backends:
+  - { host: payments.internal.sorami-pay.example, ports: [443] }
+tools:
+  - { name: get_payment }
+  - { name: issue_refund, destructive: true }
+  - { name: void_authorization, destructive: true }

@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT b.principal_id AS \"principal_id!\", l.state AS state FROM role_bindings b JOIN principals p ON p.id=b.principal_id AND p.org_id=b.org_id LEFT JOIN local_accounts l ON l.principal_id=b.principal_id AND l.org_id=b.org_id WHERE b.org_id=?1 AND b.role='admin' AND b.scope='global' AND p.disabled_at IS NULL ORDER BY b.principal_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "principal_id!",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "role_bindings",
+            "name": "principal_id"
+          }
+        }
+      },
+      {
+        "name": "state",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "state"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "9aa6fe41703f9eac8b489b386b2ae51e15ea9d7015f69344db9a3b520bbe0087"
+}

@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM step_up_challenges WHERE state = 'waiting' AND expires_at <= ?1\n             ORDER BY expires_at, id LIMIT ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c6cb2a4625f502bd0792ed329a8c3cc5587dc1548057d22b49e6f37e2cd8bbdc"
+}

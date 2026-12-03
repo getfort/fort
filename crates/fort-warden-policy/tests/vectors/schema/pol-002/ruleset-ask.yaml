@@ -1,0 +1,11 @@
+# file: projects/p/rulesets/r.yaml
+# expect: E0201
+kind: Ruleset
+name: r
+server: s
+rules:
+  - id: r1
+    tools: [t]
+    outcome: ask
+    reason: needs_review
+    ask: { expiry: 5m, timeout: 5m }

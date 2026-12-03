@@ -1,0 +1,8 @@
+{
+  "evidence": "`migrated(Db::State)` builds the fixture pool these statements run on.",
+  "calls": [
+    {"path": "crates/fort-store/tests/migrations/state_vectors.rs", "ordinal": 1, "hash": "b182c6862d3b66ccbf1b4edc23805dd12a89a5ffda0eb2193c927b69d06c8b9b", "owner": "state"},
+    {"path": "crates/fort-store/tests/migrations/state_vectors.rs", "ordinal": 2, "hash": "5166124b8fa62157b830b0e394e8de00207186bd3e5f9fa47e8014408f8a93de", "owner": "state"},
+    {"path": "crates/fort-store/tests/migrations/state_vectors.rs", "ordinal": 3, "hash": "2ab8d2457b215c9de26948cb3a61a80e08e377d47f6c6a776a7bad820ea9df70", "owner": "state"}
+  ]
+}

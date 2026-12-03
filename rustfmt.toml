@@ -1,0 +1,3 @@
+# rustfmt defaults (engineering-standards §9); only the edition is set.
+edition = "2024"
+style_edition = "2024"

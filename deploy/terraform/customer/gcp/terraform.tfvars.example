@@ -1,0 +1,45 @@
+name          = "fort"
+project_id    = "your-billing-enabled-project"
+region        = "us-central1"
+zone          = "us-central1-a"
+image_name    = "ubuntu-2404-noble-amd64-vREPLACE" # exact image in ubuntu-os-cloud
+console_cidrs = ["203.0.113.4/32"] # replace with your public egress IP or reachable network
+
+bootstrap_secret_id      = "fort-bootstrap" # existing secret in this project
+bootstrap_secret_version = "1"              # exact numbered version, not latest
+# dns_zone_name = "company-public" # existing public Cloud DNS zone; else add A record yourself
+# subnet_cidr = "10.80.0.0/24"      # new dedicated network; avoid Docker/backend overlaps
+
+# SSH is off by default. OS Login permissions are needed in addition to this CIDR:
+# ssh_cidrs = ["203.0.113.4/32"]
+
+# Supply binaries from the SAME qualified Linux x86_64 build, with console assets embedded.
+# Use direct HTTPS URLs, not redirecting GitHub links, signed URLs or latest.
+fort = {
+  hostname         = "fort.company.com"
+  environment_name = "Production"
+  fort_url         = "https://builds.company.com/fort/BUILD/fort"
+  fort_sha256      = "REPLACE_WITH_64_LOWERCASE_HEX_CHARACTERS"
+  fortd_url        = "https://builds.company.com/fort/BUILD/fortd"
+  fortd_sha256     = "REPLACE_WITH_64_LOWERCASE_HEX_CHARACTERS"
+
+  oidc_issuer       = "https://idp.company.com/REALM"
+  oidc_client_id    = "fort-device"
+  oidc_groups_claim = "groups"
+  # oidc_audience = "..."  # only if your issuer's expected ID-token audience differs
+
+  # Set only if the browser uses a different client. Its secret, if required, goes
+  # in the existing bootstrap secret, never in this file. Step-up uses the device client.
+  console_oidc_client_id = "fort-web"
+  # step_up_client_id = "..."  # defaults to oidc_client_id
+
+  admin_group = "fort-admins"  # must be emitted by the issuer in oidc_groups_claim
+  # Alternatively remove admin_group and set admin_subject = "immutable OIDC sub"
+}
+
+# Or sign in without an identity provider (local mode): delete the oidc_*, console/step-up
+# client and admin_* lines above, and set:
+# auth_mode          = "local"
+# credential_readers = ["group:fort-operators@company.com"] # who may read the first password
+# local_admin_username = "admin"
+# Then the bootstrap secret holds only tls_certificate and tls_private_key.

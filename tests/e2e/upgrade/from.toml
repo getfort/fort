@@ -1,0 +1,13 @@
+# The published release the `upgrade` suite installs first and upgrades in place (M26a; read by
+# xtask/src/e2e/previous.rs before the egress guard goes up). Each archive's sha256 is from the
+# release's SHA256SUMS, whose minisign signature verifies against the owner's release key
+# (key id 8C23CCEAFCFD30E2; trusted comment "fort 0.0.0 719ff73e8ad3"), checked 2026-11-27.
+tag = "v0.0.0"
+
+[x86_64]
+url    = "https://github.com/getfort/fort/releases/download/v0.0.0/fort-0.0.0-x86_64-linux.tar.gz"
+sha256 = "b5d5fea78a21cf9107db428f0662ce4a85a697a90cba1b6e81f4586b0f4d278d"
+
+[aarch64]
+url    = "https://github.com/getfort/fort/releases/download/v0.0.0/fort-0.0.0-aarch64-linux.tar.gz"
+sha256 = "24aaae391c44171854491642d4c1b07bdb38c1b255d9e676fb2ff084c778f580"

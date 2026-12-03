@@ -1,0 +1,101 @@
+---
+source: crates/fort-warden-cedar/src/engine_tests.rs
+expression: "a.files[\"schema.cedarschema\"]"
+---
+namespace Fort::Tools {
+  entity Project;
+  entity Agent in [Project] { name: String };
+  entity ToolServer in [Project] { name: String };
+  entity Tool in [ToolServer] { name: String };
+  action "call";
+  action "call:sre/ops/delete_deployment" in ["call"] appliesTo {
+    principal: [Agent],
+    resource: [Tool],
+    context: {
+      args: {},
+      present: Set<String>,
+      invalid: Set<String>,
+      facts: Set<String>
+    }
+  };
+  action "call:sre/ops/delete_pod" in ["call"] appliesTo {
+    principal: [Agent],
+    resource: [Tool],
+    context: {
+      args: {},
+      present: Set<String>,
+      invalid: Set<String>,
+      facts: Set<String>
+    }
+  };
+  action "call:sre/ops/describe_deployment" in ["call"] appliesTo {
+    principal: [Agent],
+    resource: [Tool],
+    context: {
+      args: {},
+      present: Set<String>,
+      invalid: Set<String>,
+      facts: Set<String>
+    }
+  };
+  action "call:sre/ops/get_logs" in ["call"] appliesTo {
+    principal: [Agent],
+    resource: [Tool],
+    context: {
+      args: { a_tail_lines?: Long },
+      present: Set<String>,
+      invalid: Set<String>,
+      facts: Set<String>
+    }
+  };
+  action "call:sre/ops/list_deployments" in ["call"] appliesTo {
+    principal: [Agent],
+    resource: [Tool],
+    context: {
+      args: {},
+      present: Set<String>,
+      invalid: Set<String>,
+      facts: Set<String>
+    }
+  };
+  action "call:sre/ops/query_metrics" in ["call"] appliesTo {
+    principal: [Agent],
+    resource: [Tool],
+    context: {
+      args: {},
+      present: Set<String>,
+      invalid: Set<String>,
+      facts: Set<String>
+    }
+  };
+  action "call:sre/ops/restart_deployment" in ["call"] appliesTo {
+    principal: [Agent],
+    resource: [Tool],
+    context: {
+      args: { a_namespace?: String },
+      present: Set<String>,
+      invalid: Set<String>,
+      facts: Set<String>
+    }
+  };
+  action "call:sre/ops/rollback_deployment" in ["call"] appliesTo {
+    principal: [Agent],
+    resource: [Tool],
+    context: {
+      args: { a_namespace?: String },
+      present: Set<String>,
+      invalid: Set<String>,
+      facts: Set<String>
+    }
+  };
+  action "call:sre/ops/scale_deployment" in ["call"] appliesTo {
+    principal: [Agent],
+    resource: [Tool],
+    context: {
+      args: { a_namespace?: String, a_replicas?: Long },
+      present: Set<String>,
+      invalid: Set<String>,
+      facts: Set<String>
+    }
+  };
+}

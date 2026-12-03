@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE applies SET authorised_by = ?1 WHERE id = ?2 AND authorised_by IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "e35bc741877cde0ab97e75ca5cccebd7f9d72478388adfcfa9e0c04d90cfc817"
+}

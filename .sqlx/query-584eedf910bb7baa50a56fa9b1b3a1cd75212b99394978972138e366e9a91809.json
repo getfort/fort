@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE approval_decisions SET voided_at = ?1, void_reason = ?2\n             WHERE approval_id = ?3 AND principal_id = ?4 AND voided_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "584eedf910bb7baa50a56fa9b1b3a1cd75212b99394978972138e366e9a91809"
+}

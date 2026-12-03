@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO approvals (id, org_id, project_id, agent_id, generation, bundle_hash,\n               grant_hash, server_json, tool, call_jcs, rule_ids_json, required_approvals,\n               widen_allowed, step_up, state, refusal_reason, requested_at, expires_at, decided_at,\n               origin_sandbox_id, origin_decision_id, origin_request_id, slack_channel_id,\n               slack_message_ts, slack_card_nonce, caller_chain_json, opening_apply)\n             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17,\n               ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 27
+    },
+    "nullable": []
+  },
+  "hash": "747f08e7690ab588e88b6554a5065e9f8c8ef87df225276b4dce5dda475e0b73"
+}

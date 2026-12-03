@@ -1,0 +1,11 @@
+# An async runtime reached transitively through an external crate.
+expect = ["ARC-003: crate fort-warden-inspect is built with tokio features rt (only sync allowed; no I/O, no async runtime)"]
+
+[vendor.tokio]
+manifest = "[features]\nrt = []\nsync = []"
+[vendor.serde_json]
+manifest = "[dependencies]\ntokio = { path = \"../tokio\", features = [\"rt\"] }"
+[crates.fort-core]
+manifest = "[dependencies]\ntokio = { workspace = true, features = [\"sync\"] }"
+[crates.fort-warden-inspect]
+manifest = "[dependencies]\nfort-core.workspace = true\nserde_json.workspace = true"

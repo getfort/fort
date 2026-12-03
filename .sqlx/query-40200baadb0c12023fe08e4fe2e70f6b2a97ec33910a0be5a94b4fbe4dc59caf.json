@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE tool_secrets SET kek_id = ?3, nonce = ?4, ciphertext = ?5\n                 WHERE project_id = ?1 AND name = ?2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "40200baadb0c12023fe08e4fe2e70f6b2a97ec33910a0be5a94b4fbe4dc59caf"
+}

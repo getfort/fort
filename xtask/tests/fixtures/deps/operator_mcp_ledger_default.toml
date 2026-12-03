@@ -1,0 +1,22 @@
+# Default features turn on the ledger's `store` feature, so as built the operator MCP
+# server would link the store through the ledger.
+expect = [
+  "ARC-017: fort-operator-mcp may depend on fort-ledger only with features verify-only (architecture §B); it enables `store`",
+  "ARC-017: fort-operator-mcp may depend on fort-ledger only with features verify-only (architecture §B); it is built with `store`",
+]
+
+[crates.fort-core]
+[crates.fort-store]
+manifest = "[dependencies]\nfort-core.workspace = true"
+[crates.fort-ledger]
+manifest = '''
+[dependencies]
+fort-core.workspace = true
+fort-store = { workspace = true, optional = true }
+[features]
+default = ["store"]
+store = ["dep:fort-store"]
+verify-only = []
+'''
+[crates.fort-operator-mcp]
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-ledger = { workspace = true, features = [\"verify-only\"] }"

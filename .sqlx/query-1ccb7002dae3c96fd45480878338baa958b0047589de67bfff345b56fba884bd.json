@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT org_id, generation, deleted_at FROM agents WHERE id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "org_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "generation",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "generation"
+          }
+        }
+      },
+      {
+        "name": "deleted_at",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "deleted_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "1ccb7002dae3c96fd45480878338baa958b0047589de67bfff345b56fba884bd"
+}

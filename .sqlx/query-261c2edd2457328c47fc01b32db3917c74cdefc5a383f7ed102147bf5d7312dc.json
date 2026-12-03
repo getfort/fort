@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE applies SET state = 'committed', finished_at = ?1, authorised_by = ?3\n         WHERE id = ?2 AND state = 'staged'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "261c2edd2457328c47fc01b32db3917c74cdefc5a383f7ed102147bf5d7312dc"
+}

@@ -1,0 +1,9 @@
+# The rule covers every workspace crate's `test-support`, not only fort-toolhost's (TLH-014).
+expect = ["TLH-014: fort-api's production build enables fort-reconciler's `test-support` feature (fort-api -> fort-reconciler); only [dev-dependencies] may (TLH-014)"]
+
+[crates.fort-toolhost]
+manifest = "[features]\ntest-support = []"
+[crates.fort-reconciler]
+manifest = "[features]\ntest-support = []"
+[crates.fort-api]
+manifest = "[dependencies]\nfort-reconciler = { workspace = true, features = [\"test-support\"] }"

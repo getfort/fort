@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO streams (stream_id, kind, entity_id, first_seq, head_seq, head_hash,\n               head_ts_ms, created_ts_ms) VALUES (?1, ?2, ?3, ?4, ?4, ?5, ?6, ?6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "b37d53d13df756d8529366000e7c643f48e1717893af7053ea8dc7610f55f67a"
+}

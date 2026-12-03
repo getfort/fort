@@ -1,0 +1,5 @@
+expect = ["ARC-017: crate fort-extra is not in the architecture §B table (xtask/src/rules.rs)"]
+
+[crates.fort-core]
+[crates.fort-extra]
+manifest = "[dependencies]\nfort-core.workspace = true"

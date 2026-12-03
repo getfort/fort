@@ -1,0 +1,153 @@
+name: bench
+
+# ENF-009: the gate answers 99 % of calls in under 20 ms under the reference load (design/02
+# §13.3 `enf_009_bench`, M04e). On a ready PR that touches the gate's path this is an alert:
+# the job posts the numbers on the PR and never fails it. On a `v*` tag, or when a release
+# workflow calls it with `enforce: true`, p99 ≥ 20 ms fails the job. A caller must grant
+# `pull-requests: write`: GitHub refuses a called workflow whose jobs ask for more than that.
+#
+# Every run uses Fort's own runner, `fort-ci` (6 CPUs a pod, SPA-575), so PR alerts and release
+# runs measure on the same hardware. The bench process holds the gate and the 20 simulated
+# supervisors, about 2.8 CPUs at the reference load, which GitHub's 2-CPU `ubuntu-24.04` cannot
+# hold (SPA-672). An enforcing run on fewer than 4 CPUs fails with a setup error, never a verdict.
+# The bench job builds nothing it publishes and holds only `contents: read`; `bench comment`, on
+# GitHub's runner, alone holds `pull-requests: write`.
+
+on:
+  pull_request:
+    # Draft PRs don't run CI (AGENTS.md step 6).
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "crates/fort-warden-*/**"
+      - "crates/fort-core/**"
+      - "crates/fort-openshell/src/middleware/**"
+      - "Cargo.lock"
+      - ".github/workflows/bench.yml"
+  push:
+    tags: ["v*"]
+  workflow_call:
+    inputs:
+      enforce:
+        description: Fail when p99 is 20 ms or more.
+        type: boolean
+        default: true
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bench-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  bench:
+    name: bench
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: fort-ci
+    timeout-minutes: 40
+    # On a direct PR run the number is an alert, never a failure. A caller that passes
+    # `enforce: true` gets failures even when its own event is a pull request.
+    continue-on-error: ${{ github.event_name == 'pull_request' && inputs.enforce != true }}
+    outputs:
+      calls: ${{ steps.report.outputs.calls }}
+      wrong: ${{ steps.report.outputs.wrong }}
+      p50: ${{ steps.report.outputs.p50 }}
+      p99: ${{ steps.report.outputs.p99 }}
+      max: ${{ steps.report.outputs.max }}
+    steps:
+      # The self-hosted runner image is minimal: the GitHub-hosted one ships a C toolchain and
+      # rustup, this one has neither (SPA-575, deploy/ci-arc/RUNBOOK.md).
+      - name: Install build tools (self-hosted runner)
+        if: runner.environment == 'self-hosted'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libssl-dev zstd git curl jq python3 unzip ca-certificates
+          if ! command -v rustup > /dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
+          fi
+          echo "${CARGO_HOME:-$HOME/.cargo}/bin" >> "$GITHUB_PATH"
+      # The hosted image ships SDKs Fort never uses; the build needs the disk (SPA-327).
+      - name: Free runner disk
+        if: runner.environment == 'github-hosted'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # In a called workflow `github.event_name` is the caller's event, so a set input decides
+      # (`true` or `false`); with no input (a direct run), only a PR is an alert.
+      - name: Enforce?
+        id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ inputs.enforce }}
+        run: |
+          case "$INPUT" in
+            true) enforce=1 ;;
+            false) enforce=0 ;;
+            *) if [ "$EVENT" = pull_request ]; then enforce=0; else enforce=1; fi ;;
+          esac
+          echo "enforce=$enforce" >> "$GITHUB_OUTPUT"
+      - name: cargo bench
+        env:
+          FORT_BENCH_SECS: "30"
+          FORT_BENCH_JSON: bench.json
+          FORT_BENCH_ENFORCE: ${{ steps.mode.outputs.enforce }}
+        run: cargo bench --locked -p fort-warden-gate --bench gate
+      - name: Report
+        id: report
+        if: always() && hashFiles('bench.json') != ''
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          r = json.load(open("bench.json"))
+          for k, v in (("calls", r["calls"]), ("wrong", r["wrong"]), ("p50", r["p50_ms"]),
+                       ("p99", r["p99_ms"]), ("max", r["max_ms"])):
+              print(f"{k}={v}")
+          PY
+
+  comment:
+    name: bench comment
+    needs: bench
+    if: always() && github.event_name == 'pull_request' && needs.bench.outputs.p99 != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post or update the PR comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          CALLS: ${{ needs.bench.outputs.calls }}
+          WRONG: ${{ needs.bench.outputs.wrong }}
+          P50: ${{ needs.bench.outputs.p50 }}
+          P99: ${{ needs.bench.outputs.p99 }}
+          MAX: ${{ needs.bench.outputs.max }}
+        run: |
+          alert=""
+          if python3 -c "import os, sys; sys.exit(0 if float(os.environ['P99']) >= 20 else 1)"; then
+            alert=$'\n\n⚠ p99 is over the 20 ms budget (ENF-009). A release would fail on this.'
+          fi
+          if [ "$WRONG" != 0 ]; then
+            alert="$alert"$'\n\n⚠ '"$WRONG"' calls came back with the wrong verdict: see the bench job log.'
+          fi
+          body="<!-- fort-bench -->
+          **Gate benchmark (ENF-009)** at \`${SHA:0:7}\`: 20 sandboxes × 200 req/s, 30 % asks with grants, ${CALLS} calls.
+
+          | p50 | p99 | max |
+          |---|---|---|
+          | ${P50} ms | ${P99} ms | ${MAX} ms |${alert}"
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+            --jq '[.[] | select(.body | startswith("<!-- fort-bench -->"))][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -f body="$body" > /dev/null
+          fi

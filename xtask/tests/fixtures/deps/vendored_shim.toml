@@ -1,0 +1,18 @@
+# A crate outside the workspace that re-exports sqlx, cedar-policy and the OpenShell protos
+# (`pub use sqlx;`): the exclusive crates count through it (ARC-001, ARC-002, ARC-009).
+expect = [
+    "ARC-001: crate fort-api depends on openshell protos (opentelemetry-proto through dbshim; only fort-openshell may)",
+    "ARC-002: crate fort-api depends on cedar-policy (cedar-policy through dbshim; only fort-warden-cedar may)",
+    "ARC-009: crate fort-api depends on a database driver (sqlx through dbshim; only fort-store may)",
+]
+
+[vendor.sqlx]
+[vendor.cedar-policy]
+[vendor.opentelemetry-proto]
+[vendor.dbshim]
+manifest = "[dependencies]\nsqlx = { path = \"../sqlx\" }\n\n[build-dependencies]\ncedar-policy = { path = \"../cedar-policy\" }\n\n[target.'cfg(windows)'.dependencies]\nopentelemetry-proto = { path = \"../opentelemetry-proto\" }"
+[crates.fort-core]
+[crates.fort-store]
+manifest = "[dependencies]\nfort-core.workspace = true\nsqlx.workspace = true"
+[crates.fort-api]
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-store.workspace = true\ndbshim.workspace = true"

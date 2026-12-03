@@ -1,0 +1,20 @@
+NVIDIA OpenShell protocol definitions
+Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+The files in proto/ are copied unmodified from OpenShell
+(https://github.com/ai-openshell/openshell, formerly NVIDIA/OpenShell),
+directory proto/ at tag v0.1.9, commit
+ce58cf8e9b953281352d98a637e41616295b1318. Each file keeps its SPDX header.
+The upstream proto/README.md is not copied.
+
+They are licensed under the Apache License, Version 2.0; the licence text,
+copied from the same commit, is in LICENSE next to this file. Upstream ships
+no NOTICE file at that commit.
+
+Fort compiles these files only in crates/fort-openshell (build.rs), the one
+crate allowed to depend on OpenShell types (docs/CONTRACTS.md ARC-001).
+test.proto and supervisor_host.proto are vendored but not compiled: nothing
+Fort uses imports them.
+SHA256SUMS pins each file (checked by crates/fort-openshell/tests/vendored_protos.rs).
+To update: replace proto/ with the files of the new tag, regenerate SHA256SUMS,
+update the tag and commit above, and run the OpenShell conformance tests.

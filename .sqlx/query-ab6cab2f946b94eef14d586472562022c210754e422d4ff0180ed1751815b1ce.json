@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE tool_secrets\n                 SET kind = ?3, version = ?4, kek_id = ?5, nonce = ?6, ciphertext = ?7,\n                     updated_at = ?8, updated_by = ?9, alg = ?10, aad_context = ?11\n                 WHERE project_id = ?1 AND name = ?2\n                   AND EXISTS (SELECT 1 FROM projects WHERE id = ?1 AND deleted_at IS NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 11
+    },
+    "nullable": []
+  },
+  "hash": "ab6cab2f946b94eef14d586472562022c210754e422d4ff0180ed1751815b1ce"
+}

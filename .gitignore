@@ -1,0 +1,16 @@
+.DS_Store
+_to_delete/
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl.bak
+# Rust
+/target/
+# Console (M22c)
+/console/node_modules/
+/console/dist/
+__pycache__/
+*.pyc

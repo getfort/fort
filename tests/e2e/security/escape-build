@@ -1,0 +1,1 @@
+# Asks `cargo xtask e2e` for the escape build: a fortd with --cfg test_probe_escape, staged as fortd.escape (M18d, TRU-003).

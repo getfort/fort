@@ -1,0 +1,51 @@
+{
+  "method": "CreateSandbox",
+  "principal": {
+    "certificate_sha256": "e05b5125ff3ec2c702ed0b01e873494dc731a10a2c68838ba2798eea3dcdff93",
+    "kind": "operator",
+    "provider": "mtls",
+    "subject": "arcologyd"
+  },
+  "proposed_operation": {
+    "labels": {
+      "arcology.io/agent": "canary"
+    },
+    "name": "f3",
+    "requestId": "f3f3f3f3-0000-4000-8000-000000000001",
+    "spec": {
+      "command": [
+        "sleep",
+        "infinity"
+      ],
+      "policy": {
+        "filesystem": {
+          "includeWorkdir": true,
+          "readOnly": [
+            "/bin",
+            "/usr",
+            "/lib",
+            "/proc",
+            "/dev/urandom",
+            "/etc",
+            "/var/log"
+          ],
+          "readWrite": [
+            "/tmp",
+            "/dev/null"
+          ]
+        },
+        "landlock": {
+          "compatibility": "hard_requirement"
+        },
+        "version": 1.0
+      },
+      "template": {
+        "image": "nvcr.io/nvidia/base/ubuntu@sha256:7e0f726d635d440d28a7f18e6498d3bdb76c7038bd4c90a090c21eb7c9f40686"
+      }
+    },
+    "workspaceScope": {
+      "workspace": "default"
+    }
+  },
+  "current_state": null
+}

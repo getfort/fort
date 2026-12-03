@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE runtime_ops SET stop_context = ?2 WHERE id = ?1 AND state = 'issued' AND stop_context IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "fe9543ca41fee77b3b5f653bff10ef147a5f0c5f576b7c20afacb9f431d20525"
+}

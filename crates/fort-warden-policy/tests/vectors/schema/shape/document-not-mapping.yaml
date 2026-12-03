@@ -1,0 +1,3 @@
+# file: projects/p/agents/a.yaml
+# expect: E0203
+- kind: Agent

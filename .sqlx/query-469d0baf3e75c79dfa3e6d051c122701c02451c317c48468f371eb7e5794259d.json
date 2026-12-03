@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM role_bindings\n         WHERE org_id = ?1 AND subject_kind = ?2 AND subject_key = ?3 AND role = ?4 AND scope = ?5",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "role_bindings",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "469d0baf3e75c79dfa3e6d051c122701c02451c317c48468f371eb7e5794259d"
+}

@@ -1,0 +1,31 @@
+# The shared driver agent: no providers, the relay only. `guarded` has an unconditional allow
+# (so it is in the relay endpoint's prefilter_tools) and a deny with a predicate (so it is not in
+# OpenShell's denied_tools, and Warden decides it). `undeclared_delete` is served by the tool
+# server but declared nowhere, so OpenShell's prefilter refuses it.
+kind: Agent
+name: drv
+description: M18b driver agent
+image: ${IMAGE_DRIVER}
+command: ["/usr/local/bin/python3.12", "-I", "/app/driver.py", "idle"]
+binaries: ["/usr/local/bin/python3.12"]
+env: {}
+resources: { cpus: 0.5, memory_mb: 256 }
+restart: always
+providers: []
+egress: []
+tool_access:
+  - server: echo
+    rules:
+      - { id: echo-and-report, tools: [echo, report], outcome: allow }
+      - { id: guarded-allow, tools: [guarded], outcome: allow }
+      - id: guarded-protected
+        tools: [guarded]
+        when:
+          - { arg: $.target, in: [protected] }
+        outcome: deny
+        reason: e2e_protected
+      - id: danger-ask
+        tools: [danger]
+        outcome: ask
+        reason: e2e_danger
+        ask: { expiry: 15m, summary: Run the e2e danger tool }

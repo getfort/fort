@@ -1,0 +1,25 @@
+[package]
+name = "fort-warden-cedar"
+description = "Warden's Cedar implementation of PolicyEngine, for agents and humans"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+fort-warden-policy.workspace = true
+cedar-policy.workspace = true
+regex.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+proptest.workspace = true

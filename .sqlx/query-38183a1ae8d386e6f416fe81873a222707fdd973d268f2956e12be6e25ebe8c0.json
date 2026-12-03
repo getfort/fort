@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS \"n!: i64\" FROM streams s\n             WHERE s.head_seq <> COALESCE((SELECT max(e.seq) FROM entries e WHERE e.stream_id = s.stream_id), 0)\n                OR s.first_seq <> COALESCE((SELECT min(e.seq) FROM entries e WHERE e.stream_id = s.stream_id), s.first_seq)\n                OR NOT EXISTS (SELECT 1 FROM entries e WHERE e.stream_id = s.stream_id\n                               AND e.seq = s.head_seq AND e.hash = s.head_hash)",
+  "describe": {
+    "columns": [
+      {
+        "name": "n!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "38183a1ae8d386e6f416fe81873a222707fdd973d268f2956e12be6e25ebe8c0"
+}

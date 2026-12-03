@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO active_bundle (org_id, bundle_hash, apply_id, activated_at)\n         VALUES (?1, ?2, ?3, ?4) ON CONFLICT (org_id) DO UPDATE SET\n           bundle_hash = excluded.bundle_hash, apply_id = excluded.apply_id,\n           activated_at = excluded.activated_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "f7ce2b8fd33df4557c1a3c90d697a751a730c770e153aca30474f4defa9b22c4"
+}

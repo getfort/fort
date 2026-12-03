@@ -1,0 +1,10 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 0bade18c5a28af01b8f1ad0e60e384b2b548d1f94614fb92e24921ea5234f0e7 # shrinks to c = Case { status: 1, live: false, seen: None, present: false, stopped: false, governance: 0, known: false, hashes: (1, 1), restarts: 0, loaded: false }
+cc 41d2a15aa45371e67fde3677a6a6c826e343c521910f5c1ae01fa063bb17f91f # shrinks to c = Case { status: 5, live: true, seen: None, present: true, stopped: false, governance: 1, known: false, hashes: (1, 1), restarts: 0, loaded: false }
+cc d812b4bcb4fb0b41395f7bcbca99bcfd49eb60febf6619818ced41b9946c6bf8 # shrinks to c = Case { status: 3, live: false, seen: None, present: true, stopped: false, governance: 0, known: true, hashes: (1, 1), restarts: 0, loaded: false }
+cc 8c801b2817dcf3c0aff7a74b8d5880be03b0db210abb3ba09ea7cf733fdf8a03 # shrinks to c = Case { status: 1, live: false, seen: None, present: true, stopped: true, governance: 0, known: false, hashes: (1, 1), restarts: 0, loaded: false }

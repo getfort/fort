@@ -1,0 +1,2 @@
+:root{--bg:#fff}body{background:var(--bg)}
+body{background:url(//cdn.example/bg.png)}

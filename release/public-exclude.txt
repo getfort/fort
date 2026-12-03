@@ -1,0 +1,26 @@
+# Paths that never reach the public source repository (release/publish-public.sh).
+# Rule (owner, 2026-12-01): anything that is of no use to someone using or reviewing Fort stays private.
+# One path per line, relative to the repository root; a trailing slash marks a directory. A line that
+# starts with "!" keeps that path even though a line above excludes its parent: these are the files the
+# kept tests read, so the public copy passes its own tests.
+# .github/workflows/ stays in the public copy (coordinator decision on PR #466, 2026-12-01): five kept tests
+# read workflow files from disk, and the workflows are inert there because the public repository has
+# GitHub Actions turned off before the first publish and the fort-ci runner set is registered to the
+# private repository only (deploy/terraform/ci-arc/runners/variables.tf validates owner/repository,
+# runners.tftest.hcl pins it), so no workflow in another repository can be scheduled on it.
+# The script reads this file from the commit being published, not from the working tree.
+HANDOFF.md
+research/
+docs/plans/
+docs/spike/
+docs/site/
+spike/
+!spike/fixtures/
+!spike/evidence/L-J3/result.jsonl
+deploy/ci-arc/
+deploy/demo/
+deploy/terraform/ci-arc/
+deploy/terraform/cloudflare/
+deploy/terraform/gcp-vm/
+.github/workflows/codex-gate.yml
+release/private-forbidden.txt

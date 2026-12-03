@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS n FROM principals\n             WHERE org_id = ?1 AND kind = 'service_account' AND name = ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "n",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d0f9eae28c4bd7e27b220b19c658804be93fadeba6dd353ef225c88c674a4dbd"
+}

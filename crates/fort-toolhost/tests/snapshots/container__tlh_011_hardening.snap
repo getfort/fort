@@ -1,0 +1,43 @@
+---
+source: crates/fort-toolhost/tests/container.rs
+expression: sorted_json(&snap)
+---
+{
+  "host_config": {
+    "Binds": [],
+    "CapAdd": [],
+    "CapDrop": [
+      "ALL"
+    ],
+    "ExtraHosts": [],
+    "IpcMode": "private",
+    "LogConfig": {
+      "Config": {
+        "max-file": "3",
+        "max-size": "10m"
+      },
+      "Type": "json-file"
+    },
+    "Memory": 268435456,
+    "MemorySwap": 268435456,
+    "Mounts": [],
+    "NanoCpus": 500000000,
+    "NetworkMode": "fort-tools",
+    "PidsLimit": 128,
+    "PortBindings": {},
+    "Privileged": false,
+    "PublishAllPorts": false,
+    "ReadonlyRootfs": true,
+    "RestartPolicy": {
+      "Name": "no"
+    },
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "Tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=64m"
+    },
+    "VolumesFrom": []
+  },
+  "user": "10001"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE agents SET generation = ?1, status = ?2, status_reason = '', updated_at = ?3,\n           last_restart_count = 0, stable_restart_count = NULL, stable_since = NULL\n         WHERE id = ?4 AND status = ?5 AND generation = ?6 AND deleted_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "475280b14d40ba56ce01828e10010e1cf4ba2f9583c467569250c314524d109e"
+}

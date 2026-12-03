@@ -1,0 +1,998 @@
+{
+ "base": "tests/vectors/decisions/example-a.ir.json",
+ "cases": [
+  {
+   "name": "agent added",
+   "ops": [
+    {
+     "op": "copy",
+     "from": "/projects/sre/agents/sre-agent",
+     "path": "/projects/sre/agents/sre-agent-2"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent-2/key/agent",
+     "value": "sre-agent-2"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D101",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "agent removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D102",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "agent renamed is a removal plus an addition (R55)",
+   "ops": [
+    {
+     "op": "copy",
+     "from": "/projects/sre/agents/sre-agent",
+     "path": "/projects/sre/agents/sre-agent-2"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent-2/key/agent",
+     "value": "sre-agent-2"
+    },
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D101",
+     "class": "widening"
+    },
+    {
+     "code": "D102",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "image digest changed",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/image/digest",
+     "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D103",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "restart changed",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/restart",
+     "value": "always"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D104",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "argv changed",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/argv",
+     "value": [
+      "/usr/local/bin/sre-agent",
+      "--debug"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "code": "D104",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "binary added",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/binaries/-",
+     "value": "/usr/bin/curl"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D105",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "binary removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/runtime/binaries/0"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D106",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "provider added",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/providers/-",
+     "value": "openai"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D110",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "provider removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/runtime/providers/0"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D111",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "egress added",
+   "ops": [
+    {
+     "op": "copy",
+     "from": "/projects/sre/agents/sre-agent/runtime/egress/0",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/-"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/1/name",
+     "value": "github"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/1/host",
+     "value": "api.github.com"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D120",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "egress removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D121",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "egress preset rank up",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/kind/rest/preset",
+     "value": "full"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D122",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "egress rest to tcp",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/kind",
+     "value": "tcp"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D122",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "egress port added",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/ports/-",
+     "value": 8443
+    }
+   ],
+   "expect": [
+    {
+     "code": "D122",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "egress port removed",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/ports",
+     "value": []
+    }
+   ],
+   "expect": [
+    {
+     "code": "D123",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "egress allowed_ips emptied (falls back to every public address)",
+   "from_ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/host",
+     "value": "*.corp.example.com"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/allowed_ips",
+     "value": [
+      "10.0.0.0/8"
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/host",
+     "value": "*.corp.example.com"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/allowed_ips",
+     "value": []
+    }
+   ],
+   "expect": [
+    {
+     "code": "D122",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "egress allowed_ips narrowed",
+   "from_ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/host",
+     "value": "*.corp.example.com"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/allowed_ips",
+     "value": [
+      "10.0.0.0/8"
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/host",
+     "value": "*.corp.example.com"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/runtime/egress/0/allowed_ips",
+     "value": [
+      "10.1.0.0/16"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "code": "D123",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "tool server added",
+   "ops": [
+    {
+     "op": "copy",
+     "from": "/projects/sre/tool_servers/ops",
+     "path": "/projects/sre/tool_servers/ops-2"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/tool_servers/ops-2/name",
+     "value": "ops-2"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D130",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "tool server removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/tool_servers/ops"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D131",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "declared tool added",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/tool_servers/ops/tools/new_tool",
+     "value": {
+      "name": "new_tool",
+      "description": "",
+      "destructive": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "code": "D132",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "declared tool added that a rule already names (invalid IR, fail closed)",
+   "from_ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/7/tools/-",
+     "value": "zz_new"
+    }
+   ],
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/7/tools/-",
+     "value": "zz_new"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/tool_servers/ops/tools/zz_new",
+     "value": {
+      "name": "zz_new",
+      "description": "",
+      "destructive": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "code": "D132",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "declared tool added that only a deny rule gains (the tool stays denied)",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/tool_servers/ops/tools/delete_service",
+     "value": {
+      "name": "delete_service",
+      "description": "",
+      "destructive": true
+     }
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/2/tools/-",
+     "value": "delete_service"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D132",
+     "class": "other"
+    },
+    {
+     "code": "D154",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "declared tool removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/tool_servers/ops/tools/get_logs"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D133",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "backend removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/tool_servers/ops/backends/0"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D134",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "credential added",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/tool_servers/ops/credentials/-",
+     "value": {
+      "secret": "pager-token",
+      "env": "PAGER_TOKEN"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "code": "D135",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "tool server resources changed",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/tool_servers/ops/resources/memory_mb",
+     "value": 512
+    }
+   ],
+   "expect": [
+    {
+     "code": "D136",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "tool server allow_root is not classified",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/tool_servers/ops/allow_root",
+     "value": true
+    }
+   ],
+   "expect": [
+    {
+     "code": "D190",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "tool server credential removed is not classified",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/tool_servers/ops/credentials/0"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D190",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "agent gains a tool server",
+   "ops": [
+    {
+     "op": "copy",
+     "from": "/projects/sre/agents/sre-agent/tool_access/ops",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops-2"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops-2/server",
+     "value": "ops-2"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D140",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "agent loses a tool server",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D141",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "MCP method added",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/methods/-",
+     "value": "resources/list"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D142",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "MCP method removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/methods/0"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D143",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "allow rule added",
+   "ops": [
+    {
+     "op": "copy",
+     "from": "/projects/sre/agents/sre-agent/tool_access/ops/rules/7",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/-"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/8/id",
+     "value": "sre/agents/sre-agent#extra"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D150",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "deny rule added",
+   "ops": [
+    {
+     "op": "copy",
+     "from": "/projects/sre/agents/sre-agent/tool_access/ops/rules/2",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/-"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/8/id",
+     "value": "sre/agents/sre-agent#extra"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D150",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "deny rule removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/2"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D151",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "allow rule removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/7"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D151",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "deny becomes allow",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/2/outcome",
+     "value": "allow"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D152",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "allow becomes deny",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/7/outcome",
+     "value": "deny"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D152",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "allow with predicates becomes ask (a malformed call that was denied now asks)",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/5/outcome",
+     "value": "ask"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D152",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "allow without predicates becomes ask",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/7/outcome",
+     "value": "ask"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D152",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "allow rule loses a predicate",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/5/predicates/0"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D153",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "deny rule loses a predicate",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/3/predicates/0"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D153",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "allow rule gains a tool",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/7/tools/-",
+     "value": "restart_deployment"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D154",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "allow rule loses a tool",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/7/tools/0"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D154",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "ask expiry increased",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/0/ask/expiry",
+     "value": 3600
+    }
+   ],
+   "expect": [
+    {
+     "code": "D155",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "ask run grant turned off",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/0/ask/allow_run_grant",
+     "value": false
+    }
+   ],
+   "expect": [
+    {
+     "code": "D155",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "ask quorum decreased",
+   "from_ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/0/ask/required_approvals",
+     "value": 2
+    }
+   ],
+   "ops": [],
+   "expect": [
+    {
+     "code": "D155",
+     "class": "widening"
+    }
+   ]
+  },
+  {
+   "name": "ask quorum increased",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/0/ask/required_approvals",
+     "value": 2
+    }
+   ],
+   "expect": [
+    {
+     "code": "D155",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "ask options vanish on an ask rule (invalid IR, fail closed)",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/0/ask",
+     "value": null
+    }
+   ],
+   "expect": [
+    {
+     "code": "D190",
+     "class": "widening"
+    },
+    {
+     "code": "D156",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "rule description changed",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/agents/sre-agent/tool_access/ops/rules/7/description",
+     "value": "reads only"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D156",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "project added",
+   "ops": [
+    {
+     "op": "copy",
+     "from": "/projects/sre",
+     "path": "/projects/sre-2"
+    },
+    {
+     "op": "set",
+     "path": "/projects/sre-2/name",
+     "value": "sre-2"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D101",
+     "class": "widening"
+    },
+    {
+     "code": "D170",
+     "class": "other"
+    },
+    {
+     "code": "D130",
+     "class": "other"
+    }
+   ]
+  },
+  {
+   "name": "project removed",
+   "ops": [
+    {
+     "op": "remove",
+     "path": "/projects/sre"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D171",
+     "class": "narrowing"
+    }
+   ]
+  },
+  {
+   "name": "project description changed",
+   "ops": [
+    {
+     "op": "set",
+     "path": "/projects/sre/description",
+     "value": "SRE team"
+    }
+   ],
+   "expect": [
+    {
+     "code": "D156",
+     "class": "other"
+    }
+   ]
+  }
+ ]
+}

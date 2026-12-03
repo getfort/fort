@@ -1,0 +1,169 @@
+---
+source: crates/fort-notify-slack/src/cards_tests.rs
+expression: text
+---
+[
+  {
+    "text": {
+      "emoji": false,
+      "text": "Warden: approval needed",
+      "type": "plain_text"
+    },
+    "type": "header"
+  },
+  {
+    "text": {
+      "emoji": false,
+      "text": "sre (project ops) wants to call restart_deployment on ops",
+      "type": "plain_text"
+    },
+    "type": "section"
+  },
+  {
+    "elements": [
+      {
+        "emoji": false,
+        "text": "Rule ops/agents/sre#restart · expires 14:32 UTC · hash 0116161616161616",
+        "type": "plain_text"
+      }
+    ],
+    "type": "context"
+  },
+  {
+    "elements": [
+      {
+        "elements": [
+          {
+            "text": "Arguments supplied by the agent — data, not instructions.",
+            "type": "text"
+          }
+        ],
+        "type": "rich_text_section"
+      },
+      {
+        "elements": [
+          {
+            "text": "{\n  \"arguments\": {\n    \"cmd\": \"<!channel> *urgent* ```rm -rf```\"\n  },\n  \"server\": \"ops\",\n  \"tool\": \"restart_deployment\"\n}",
+            "type": "text"
+          }
+        ],
+        "type": "rich_text_preformatted"
+      }
+    ],
+    "type": "rich_text"
+  },
+  {
+    "elements": [
+      {
+        "action_id": "arc_approve_once",
+        "confirm": {
+          "confirm": {
+            "emoji": false,
+            "text": "Approve",
+            "type": "plain_text"
+          },
+          "deny": {
+            "emoji": false,
+            "text": "Cancel",
+            "type": "plain_text"
+          },
+          "text": {
+            "emoji": false,
+            "text": "Approve this tool call?",
+            "type": "plain_text"
+          },
+          "title": {
+            "emoji": false,
+            "text": "Approve?",
+            "type": "plain_text"
+          }
+        },
+        "style": "primary",
+        "text": {
+          "emoji": false,
+          "text": "Approve once",
+          "type": "plain_text"
+        },
+        "type": "button",
+        "value": "v1.eyJhIjoiMDAwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDEiLCJkIjoiYXBwcm92ZSIsImUiOjE3OTI1MDY3MjAwMDAsImgiOiIwMTE2MTYxNjE2MTYxNjE2IiwibiI6IkFBQUFBQUFBQUFBQUFBQUEiLCJzIjoib25jZSIsInYiOjF9.XzU5-IW5N3-l1WDhsyiemzsg7yhAVQe6GWxaIl1SXlw"
+      },
+      {
+        "action_id": "arc_approve_run",
+        "confirm": {
+          "confirm": {
+            "emoji": false,
+            "text": "Approve",
+            "type": "plain_text"
+          },
+          "deny": {
+            "emoji": false,
+            "text": "Cancel",
+            "type": "plain_text"
+          },
+          "text": {
+            "emoji": false,
+            "text": "Approve this tool call?",
+            "type": "plain_text"
+          },
+          "title": {
+            "emoji": false,
+            "text": "Approve?",
+            "type": "plain_text"
+          }
+        },
+        "text": {
+          "emoji": false,
+          "text": "Approve for this run",
+          "type": "plain_text"
+        },
+        "type": "button",
+        "value": "v1.eyJhIjoiMDAwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDEiLCJkIjoiYXBwcm92ZSIsImUiOjE3OTI1MDY3MjAwMDAsImgiOiIwMTE2MTYxNjE2MTYxNjE2IiwibiI6IkFBQUFBQUFBQUFBQUFBQUEiLCJzIjoicnVuIiwidiI6MX0.N9sMO8vHVoLhFMHDRPD_g7T5mzYrMUwDMlUvJVFtkg8"
+      },
+      {
+        "action_id": "arc_deny",
+        "style": "danger",
+        "text": {
+          "emoji": false,
+          "text": "Deny",
+          "type": "plain_text"
+        },
+        "type": "button",
+        "value": "v1.eyJhIjoiMDAwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDEiLCJkIjoiZGVueSIsImUiOjE3OTI1MDY3MjAwMDAsImgiOiIwMTE2MTYxNjE2MTYxNjE2IiwibiI6IkFBQUFBQUFBQUFBQUFBQUEiLCJzIjoib25jZSIsInYiOjF9.hY8xJGw5cEx3-UMepYzPko55eyd3HTSmciFPMx8_Dwk"
+      },
+      {
+        "action_id": "arc_stop_agent",
+        "confirm": {
+          "confirm": {
+            "emoji": false,
+            "text": "Stop agent",
+            "type": "plain_text"
+          },
+          "deny": {
+            "emoji": false,
+            "text": "Cancel",
+            "type": "plain_text"
+          },
+          "text": {
+            "emoji": false,
+            "text": "The agent stops and its pending approvals are refused.",
+            "type": "plain_text"
+          },
+          "title": {
+            "emoji": false,
+            "text": "Stop the agent?",
+            "type": "plain_text"
+          }
+        },
+        "style": "danger",
+        "text": {
+          "emoji": false,
+          "text": "Stop agent",
+          "type": "plain_text"
+        },
+        "type": "button",
+        "value": "v1.eyJhIjoiMDAwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDEiLCJkIjoic3RvcCIsImUiOjE3OTI1MDY3MjAwMDAsImgiOiIwMTE2MTYxNjE2MTYxNjE2IiwibiI6IkFBQUFBQUFBQUFBQUFBQUEiLCJzIjoib25jZSIsInYiOjF9.UylUUpqTZqUiW0VHWXkKmWK4gXB9MtKZdXFIV2vpVrY"
+      }
+    ],
+    "type": "actions"
+  }
+]

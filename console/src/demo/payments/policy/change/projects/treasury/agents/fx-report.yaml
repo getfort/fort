@@ -1,0 +1,20 @@
+kind: Agent
+name: fx-report
+description: Writes the daily FX settlement report
+image: registry.sorami-pay.example/agents/fx-report@sha256:9d4e7a129d4e7a129d4e7a129d4e7a129d4e7a129d4e7a129d4e7a129d4e7a12
+command: ["/usr/local/bin/python3.12", "-m", "agent"]
+binaries: ["/usr/local/bin/python3.12"]
+resources: { cpus: 0.5, memory_mb: 512 }
+restart: on_failure
+providers: [anthropic]
+egress:
+  - name: fx-rates
+    host: api.fxrates.sorami-pay.example
+    ports: [443]
+    access: read-only
+tool_access:
+  - server: ledger-db
+    rules:
+      - id: report-reads
+        tools: [query]
+        outcome: allow

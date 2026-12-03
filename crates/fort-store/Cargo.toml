@@ -1,0 +1,32 @@
+[package]
+name = "fort-store"
+description = "Repository traits and the SQLite implementation over state.db and ledger.db"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+async-trait.workspace = true
+rustix.workspace = true
+serde_jcs.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["fs", "macros", "sync", "time"] }
+tracing.workspace = true
+ulid.workspace = true
+
+[dev-dependencies]
+# The tool-secret store scan seals with the real `FileKek` (TLH-005); a dev edge only.
+fort-toolhost = { workspace = true, features = ["test-support"] }
+insta.workspace = true
+tokio = { workspace = true, features = ["full"] }

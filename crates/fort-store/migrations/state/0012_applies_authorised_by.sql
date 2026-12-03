@@ -1,0 +1,12 @@
+-- Who pre-approved a widening apply (SPA-626, APR-003; owner decision "Bar it for now").
+-- Forward-only and additive: one nullable column, no existing row, CHECK or index changes.
+--
+-- `authorised_by` is the PrincipalId of the human whose step-up or pre-approval authorised the
+-- apply, as its `bundle_applied` entry records it (`authorised_by.principal`). `commit_apply`
+-- writes it in the same transaction that commits the apply. APR-003 bars that principal exactly
+-- like the applier. Applies committed before this migration are filled once, at the next start,
+-- from the pre-approver their own envelope (`diff_json`) recorded at staging: fort-store's
+-- backfill (`sqlite::applies::backfill`) reads that JSON in Rust, since SQL JSON functions are
+-- not portable (design/15 §2.1.4). NULL means only that no pre-approver was recorded; an envelope
+-- that names one unreadably stops start-up instead (ENF-011).
+ALTER TABLE applies ADD COLUMN authorised_by TEXT;

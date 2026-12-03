@@ -1,0 +1,8 @@
+expect = ["ARC-009: crate fort-api depends on a database driver (sqlx; only fort-store may)"]
+
+[vendor.sqlx]
+[crates.fort-core]
+[crates.fort-store]
+manifest = "[dependencies]\nfort-core.workspace = true\nsqlx.workspace = true"
+[crates.fort-api]
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-store.workspace = true\nsqlx.workspace = true"

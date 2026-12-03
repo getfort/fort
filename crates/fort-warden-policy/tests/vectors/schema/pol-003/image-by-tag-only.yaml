@@ -1,0 +1,7 @@
+# file: projects/p/agents/a.yaml
+# expect: E0204
+kind: Agent
+name: a
+image: ghcr.io/acme/a:1.2.3
+command: ["/bin/a"]
+binaries: ["/bin/a"]

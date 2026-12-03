@@ -1,0 +1,23 @@
+# Tools a suite stages on the machine before the guard goes up (a suite lists the ones it
+# needs in `tests/e2e/<suite>/tools.txt`). Every entry is pinned: a version, a URL for that
+# version and the sha256 of the file; never `latest`.
+
+[grpcurl]
+version = "1.9.4"
+[grpcurl.x86_64]
+url = "https://github.com/fullstorydev/grpcurl/releases/download/v1.9.4/grpcurl_1.9.4_linux_x86_64.tar.gz"
+sha256 = "97e13d58d2733a0e62cd2571d1d5f0c02823f0d25282f08bddedf1ad9c5d1736"
+[grpcurl.aarch64]
+url = "https://github.com/fullstorydev/grpcurl/releases/download/v1.9.4/grpcurl_1.9.4_linux_arm64.tar.gz"
+sha256 = "ad66227d90631da5428b4a5ccf28d63846f0f15649d8b2367df044a59edbb617"
+
+# Ubuntu 24.04's release-pocket package, which stays in the archive pool; apt resolves its
+# libraries (libpcap, libssl) from the distro before the guard goes up.
+[tcpdump]
+version = "4.99.4-3ubuntu4"
+[tcpdump.x86_64]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/t/tcpdump/tcpdump_4.99.4-3ubuntu4_amd64.deb"
+sha256 = "1b9d9905b93041b7803725ff00df18e50a26d76e90ece439b22482745fb54ca2"
+[tcpdump.aarch64]
+url = "http://ports.ubuntu.com/ubuntu-ports/pool/main/t/tcpdump/tcpdump_4.99.4-3ubuntu4_arm64.deb"
+sha256 = "6788d52b0845e1d1547b8530da8f0d035aa94c4f09d2e54eb24d36229dc9c31e"

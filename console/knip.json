@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/demo/index.ts!",
+    "src/design/index.ts!",
+    "src/api/*.{ts,tsx}!",
+    "tests/**/*.test.{ts,tsx}"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}!",
+    "tests/**/*.{ts,tsx}"
+  ],
+  "ignore": [
+    "src/gen/**"
+  ],
+  "ignoreDependencies": [
+    "@bufbuild/protoc-gen-es"
+  ]
+}

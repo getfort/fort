@@ -1,0 +1,4 @@
+# Supply-chain settings (design/17 §2.5, plan M22c): no package, direct or transitive, newer
+# than 14 days (minutes), and no install scripts (also in .npmrc).
+minimumReleaseAge: 20160
+onlyBuiltDependencies: []

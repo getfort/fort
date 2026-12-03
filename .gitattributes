@@ -1,0 +1,2 @@
+# sqlx checksums the exact bytes of every migration (ARC-011); never convert line endings.
+crates/fort-store/migrations/** text eol=lf

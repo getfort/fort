@@ -1,0 +1,33 @@
+# CI overlay (design/14 §3.4, R82): `demo.sh --ci` copies `examples/sre/policy/` and replaces the
+# file at this same relative path with this one, whole (no YAML merge). Never applied on its own.
+# The image digest is a placeholder: the release pipeline (M20a) publishes the example images
+# and pins their digests here. Until then the policy validates and compiles, but `fort apply`
+# of the unedited example cannot pull the image.
+kind: ToolServer
+name: ops
+description: Kubernetes and observability operations (no delete or scale tools, SRE-003)
+image: ghcr.io/spawningpool/fort-examples/ops-tools@sha256:0000000000000000000000000000000000000000000000000000000000000000
+listen: { port: 8080, path: /mcp }
+transport: streamable-http
+run_as: "10001:10001"
+env:
+  OPS_BACKEND: fake                         # the in-process fake cluster (design/14 §3.5)
+  OPS_ALLOWED_NAMESPACES: checkout,payments,staging
+  OPS_FAKE_SCENARIO: /app/ops_tools/scenarios/checkout-crashloop.yaml
+credentials:
+  - { secret: ops-fake-token, env: OPS_FAKE_TOKEN }   # random per run; fake mode refuses calls without it
+backends:                                   # declared but unused: the bypass probe's target (SRE-008)
+  - { cidr: 10.96.0.0/12, ports: [443] }
+resources: { cpus: 0.5, memory_mb: 256, pids: 128 }
+health: { path: /healthz }
+mcp:
+  versions: ["2025-03-26", "2025-06-18", "2025-11-25"]
+  max_body_bytes: 65536
+timeouts: { response_headers_secs: 120 }
+tools:                                      # exactly six (SRE-003)
+  - { name: get_logs }
+  - { name: query_metrics }
+  - { name: list_deployments }
+  - { name: describe_deployment }
+  - { name: restart_deployment, destructive: true }
+  - { name: rollback_deployment, destructive: true }

@@ -1,0 +1,39 @@
+---
+source: crates/fort-cli/src/ops/render_files_tests.rs
+expression: OPENSHELL_GATEWAY_SERVICE
+---
+[Unit]
+Description=OpenShell gateway (managed by Fort)
+Documentation=https://github.com/NVIDIA/OpenShell
+Requires=docker.service
+Wants=fortd.service network-online.target
+After=network-online.target docker.service fortd.service time-sync.target
+
+[Service]
+Type=simple
+User=openshell
+Group=openshell
+SupplementaryGroups=docker fort-icp
+EnvironmentFile=/etc/fort/openshell-gateway.env
+Environment=OPENSHELL_GATEWAY_CONFIG=/etc/openshell/gateway.toml
+Environment=XDG_STATE_HOME=/var/lib
+Environment=XDG_CONFIG_HOME=/var/lib/openshell/.config
+ExecStartPre=/opt/openshell/current/bin/openshell-gateway config preflight
+ExecStart=/opt/openshell/current/bin/openshell-gateway
+Restart=always
+RestartSec=5s
+TimeoutStopSec=30
+StateDirectory=openshell/gateway
+StateDirectoryMode=0700
+UMask=0077
+LimitNOFILE=65536
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target

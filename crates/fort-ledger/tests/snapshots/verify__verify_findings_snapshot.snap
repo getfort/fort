@@ -1,0 +1,14 @@
+---
+source: crates/fort-ledger/tests/verify.rs
+expression: "text.join(\"\\n\")"
+---
+gap: valid=false [file_digest_mismatch agent -, head_mismatch_manifest agent 4, seq_gap agent 3]
+reorder: valid=false [file_digest_mismatch agent -, loss_recorded agent 2, seq_gap agent 3, seq_out_of_order agent 2]
+duplicate: valid=false [file_digest_mismatch agent -, head_mismatch_manifest agent 4, loss_recorded agent 2, loss_recorded agent 2, seq_duplicate agent 2]
+tamper: valid=false [file_digest_mismatch agent -, hash_mismatch agent 1, loss_recorded agent 2, unknown_field agent 1]
+truncate_last_line: valid=false [file_digest_mismatch agent -, head_mismatch_manifest agent 3, loss_recorded agent 2]
+drop_last_file: valid=false [file_digest_mismatch agent -, head_mismatch_manifest agent -]
+checkpoint_beyond_entries: valid=false [checkpoint_beyond_entries agent 9, loss_recorded agent 2]
+drop_checkpoint: valid=false [checkpoint_chain_broken agent 4, loss_recorded agent 2]
+rollback: valid=false [baseline_rollback agent 4, loss_recorded agent 2]
+fork: valid=false [baseline_fork agent 3, loss_recorded agent 2]

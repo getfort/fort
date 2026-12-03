@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE approvals SET slack_channel_id = ?1, slack_message_ts = ?2,\n               slack_card_nonce = ?3 WHERE id = ?4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "bc36c6def674e11faa672712e5b78689174773160254b6692bd1f63f3b629407"
+}

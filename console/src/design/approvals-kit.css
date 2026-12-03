@@ -1,0 +1,50 @@
+/* Code block, tabs, choice card, countdown and spinner (card M22e; design/17 §2.6). The code panel
+   is dark on the light console by design; tests/design_approvals.test.tsx checks its text contrast. */
+:root {
+  --code-bg: oklch(25% 0.03 155);
+  --code-fg: oklch(93% 0.02 110);
+  --code-muted: oklch(70% 0.03 140);
+}
+
+/* Code block */
+.fort-code { margin: 0; background: var(--code-bg); color: var(--code-fg); font-family: var(--mono); font-size: var(--text-md); line-height: 1.6; padding: var(--space-3) 0; overflow: auto; max-height: 360px; border-radius: 0 0 var(--radius) var(--radius); }
+.fort-code code { display: grid; font-family: inherit; }
+.fort-code__line { display: grid; grid-template-columns: 44px 1fr; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fort-code__no { color: var(--code-muted); text-align: right; padding-right: var(--space-4); user-select: none; }
+
+/* Tabs */
+.fort-tabs { display: flex; gap: var(--space-2); border-bottom: 1px solid var(--border); }
+.fort-tabs__tab { display: inline-flex; align-items: center; gap: var(--space-2); border: 0; background: transparent; color: var(--muted-fg); font-weight: 600; font-size: var(--text-md); padding: var(--space-3) var(--space-3); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.fort-tabs__tab:hover { color: var(--fg); }
+.fort-tabs__tab--active { color: var(--fg); border-bottom-color: var(--brand); }
+.fort-tabs__tab:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: var(--radius-sm); }
+
+/* Choice card */
+.fort-choice { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); cursor: pointer; }
+.fort-choice--checked { border: 1.5px solid var(--brand); background: color-mix(in oklch, var(--brand-tint) 45%, var(--card)); }
+.fort-choice--disabled { cursor: not-allowed; opacity: 0.6; }
+.fort-choice__input { margin-top: 3px; accent-color: var(--brand); width: 16px; height: 16px; }
+.fort-choice__text { display: grid; gap: 2px; }
+.fort-choice__title { font-weight: 600; }
+.fort-choice__detail { font-size: var(--text-sm); color: var(--muted-fg); }
+
+/* Countdown */
+.fort-countdown { display: inline-grid; gap: 6px; justify-items: end; font-family: var(--mono); font-weight: 700; }
+.fort-countdown__time { display: inline-flex; align-items: center; gap: 4px; }
+.fort-countdown--sm { font-size: var(--text-sm); }
+.fort-countdown--lg { font-size: var(--text-3xl); line-height: 1.1; }
+.fort-countdown--running { color: var(--ask-text); }
+.fort-countdown--urgent { color: var(--deny-text); }
+.fort-countdown--sm.fort-countdown--urgent .fort-countdown__time { background: var(--deny-tint); border-radius: var(--radius-sm); padding: 0 6px; }
+.fort-countdown--expired { color: var(--muted-fg); }
+.fort-countdown__bar { appearance: none; width: 150px; height: 4px; border: 0; border-radius: 2px; background: var(--bg-deep); overflow: hidden; }
+.fort-countdown__bar::-webkit-progress-bar { background: var(--bg-deep); }
+.fort-countdown__bar::-webkit-progress-value { background: var(--ask); }
+.fort-countdown__bar::-moz-progress-bar { background: var(--ask); }
+.fort-countdown--urgent .fort-countdown__bar::-webkit-progress-value { background: var(--deny); }
+.fort-countdown--urgent .fort-countdown__bar::-moz-progress-bar { background: var(--deny); }
+
+/* Spinner */
+.fort-spinner { display: inline-block; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid color-mix(in oklch, var(--brand) 25%, transparent); border-top-color: var(--brand); animation: fort-spin 0.9s linear infinite; flex: none; }
+@keyframes fort-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .fort-spinner { animation-duration: 3s; } }

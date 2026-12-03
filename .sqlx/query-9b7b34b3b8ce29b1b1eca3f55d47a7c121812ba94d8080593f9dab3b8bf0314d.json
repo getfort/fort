@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO checkpoints (stream_id, seq, head_hash, checkpoint_jcs, signature, key_id, ts_ms)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "9b7b34b3b8ce29b1b1eca3f55d47a7c121812ba94d8080593f9dab3b8bf0314d"
+}

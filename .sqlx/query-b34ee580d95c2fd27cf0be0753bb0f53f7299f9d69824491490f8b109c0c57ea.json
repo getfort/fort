@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO api_requests\n           (org_id, request_id, method, fingerprint, key_id, result_json, created_at)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "b34ee580d95c2fd27cf0be0753bb0f53f7299f9d69824491490f8b109c0c57ea"
+}

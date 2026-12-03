@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM principal_groups WHERE principal_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "7067e3c22996a2d3c32798c3508d0797e45801d7646965e6e02617aff0fc9b1d"
+}

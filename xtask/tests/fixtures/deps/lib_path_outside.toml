@@ -1,0 +1,10 @@
+# A crate root outside the crate, or a moved build script, would not be scanned (ARC-008).
+expect = [
+    "ARC-008: crates/fort-api/Cargo.toml: [lib] may not set `path`; crate roots stay at Cargo's defaults, where the CI rules scan them",
+    "ARC-008: crates/fort-api/Cargo.toml: `[package] build` must be `build.rs` (the default)",
+]
+
+[crates.fort-core]
+[crates.fort-api]
+manifest = "[lib]\npath = \"../../outside/lib.rs\"\n\n[dependencies]\nfort-core.workspace = true"
+package = "build = \"../../outside/build.rs\""

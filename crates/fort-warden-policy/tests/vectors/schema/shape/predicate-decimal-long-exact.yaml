@@ -1,0 +1,7 @@
+# file: projects/p/rulesets/r.yaml
+# expect: 
+kind: Ruleset
+name: r
+server: s
+rules:
+  - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, between: [12345678901234.12, 1.5e14] }] }

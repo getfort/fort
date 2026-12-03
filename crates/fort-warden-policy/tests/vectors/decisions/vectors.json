@@ -1,0 +1,462 @@
+{
+  "_comment": "design/01 §7.3 decision vectors over the IR fixtures example-a.ir.json and example-b.ir.json (worked examples A and B). No `arguments` member means the call has none (evaluated as {}); V-SRE-16's 3.0 must be read as written (a double). Every PolicyEngine must return exactly `expect` (POL-022).",
+  "vectors": [
+    {
+      "id": "V-SRE-01",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "list_deployments",
+      "arguments": {},
+      "expect": {
+        "outcome": "allow",
+        "rules": [
+          "sre/rulesets/ops-read#allow-reads"
+        ]
+      }
+    },
+    {
+      "id": "V-SRE-02",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "get_logs",
+      "arguments": {
+        "tail_lines": 200
+      },
+      "expect": {
+        "outcome": "allow",
+        "rules": [
+          "sre/rulesets/ops-read#allow-bounded-logs"
+        ]
+      }
+    },
+    {
+      "id": "V-SRE-03",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "get_logs",
+      "arguments": {},
+      "expect": {
+        "outcome": "allow",
+        "rules": [
+          "sre/rulesets/ops-read#allow-default-logs"
+        ]
+      }
+    },
+    {
+      "id": "V-SRE-04",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "get_logs",
+      "arguments": {
+        "tail_lines": 100000
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "no_matching_rule",
+        "rules": []
+      }
+    },
+    {
+      "id": "V-SRE-05",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "get_logs",
+      "arguments": {
+        "tail_lines": "200"
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "no_matching_rule",
+        "rules": []
+      }
+    },
+    {
+      "id": "V-SRE-06",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "get_logs",
+      "arguments": {
+        "tail_lines": null
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "no_matching_rule",
+        "rules": []
+      }
+    },
+    {
+      "id": "V-SRE-07",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "restart_deployment",
+      "arguments": {
+        "namespace": "checkout",
+        "name": "api"
+      },
+      "expect": {
+        "outcome": "ask",
+        "reason": "change_requires_approval",
+        "rules": [
+          "sre/agents/sre-agent#change-needs-approval"
+        ],
+        "ask": {
+          "expiry": 1800,
+          "allow_run_grant": true,
+          "summary": "Restart or roll back a production deployment",
+          "step_up": "any"
+        }
+      }
+    },
+    {
+      "id": "V-SRE-08",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "restart_deployment",
+      "arguments": {
+        "namespace": "kube-system",
+        "name": "dns"
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "system_namespace_forbidden",
+        "rules": [
+          "sre/rulesets/ops-guardrails#no-system-namespaces"
+        ]
+      }
+    },
+    {
+      "id": "V-SRE-09",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "restart_deployment",
+      "arguments": {
+        "namespace": [
+          "kube-system"
+        ]
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "system_namespace_forbidden",
+        "rules": [
+          "sre/rulesets/ops-guardrails#no-system-namespaces"
+        ]
+      }
+    },
+    {
+      "id": "V-SRE-10",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "delete_pod",
+      "arguments": {
+        "name": "x"
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "delete_forbidden",
+        "rules": [
+          "sre/rulesets/ops-guardrails#never-delete"
+        ]
+      }
+    },
+    {
+      "id": "V-SRE-11",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "scale_deployment",
+      "arguments": {
+        "replicas": 0,
+        "namespace": "checkout"
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "scale_to_zero_forbidden",
+        "rules": [
+          "sre/rulesets/ops-guardrails#no-scale-to-zero"
+        ]
+      }
+    },
+    {
+      "id": "V-SRE-12",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "scale_deployment",
+      "arguments": {
+        "replicas": 3,
+        "namespace": "checkout"
+      },
+      "expect": {
+        "outcome": "ask",
+        "reason": "scale_requires_approval",
+        "rules": [
+          "sre/agents/sre-agent#scale-needs-approval"
+        ],
+        "ask": {
+          "expiry": 900,
+          "allow_run_grant": false,
+          "summary": null,
+          "step_up": "any"
+        }
+      }
+    },
+    {
+      "id": "V-SRE-13",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "scale_deployment",
+      "arguments": {
+        "replicas": "3",
+        "namespace": "checkout"
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "scale_to_zero_forbidden",
+        "rules": [
+          "sre/rulesets/ops-guardrails#no-scale-to-zero"
+        ]
+      }
+    },
+    {
+      "id": "V-SRE-14",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "scale_deployment",
+      "arguments": {
+        "replicas": 25
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "no_matching_rule",
+        "rules": []
+      }
+    },
+    {
+      "id": "V-SRE-15",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "scale_deployment",
+      "arguments": {
+        "replicas": -1,
+        "namespace": "kube-system"
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "scale_to_zero_forbidden",
+        "rules": [
+          "sre/rulesets/ops-guardrails#no-scale-to-zero",
+          "sre/rulesets/ops-guardrails#no-system-namespaces"
+        ]
+      }
+    },
+    {
+      "id": "V-SRE-16",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "scale_deployment",
+      "arguments": {
+        "replicas": 3.0
+      },
+      "expect": {
+        "outcome": "ask",
+        "reason": "scale_requires_approval",
+        "rules": [
+          "sre/agents/sre-agent#scale-needs-approval"
+        ],
+        "ask": {
+          "expiry": 900,
+          "allow_run_grant": false,
+          "summary": null,
+          "step_up": "any"
+        }
+      }
+    },
+    {
+      "id": "V-SRE-17",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "describe_deployment",
+      "arguments": "not-an-object",
+      "expect": {
+        "outcome": "deny",
+        "reason": "arguments_not_object",
+        "rules": []
+      }
+    },
+    {
+      "id": "V-SRE-18",
+      "fixture": "example-a",
+      "agent": "sre/sre-agent",
+      "server": "ops",
+      "tool": "unknown_tool",
+      "arguments": {},
+      "expect": {
+        "outcome": "deny",
+        "reason": "unknown_tool",
+        "rules": []
+      }
+    },
+    {
+      "id": "V-SUP-01",
+      "fixture": "example-b",
+      "agent": "support/support-triage",
+      "server": "tickets",
+      "tool": "add_comment",
+      "arguments": {
+        "visibility": "internal",
+        "body": "restarted the job"
+      },
+      "expect": {
+        "outcome": "allow",
+        "rules": [
+          "support/agents/support-triage#internal-notes"
+        ]
+      }
+    },
+    {
+      "id": "V-SUP-02",
+      "fixture": "example-b",
+      "agent": "support/support-triage",
+      "server": "tickets",
+      "tool": "add_comment",
+      "arguments": {
+        "visibility": "internal",
+        "body": "my API_KEY is x"
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "no_matching_rule",
+        "rules": []
+      }
+    },
+    {
+      "id": "V-SUP-03",
+      "fixture": "example-b",
+      "agent": "support/support-triage",
+      "server": "tickets",
+      "tool": "add_comment",
+      "arguments": {
+        "visibility": "public",
+        "body": "hi"
+      },
+      "expect": {
+        "outcome": "ask",
+        "reason": "public_reply_requires_review",
+        "rules": [
+          "support/agents/support-triage#public-replies-ask"
+        ],
+        "ask": {
+          "expiry": 7200,
+          "allow_run_grant": false,
+          "summary": null,
+          "step_up": "any"
+        }
+      }
+    },
+    {
+      "id": "V-SUP-04",
+      "fixture": "example-b",
+      "agent": "support/support-triage",
+      "server": "tickets",
+      "tool": "set_priority",
+      "arguments": {
+        "priority": "low",
+        "tags": [
+          "triage-a",
+          "triage-b"
+        ]
+      },
+      "expect": {
+        "outcome": "allow",
+        "rules": [
+          "support/agents/support-triage#triage-priority"
+        ]
+      }
+    },
+    {
+      "id": "V-SUP-05",
+      "fixture": "example-b",
+      "agent": "support/support-triage",
+      "server": "tickets",
+      "tool": "set_priority",
+      "arguments": {
+        "priority": "low",
+        "tags": [
+          "triage-a",
+          "vip"
+        ]
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "no_matching_rule",
+        "rules": []
+      }
+    },
+    {
+      "id": "V-SUP-06",
+      "fixture": "example-b",
+      "agent": "support/support-triage",
+      "server": "tickets",
+      "tool": "set_priority",
+      "arguments": {
+        "priority": "low",
+        "tags": []
+      },
+      "expect": {
+        "outcome": "allow",
+        "rules": [
+          "support/agents/support-triage#triage-priority"
+        ]
+      }
+    },
+    {
+      "id": "V-SUP-07",
+      "fixture": "example-b",
+      "agent": "support/support-triage",
+      "server": "tickets",
+      "tool": "set_priority",
+      "arguments": {
+        "priority": "low",
+        "tags": [
+          "triage-a",
+          7
+        ]
+      },
+      "expect": {
+        "outcome": "deny",
+        "reason": "no_matching_rule",
+        "rules": []
+      }
+    },
+    {
+      "id": "V-SUP-08",
+      "fixture": "example-b",
+      "agent": "support/support-triage",
+      "server": "tickets",
+      "tool": "close_ticket",
+      "arguments": {},
+      "expect": {
+        "outcome": "deny",
+        "reason": "ticket_lifecycle_is_human_only",
+        "rules": [
+          "support/agents/support-triage#lifecycle-is-human"
+        ]
+      }
+    }
+  ]
+}

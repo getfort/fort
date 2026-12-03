@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO entries (stream_id, seq, ts_ms, kind, payload_version, entry_jcs, prev_hash, hash,\n           source_ref, approval_id, reason_code, call_hash, ocsf_class_uid, provider)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 14
+    },
+    "nullable": []
+  },
+  "hash": "9ed9ca62fee2b70594b83889875838c394dd3290241535cfc69fa80031e7f743"
+}

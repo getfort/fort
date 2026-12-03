@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT stream_id, head_seq, head_hash FROM ledger_checkpoint_heads\n             WHERE org_id = ?1 ORDER BY stream_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "stream_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "ledger_checkpoint_heads",
+            "name": "stream_id"
+          }
+        }
+      },
+      {
+        "name": "head_seq",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "ledger_checkpoint_heads",
+            "name": "head_seq"
+          }
+        }
+      },
+      {
+        "name": "head_hash",
+        "ordinal": 2,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "ledger_checkpoint_heads",
+            "name": "head_hash"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "ae76d008dc20849344a7192148d1af7b368b2ba58d65f2be35ccd47f4a46b9e9"
+}

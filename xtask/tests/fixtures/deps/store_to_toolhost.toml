@@ -1,0 +1,8 @@
+# The round-3 cycle: the store may not name toolhost types (architecture §B, R78).
+expect = ["ARC-017: fort-store may not depend on fort-toolhost (architecture §B)"]
+
+[crates.fort-core]
+[crates.fort-toolhost]
+manifest = "[dependencies]\nfort-core.workspace = true"
+[crates.fort-store]
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-toolhost.workspace = true"

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO principals (id, org_id, kind, oidc_iss, oidc_sub, display, placeholder,\n               created_at, created_by)\n             VALUES (?1, ?2, 'user', ?3, ?4, ?5, ?6, ?7, ?8)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "bee784a957d13d6925c68d9cbd06b961d7e7d48c92b2defc9dae451bf5855629"
+}

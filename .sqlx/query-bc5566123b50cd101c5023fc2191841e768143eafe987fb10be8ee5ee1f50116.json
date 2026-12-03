@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE agents SET status = ?1, status_reason = ?2, failure_count = ?3,\n           failure_window_start = ?4, next_attempt_at = ?5,\n           restart_request_json = CASE WHEN ?14 THEN ?6 ELSE restart_request_json END,\n           last_restart_count = ?7, updated_at = ?8, stable_restart_count = ?12,\n           stable_since = ?13,\n           deleted_at = CASE WHEN ?1 = 'deleted' THEN coalesce(deleted_at, ?8) ELSE deleted_at END\n         WHERE id = ?9 AND status = ?10 AND generation = ?11",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 14
+    },
+    "nullable": []
+  },
+  "hash": "bc5566123b50cd101c5023fc2191841e768143eafe987fb10be8ee5ee1f50116"
+}

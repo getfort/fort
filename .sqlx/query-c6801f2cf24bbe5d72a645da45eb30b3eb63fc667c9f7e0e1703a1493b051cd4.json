@@ -1,0 +1,218 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT v.id, v.project_id, v.name, v.kind, v.credential_mode, v.spec_json, v.env_json,\n               v.template_version, v.profile_id, v.profile_sha256, v.status, v.recovery,\n               v.openshell_request_id, v.created_at, v.created_by, v.rotated_at, v.rotated_by\n             FROM providers v JOIN projects p ON p.id = v.project_id\n             WHERE v.project_id = ?1 AND v.name = ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "project_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "project_id"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "credential_mode",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "credential_mode"
+          }
+        }
+      },
+      {
+        "name": "spec_json",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "spec_json"
+          }
+        }
+      },
+      {
+        "name": "env_json",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "env_json"
+          }
+        }
+      },
+      {
+        "name": "template_version",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "template_version"
+          }
+        }
+      },
+      {
+        "name": "profile_id",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "profile_id"
+          }
+        }
+      },
+      {
+        "name": "profile_sha256",
+        "ordinal": 9,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "profile_sha256"
+          }
+        }
+      },
+      {
+        "name": "status",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "name": "recovery",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "recovery"
+          }
+        }
+      },
+      {
+        "name": "openshell_request_id",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "openshell_request_id"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 13,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "created_by",
+        "ordinal": 14,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "created_by"
+          }
+        }
+      },
+      {
+        "name": "rotated_at",
+        "ordinal": 15,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "rotated_at"
+          }
+        }
+      },
+      {
+        "name": "rotated_by",
+        "ordinal": 16,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "rotated_by"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "c6801f2cf24bbe5d72a645da45eb30b3eb63fc667c9f7e0e1703a1493b051cd4"
+}

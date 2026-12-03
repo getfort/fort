@@ -1,0 +1,38 @@
+---
+source: crates/fort-operator-mcp/src/tools/tools_more_tests.rs
+expression: "rows.join(\"\\n\")"
+---
+arc_deny_no_matching_rule            deny      fort_gate             No rule allowed the call: default deny (POL-008).
+arc_deny_unknown_tool                deny      fort_gate             The tool is not declared by its server (POL-023).
+arc_deny_tool_server_not_allowed     deny      fort_gate             The tool server is not in the agent's tool access (POL-023).
+arc_deny_arguments_not_object        deny      fort_gate             The tool call's arguments were not a JSON object.
+arc_deny_method_not_allowed          deny      fort_gate             The MCP method is not allowed (ENF-006).
+arc_deny_transport_not_allowed       deny      fort_gate             The MCP transport is not allowed (ENF-006).
+arc_deny_sandbox_unknown             deny      fort_gate             The request came from a sandbox Fort does not know.
+arc_deny_sandbox_mismatch            deny      fort_gate             The request's sandbox does not match the agent's current generation.
+arc_deny_entry_config                deny      fort_gate             The agent's entry configuration is missing or invalid.
+arc_deny_target_unknown              deny      fort_gate             The request's target is not a known tool server.
+arc_deny_server_unknown              deny      fort_gate             The tool server is not declared in the policy.
+arc_deny_header_abuse                deny      fort_gate             The request carried headers Fort does not allow.
+arc_deny_http_method                 deny      fort_gate             The HTTP method is not allowed for MCP.
+arc_deny_mcp_                        deny      fort_gate             MCP protocol refusal: the request broke a protocol rule (ENF-006, design/02 §8.1).
+arc_deny_approval_cap                deny      fort_approvals        Too many approvals are pending for this agent (APR-007).
+arc_deny_approval_rate               deny      fort_approvals        Approvals were opened too fast (APR-009, APR-010).
+arc_deny_declined_                   deny      fort_approvals        A human denied this exact call; identical retries are refused during the cooldown (ENF-018).
+arc_deny_limit_                      deny      fort_gate             A limit set in the policy was exceeded.
+arc_deny_a2a_                        deny      fort_gate             An agent-to-agent call was refused.
+arc_deny_                            deny      fort_gate             A policy rule denied this tool call; the rest of the code is the rule's reason (design/01, R33).
+arc_ask_                             ask       fort_approvals        The call needs a human approval; retry after it is approved. After expiry or a new generation the retry opens a new approval (design/03 §3.17).
+arc_stop_agent                       stop      fort_gate             The stop switch is on for this agent.
+arc_stop_all                         stop      fort_gate             The stop switch is on for all agents.
+arc_stop_tree                        stop      fort_gate             The stop switch is on for this agent's tree.
+arc_stop_                            stop      fort_gate             The agent is stopped.
+arc_fail_ledger_backpressure         fail      fort_gate             The evidence ledger could not record the decision in time, so it was denied (LED-005, LED-019).
+arc_fail_ledger_unavailable          fail      fort_gate             The evidence ledger was unavailable, so the decision was denied (LED-005, LED-019).
+arc_fail_ledger_disk                 fail      fort_gate             The evidence ledger's disk is too full, so the decision was denied (LED-005, LED-019).
+arc_fail_policy_                     fail      fort_gate             The policy engine could not decide (evaluation or request error, or no bundle loaded); fail closed (POL-018, ENF-011).
+arc_fail_                            fail      fort_gate             Internal failure; fail closed (ENF-011).
+middleware_failed                    openshell openshell_mcp         OpenShell could not reach Fort's gate (fortd down or slow).
+middleware_denied                    openshell openshell_mcp         OpenShell's MCP middleware refused the request.
+credential_endpoint_mismatch         openshell openshell_credentials A credential placeholder was sent to a host outside its provider's endpoints (design/08 §4).
+policy_denied                        openshell openshell_network     Destination or binary not allowed by the agent's network policy.

@@ -1,0 +1,9 @@
+# `blocked: [live]` e2e steps a recorded coordinator decision accepts for this release
+# (#216 `M18c-6 2a`; RELEASING.md). Reviewed with the release-prep PR. One entry per step:
+#
+#   [[allowed]]
+#   suite = "control"
+#   step = "<step name>"
+#   decision = "https://github.com/getfort/fort/pull/<n>#issuecomment-<id>"
+#
+# An entry without a decision URL refuses the release. None are recorded.

@@ -1,0 +1,105 @@
+{
+  "revision": {
+    "version": 3,
+    "policyHash": "5b1c0e9a3f2d4c8b7a6e5d4c3b2a1908f7e6d5c4b3a2918071625344536271a0",
+    "status": "POLICY_STATUS_LOADED",
+    "loadError": "",
+    "createdTime": "2026-11-18T09:00:00Z",
+    "loadedTime": "2026-11-18T09:00:02Z",
+    "policy": {
+      "version": 1,
+      "filesystem": { "includeWorkdir": false, "readOnly": ["/usr", "/etc"], "readWrite": ["/tmp"] },
+      "landlock": { "compatibility": "hard_requirement" },
+      "process": { "runAsUser": "", "runAsGroup": "" },
+      "networkPolicies": {
+        "arc_tools": {
+          "name": "arc_tools",
+          "endpoints": [
+            {
+              "host": "host.openshell.internal",
+              "port": 7450,
+              "protocol": "mcp",
+              "tls": "NETWORK_TLS_MODE_UNSPECIFIED",
+              "enforcement": "NETWORK_ENFORCEMENT_MODE_ENFORCE",
+              "access": "NETWORK_ACCESS_PRESET_UNSPECIFIED",
+              "rules": [
+                { "allow": { "method": "tools/call", "path": "", "command": "", "query": {}, "operationType": "", "operationName": "", "fields": [],
+                  "params": { "name": { "glob": "", "any": ["echo", "guarded", "report"] } } } },
+                { "allow": { "method": "initialize", "path": "", "command": "", "query": {}, "operationType": "", "operationName": "", "fields": [], "params": {} } }
+              ],
+              "allowedIps": [],
+              "ports": [],
+              "denyRules": [
+                { "method": "tools/call", "path": "", "command": "", "query": {}, "operationType": "", "operationName": "", "fields": [],
+                  "params": { "name": { "glob": "undeclared_delete", "any": [] } } }
+              ],
+              "allowEncodedSlash": false,
+              "persistedQueries": "",
+              "graphqlPersistedQueries": {},
+              "graphqlMaxBodyBytes": 0,
+              "path": "/tools/sec-tools/mcp",
+              "websocketCredentialRewrite": false,
+              "requestBodyCredentialRewrite": false,
+              "advisorProposed": false,
+              "credentialSigning": "",
+              "signingService": "",
+              "signingRegion": "",
+              "jsonRpcMaxBodyBytes": 65536,
+              "mcp": { "strictToolNames": true, "allowAllKnownMcpMethods": false, "versions": ["2025-06-18"] },
+              "allowUninspectedCredentials": false,
+              "providerCredentialed": false,
+              "tokenGrantOwner": ""
+            }
+          ],
+          "binaries": [{ "path": "/usr/local/bin/python3.12" }]
+        },
+        "arc_provider_fake_model": {
+          "name": "arc_provider_fake_model",
+          "endpoints": [
+            {
+              "host": "198.19.0.10",
+              "port": 443,
+              "protocol": "rest",
+              "tls": "NETWORK_TLS_MODE_UNSPECIFIED",
+              "enforcement": "NETWORK_ENFORCEMENT_MODE_ENFORCE",
+              "access": "NETWORK_ACCESS_PRESET_FULL",
+              "rules": [],
+              "allowedIps": ["198.19.0.10/32"],
+              "ports": [],
+              "denyRules": [],
+              "allowEncodedSlash": false,
+              "persistedQueries": "",
+              "graphqlPersistedQueries": {},
+              "graphqlMaxBodyBytes": 0,
+              "path": "",
+              "websocketCredentialRewrite": false,
+              "requestBodyCredentialRewrite": false,
+              "advisorProposed": false,
+              "credentialSigning": "",
+              "signingService": "",
+              "signingRegion": "",
+              "jsonRpcMaxBodyBytes": 0,
+              "credentialBinding": { "provider": "fake-model" },
+              "allowUninspectedCredentials": false,
+              "providerCredentialed": true,
+              "tokenGrantOwner": ""
+            }
+          ],
+          "binaries": [{ "path": "/usr/local/bin/python3.12" }]
+        }
+      },
+      "networkMiddlewares": {
+        "fort": {
+          "name": "fort",
+          "middleware": "fort-mcp",
+          "config": { "agent_id": "01JB8Z5Q3W4X6Y7Z8A9BCDEFGH", "generation": 1, "kind": "mcp" },
+          "onError": "fail_closed",
+          "endpoints": { "include": ["arc_tools"], "exclude": [] },
+          "order": 0
+        }
+      }
+    },
+    "provenance": {}
+  },
+  "activeVersion": 3
+}

@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, desired FROM tool_servers\n         WHERE project_id = ?1 AND name = ?2 AND deleted_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "desired",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "desired"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "280aedf03e37e09d04304e6a5cea5bbc54d1e396a193890117a31f25474b5955"
+}

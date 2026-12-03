@@ -1,0 +1,11 @@
+# Fort API contract (API-003): `buf lint` STANDARD and `buf breaking` FILE against the last
+# release tag (design/06 §2.1).
+version: v2
+modules:
+  - path: proto
+lint:
+  use:
+    - STANDARD
+breaking:
+  use:
+    - FILE

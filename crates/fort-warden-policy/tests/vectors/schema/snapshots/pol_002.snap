@@ -1,0 +1,123 @@
+---
+source: crates/fort-warden-policy/src/schema/schema_tests.rs
+expression: report
+---
+== agent-ask
+error[POL-E0201] projects/p/agents/a.yaml:17:11-17:18: unknown field `channel` (POL-002)
+  17 |           channel: slack
+     |           ^^^^^^^
+== agent-egress-rest-rule
+error[POL-E0201] projects/p/agents/a.yaml:13:38-13:43: unknown field `query` (POL-002)
+  13 |       - { method: GET, path: /v1/**, query: x }
+     |                                      ^^^^^
+== agent-egress
+error[POL-E0201] projects/p/agents/a.yaml:13:5-13:12: unknown field `timeout` (POL-002)
+  13 |     timeout: 30
+     |     ^^^^^^^
+== agent-near-miss
+error[POL-E0201] projects/p/agents/a.yaml:8:1-8:4: unknown field `arg` (POL-002)
+   8 | arg: ["--x"]
+     | ^^^
+== agent-predicate
+error[POL-E0201] projects/p/agents/a.yaml:14:36-14:40: unknown field `note` (POL-002)
+  14 |           - { arg: $.x, equals: 1, note: x }
+     |                                    ^^^^
+== agent-resources
+error[POL-E0201] projects/p/agents/a.yaml:10:3-10:10: unknown field `swap_mb` (POL-002)
+  10 |   swap_mb: 10
+     |   ^^^^^^^
+== agent-rule-flow
+error[POL-E0201] projects/p/agents/a.yaml:11:47-11:54: unknown field `comment` (POL-002)
+  11 |       - { id: r1, tools: [t], outcome: allow, comment: x }
+     |                                               ^^^^^^^
+== agent-rule
+error[POL-E0201] projects/p/agents/a.yaml:14:9-14:16: unknown field `enabled` (POL-002)
+  14 |         enabled: true
+     |         ^^^^^^^
+== agent-tool-access
+error[POL-E0201] projects/p/agents/a.yaml:10:5-10:13: unknown field `priority` (POL-002)
+  10 |     priority: 1
+     |     ^^^^^^^^
+== agent-top
+error[POL-E0201] projects/p/agents/a.yaml:8:1-8:16: unknown field `imagePullPolicy` (POL-002)
+   8 | imagePullPolicy: Always
+     | ^^^^^^^^^^^^^^^
+== agent-unknown-hides-reserved
+error[POL-E0201] projects/p/agents/a.yaml:8:1-8:6: unknown field `extra` (POL-002)
+   8 | extra:
+     | ^^^^^
+== project-top
+error[POL-E0201] projects/p/project.yaml:5:1-5:6: unknown field `owner` (POL-002)
+   5 | owner: team-a
+     | ^^^^^
+== root-case-variant
+error[POL-E0201] fort.yaml:5:1-5:12: unknown field `Description` (POL-002)
+   5 | Description: x
+     | ^^^^^^^^^^^
+== root-top
+error[POL-E0201] fort.yaml:5:1-5:6: unknown field `bogus` (POL-002)
+   5 | bogus: 1
+     | ^^^^^
+== root-unknown-list
+error[POL-E0201] fort.yaml:5:1-5:9: unknown field `projects` (POL-002)
+   5 | projects: [p]
+     | ^^^^^^^^
+== ruleset-ask
+error[POL-E0201] projects/p/rulesets/r.yaml:11:24-11:31: unknown field `timeout` (POL-002)
+  11 |     ask: { expiry: 5m, timeout: 5m }
+     |                        ^^^^^^^
+== ruleset-predicate
+error[POL-E0201] projects/p/rulesets/r.yaml:12:9-12:25: unknown field `case_insensitive` (POL-002)
+  12 |         case_insensitive: true
+     |         ^^^^^^^^^^^^^^^^
+== ruleset-rule
+error[POL-E0201] projects/p/rulesets/r.yaml:10:5-10:10: unknown field `order` (POL-002)
+  10 |     order: 1
+     |     ^^^^^
+== ruleset-top
+error[POL-E0201] projects/p/rulesets/r.yaml:6:1-6:9: unknown field `priority` (POL-002)
+   6 | priority: 10
+     | ^^^^^^^^
+== tool-server-backend
+error[POL-E0201] projects/p/tool-servers/s.yaml:8:5-8:11: unknown field `scheme` (POL-002)
+   8 |     scheme: https
+     |     ^^^^^^
+== tool-server-credential
+error[POL-E0201] projects/p/tool-servers/s.yaml:12:5-12:10: unknown field `mount` (POL-002)
+  12 |     mount: /var/run
+     |     ^^^^^
+== tool-server-health
+error[POL-E0201] projects/p/tool-servers/s.yaml:11:3-11:11: unknown field `interval` (POL-002)
+  11 |   interval: 5s
+     |   ^^^^^^^^
+== tool-server-listen
+error[POL-E0201] projects/p/tool-servers/s.yaml:11:3-11:7: unknown field `host` (POL-002)
+  11 |   host: 0.0.0.0
+     |   ^^^^
+== tool-server-mcp
+error[POL-E0201] projects/p/tool-servers/s.yaml:11:3-11:11: unknown field `batching` (POL-002)
+  11 |   batching: true
+     |   ^^^^^^^^
+== tool-server-resources
+error[POL-E0201] projects/p/tool-servers/s.yaml:11:3-11:10: unknown field `swap_mb` (POL-002)
+  11 |   swap_mb: 1
+     |   ^^^^^^^
+== tool-server-timeouts
+error[POL-E0201] projects/p/tool-servers/s.yaml:11:3-11:12: unknown field `idle_secs` (POL-002)
+  11 |   idle_secs: 30
+     |   ^^^^^^^^^
+== tool-server-tool
+error[POL-E0201] projects/p/tool-servers/s.yaml:9:5-9:17: unknown field `input_schema` (POL-002)
+   9 |     input_schema: {}
+     |     ^^^^^^^^^^^^
+== tool-server-top
+error[POL-E0201] projects/p/tool-servers/s.yaml:9:1-9:9: unknown field `replicas` (POL-002)
+   9 | replicas: 2
+     | ^^^^^^^^
+== two-unknown-keys
+error[POL-E0201] projects/p/agents/a.yaml:8:1-8:4: unknown field `foo` (POL-002)
+   8 | foo: 1
+     | ^^^
+error[POL-E0201] projects/p/agents/a.yaml:9:1-9:4: unknown field `bar` (POL-002)
+   9 | bar: 2
+     | ^^^

@@ -1,0 +1,5 @@
+{ "version": 1, "run_id": "${run_id}", "server": "ops",
+  "steps": [
+    { "label": "list", "call": "list_deployments", "args": { "namespace": "checkout" } },
+    { "label": "undeclared", "call": "delete_deployment", "args": { "namespace": "checkout", "name": "api" } }
+  ] }

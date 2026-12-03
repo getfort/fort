@@ -1,0 +1,205 @@
+// proto/fort/v1/identity_service.proto       (behaviour: doc 05)
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/common.proto";
+import "fort/v1/options.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+service IdentityService {
+  rpc WhoAmI(WhoAmIRequest) returns (WhoAmIResponse) {
+    option (permission) = "authenticated";
+    option (scope) = { source: SCOPE_SOURCE_NONE };
+  }
+  rpc ListPrincipals(ListPrincipalsRequest) returns (ListPrincipalsResponse) {
+    option (permission) = "identities:read";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc ListRoles(ListRolesRequest) returns (ListRolesResponse) {
+    option (permission) = "identities:read";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc ListRoleBindings(ListRoleBindingsRequest) returns (ListRoleBindingsResponse) {
+    option (permission) = "identities:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project" };
+  }
+  rpc ListTokens(ListTokensRequest) returns (ListTokensResponse) {
+    option (permission) = "identities:read";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc CreateServiceAccount(CreateServiceAccountRequest) returns (CreateServiceAccountResponse) {
+    option (permission) = "identities:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc DeleteServiceAccount(DeleteServiceAccountRequest) returns (DeleteServiceAccountResponse) {
+    option (permission) = "identities:manage";           // revokes tokens, deletes bindings; RBAC-007
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc IssueToken(IssueTokenRequest) returns (IssueTokenResponse) {
+    option (permission) = "identities:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc RevokeToken(RevokeTokenRequest) returns (RevokeTokenResponse) {
+    option (permission) = "identities:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc DisablePrincipal(DisablePrincipalRequest) returns (DisablePrincipalResponse) {
+    option (permission) = "identities:manage";           // AUTH-012; RBAC-007
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc EnablePrincipal(EnablePrincipalRequest) returns (EnablePrincipalResponse) {
+    option (permission) = "identities:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  // Self-service, two-sided link (AUTH-011, design/05 §2.10): the caller (an OIDC user) gets a
+  // one-time code and sends it to the Fort Slack app from their own Slack account.
+  rpc LinkSlackUser(LinkSlackUserRequest) returns (LinkSlackUserResponse) {
+    option (permission) = "authenticated";
+    option (scope) = { source: SCOPE_SOURCE_NONE };
+  }
+  // Self, or identities:manage at global scope for another principal (checked by the handler).
+  rpc UnlinkSlackUser(UnlinkSlackUserRequest) returns (UnlinkSlackUserResponse) {
+    option (permission) = "authenticated";
+    option (scope) = { source: SCOPE_SOURCE_NONE };
+  }
+  rpc PutRole(PutRoleRequest) returns (PutRoleResponse) {
+    option (permission) = "roles:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleResponse) {
+    option (permission) = "roles:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc BindRole(BindRoleRequest) returns (BindRoleResponse) {
+    option (permission) = "roles:manage";
+    option (scope) = { source: SCOPE_SOURCE_BINDING, field: "binding.scope" };
+  }
+  rpc UnbindRole(UnbindRoleRequest) returns (UnbindRoleResponse) {
+    option (permission) = "roles:manage";
+    option (scope) = { source: SCOPE_SOURCE_ROLE_BINDING_ID, field: "binding_id" };
+  }
+}
+
+message Principal {
+  string id = 1;
+  PrincipalKind kind = 2;
+  string display = 3;
+  string oidc_issuer = 4;
+  string oidc_subject = 5;
+  string slack_user_id = 6;
+  google.protobuf.Timestamp created_time = 7;
+  bool disabled = 8;
+  string name = 9;                 // service accounts
+  google.protobuf.Timestamp last_seen_time = 10;
+  string local_username = 12;     // named local human only; no credential material
+  bool placeholder = 11;           // OIDC user bound before first login (design/05 §2.12)
+}
+
+// Field source: design/05 §2.14 (semantics); this file is the proto of record (R63).
+message Role {
+  string name = 1;                 // RoleName ^[a-z][a-z0-9-]{1,62}$ (design/05)
+  repeated string permissions = 2; // catalogue entries only
+  bool builtin = 3;
+  string description = 4;
+}
+
+// A binding subject. Groups and OIDC subjects always carry their issuer, so the same group name from
+// another issuer never matches (RBAC-010; stored as GroupKey{issuer URL, name}, design/05 §2.12, design/15 role_bindings).
+message OidcSubject { string issuer_name = 1; string subject = 2; }   // issuer_name = configured IssuerName (design/05 §2.2)
+message GroupRef    { string issuer_name = 1; string name = 2; }
+message Subject {
+  oneof kind {
+    string user_id = 1;                // existing OIDC or local human principal id
+    OidcSubject oidc = 2;              // resolves the user or creates a placeholder (design/05 §2.12)
+    GroupRef group = 3;
+    string service_account_id = 4;
+  }
+}
+
+message RoleBinding {
+  string id = 1;
+  reserved 2, 3;                   // were subject_kind / subject_ref (an issuer-less group name, F5)
+  string role = 4;
+  string scope = 5;                // "global" | "project:<id>"
+  Subject subject = 6;
+  bool stale = 7;                  // bound to a deleted project (design/05 §2.12)
+  google.protobuf.Timestamp created_time = 8;
+  string created_by = 9;           // ActorRef
+}
+
+message EffectivePermission { string permission = 1; string scope = 2; }
+
+message WhoAmIRequest {}
+message WhoAmIResponse {
+  Principal principal = 1;
+  reserved 2;                        // was `repeated string groups` (no issuer)
+  repeated RoleBinding bindings = 3;
+  repeated GroupRef groups = 6;      // groups from the current token, with their issuer (RBAC-010)
+  repeated EffectivePermission effective_permissions = 4;
+  google.protobuf.Timestamp credential_expires_time = 5;
+}
+
+message ListPrincipalsRequest { int32 page_size = 1; string page_token = 2; }
+message ListPrincipalsResponse { repeated Principal principals = 1; string next_page_token = 2; }
+message ListRolesRequest {}
+message ListRolesResponse { repeated Role roles = 1; }
+message ListRoleBindingsRequest { string project = 1; int32 page_size = 2; string page_token = 3; }
+message ListRoleBindingsResponse { repeated RoleBinding bindings = 1; string next_page_token = 2; }
+
+message TokenInfo {
+  string id = 1;
+  string principal_id = 2;
+  string prefix = 3;               // "arc_pat_<prefix>" — never the secret
+  string description = 4;
+  google.protobuf.Timestamp created_time = 5;
+  google.protobuf.Timestamp expires_time = 6;
+  google.protobuf.Timestamp revoked_time = 7;
+}
+message ListTokensRequest { string principal_id = 1; int32 page_size = 2; string page_token = 3; }
+message ListTokensResponse { repeated TokenInfo tokens = 1; string next_page_token = 2; }
+
+message CreateServiceAccountRequest { string name = 1; string display = 2; }
+message CreateServiceAccountResponse { Principal principal = 1; }
+
+message IssueTokenRequest {
+  string service_account_id = 1;     // service accounts only (design/05 §2.4); RBAC-008 applies to the target
+  google.protobuf.Duration ttl = 2;  // default 90 days; max 365 days (doc 05)
+  string description = 3;
+}
+message IssueTokenResponse {
+  TokenInfo info = 1;
+  string token = 2;                  // shown exactly once (AUTH-002, API-002)
+}
+message RevokeTokenRequest { string token_id = 1; }
+message RevokeTokenResponse { TokenInfo info = 1; }
+
+message DeleteServiceAccountRequest { string principal_id = 1; }
+message DeleteServiceAccountResponse { Principal principal = 1; }
+message DisablePrincipalRequest { string principal_id = 1; }
+message DisablePrincipalResponse { Principal principal = 1; }
+message EnablePrincipalRequest { string principal_id = 1; }
+message EnablePrincipalResponse { Principal principal = 1; }
+
+message LinkSlackUserRequest {}                                   // the caller links themselves
+message LinkSlackUserResponse {
+  string code = 1;                                                // 8 chars [A-Z2-7], single use, 10 min
+  google.protobuf.Timestamp expires_time = 2;
+  string instructions = 3;                                        // "send `link <code>` to the Fort app in Slack"
+}
+message UnlinkSlackUserRequest { string principal_id = 1; }      // "" = the caller
+message UnlinkSlackUserResponse { Principal principal = 1; }
+
+message PutRoleRequest {
+  Role role = 1;
+  // Create only: when the role exists nothing is written and the answer is ALREADY_EXISTS. The
+  // check and the write are one locked step, so an existing role is never overwritten (M25d).
+  bool create_only = 2;
+}
+message PutRoleResponse { Role role = 1; }
+message DeleteRoleRequest { string name = 1; }
+message DeleteRoleResponse {}
+message BindRoleRequest { RoleBinding binding = 1; }   // id ignored on input
+message BindRoleResponse { RoleBinding binding = 1; }
+message UnbindRoleRequest { string binding_id = 1; }
+message UnbindRoleResponse {}

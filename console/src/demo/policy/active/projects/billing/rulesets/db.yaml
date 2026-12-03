@@ -1,0 +1,15 @@
+kind: Ruleset
+name: db
+server: billing-db
+applies_to: all
+rules:
+  - id: reads
+    tools: [describe_table]
+    outcome: allow
+  - id: writes-ask
+    tools: [query]
+    outcome: ask
+    reason: db_write
+    ask:
+      expiry: 10m
+      summary: Run a query against the billing database

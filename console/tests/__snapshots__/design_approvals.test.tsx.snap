@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`approval components > ChoiceCard 1`] = `"<label class="fort-choice fort-choice--checked"><input class="fort-choice__input" type="radio" value="once" checked="" name="scope"><span class="fort-choice__text"><span class="fort-choice__title">This call once</span><span class="fort-choice__detail">Only these exact arguments, one time.</span></span></label>"`;
+
+exports[`approval components > ChoiceCard disabled 1`] = `"<label class="fort-choice fort-choice--disabled"><input class="fort-choice__input" disabled="" type="radio" value="run" name="scope"><span class="fort-choice__text"><span class="fort-choice__title">Rest of this run</span><span class="fort-choice__detail">Not allowed by this rule.</span></span></label>"`;
+
+exports[`approval components > CodeBlock 1`] = `"<pre class="fort-code" aria-label="Arguments"><code><span class="fort-code__line"><span class="fort-code__no" aria-hidden="true">1</span><span class="fort-code__text">{</span></span><span class="fort-code__line"><span class="fort-code__no" aria-hidden="true">2</span><span class="fort-code__text">  "namespace": "checkout"</span></span><span class="fort-code__line"><span class="fort-code__no" aria-hidden="true">3</span><span class="fort-code__text">}</span></span></code></pre>"`;
+
+exports[`approval components > Countdown 1`] = `"<span class="fort-countdown fort-countdown--sm fort-countdown--running"><span class="fort-countdown__time"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span role="timer">13:42</span></span></span>"`;
+
+exports[`approval components > Countdown expired 1`] = `"<span class="fort-countdown fort-countdown--sm fort-countdown--expired"><span class="fort-countdown__time"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span role="timer">expired</span></span></span>"`;
+
+exports[`approval components > Countdown urgent with bar 1`] = `"<span class="fort-countdown fort-countdown--lg fort-countdown--urgent"><span class="fort-countdown__time"><span role="timer">4:05</span></span><progress class="fort-countdown__bar" max="900000" value="245000" aria-hidden="true"></progress></span>"`;
+
+exports[`approval components > Spinner 1`] = `"<span class="fort-spinner" role="status"><span class="visually-hidden">Waiting for sign-in</span></span>"`;
+
+exports[`approval components > Tabs 1`] = `"<div role="tablist" aria-label="Approvals" class="fort-tabs"><button type="button" role="tab" data-tab="pending" aria-selected="true" tabindex="0" class="fort-tabs__tab fort-tabs__tab--active">Pending<span class="fort-badge">3<span class="visually-hidden"> Pending</span></span></button><button type="button" role="tab" data-tab="decided" aria-selected="false" tabindex="-1" class="fort-tabs__tab">Decided</button></div>"`;

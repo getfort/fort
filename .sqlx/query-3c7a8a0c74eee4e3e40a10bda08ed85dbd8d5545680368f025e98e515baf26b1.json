@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE sandboxes SET ended_at = ?2 WHERE sandbox_id = ?1 AND ended_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "3c7a8a0c74eee4e3e40a10bda08ed85dbd8d5545680368f025e98e515baf26b1"
+}

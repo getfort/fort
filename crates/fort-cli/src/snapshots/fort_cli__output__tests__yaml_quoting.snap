@@ -1,0 +1,17 @@
+---
+source: crates/fort-cli/src/output_tests.rs
+expression: yaml(&v)
+---
+plain: "sre-agent"
+reserved: "yes"
+number: "1.5"
+colon: "a: b"
+lead: " x"
+empty: ""
+list:
+- "one"
+- k: "v"
+  "n": 2
+nested:
+  inner: true
+none: []

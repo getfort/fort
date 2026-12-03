@@ -1,0 +1,5 @@
+{
+  "_evidence": "Google: spike/evidence/L-K3/google.jsonl, all 5 runs (groups_claim: null; hd present; email_verified: true). The domain is replaced with example.com.",
+  "hd": "example.com",
+  "email_verified": true
+}

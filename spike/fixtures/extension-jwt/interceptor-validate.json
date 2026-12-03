@@ -1,0 +1,23 @@
+{
+  "caller": "gateway",
+  "socket": "/run/arcology/icp/validate.sock",
+  "header": {
+    "alg": "EdDSA",
+    "kid": "dfdd53eaa35cfc91",
+    "typ": "openshell-ext+jwt"
+  },
+  "claims": {
+    "aud": "urn:openshell:extension:interceptor:arcology",
+    "caller_kind": "gateway",
+    "exp": 1792739346,
+    "iat": 1792735746,
+    "iss": "openshell-gateway:arcology",
+    "jti": "309996d7-4f6e-4275-bac7-c4a95c4a11a2",
+    "sub": "openshell-gateway:arcology"
+  },
+  "peer_cred": {
+    "gid": 986,
+    "pid": 3058209,
+    "uid": 999
+  }
+}

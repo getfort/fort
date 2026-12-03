@@ -1,0 +1,58 @@
+name: console
+
+# The TypeScript console (build-plan M22c, design/17 §2.5): every console check, then the build and
+# its `dist` scan (CON-005). Its own workflow so the `paths` filter keeps it off PRs that don't touch
+# the console or the protos (Actions minutes). Merges are blocked through the required `check` job in
+# ci.yml, which runs the same checks when console/ or proto/ changed (owner, PR #153 Q2 (a)).
+on:
+  pull_request:
+    # Draft PRs don't run CI; marking a PR ready for review starts it (AGENTS.md step 6).
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ["console/**", "proto/**", "xtask/src/console.rs", "xtask/src/console/**", ".github/workflows/console.yml"]
+  push:
+    branches: [main]
+    paths: ["console/**", "proto/**", "xtask/src/console.rs", "xtask/src/console/**", ".github/workflows/console.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  # The exact versions `cargo xtask console check` requires (xtask/src/console/versions.rs).
+  NODE_VERSION: "22.23.4"
+  PNPM_VERSION: "10.28.0"
+
+jobs:
+  console:
+    name: console
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    runs-on: fort-ci
+    steps:
+      # The self-hosted runner image is minimal: the GitHub-hosted one ships a C toolchain and
+      # rustup, this one has neither (SPA-575, deploy/ci-arc/RUNBOOK.md).
+      - name: Install build tools (self-hosted runner)
+        if: runner.environment == 'self-hosted'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config git curl jq python3 unzip ca-certificates
+          if ! command -v rustup > /dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
+          fi
+          echo "${CARGO_HOME:-$HOME/.cargo}/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install pnpm (pinned)
+        run: npm install --global "pnpm@${PNPM_VERSION}" && node --version && pnpm --version
+      - name: cargo xtask console check
+        run: cargo xtask console check
+      - name: cargo xtask console build
+        run: cargo xtask console build

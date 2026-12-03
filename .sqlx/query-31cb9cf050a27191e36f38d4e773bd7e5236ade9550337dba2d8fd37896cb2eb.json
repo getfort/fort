@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO tool_secrets (org_id, project_id, name, kind, version, kek_id, nonce,\n                                   ciphertext, created_at, created_by, updated_at, updated_by)\n         SELECT org_id, id, ?2, ?3, 1, ?4, ?5, ?6, ?7, ?8, ?7, ?8\n         FROM projects WHERE id = ?1 AND deleted_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "31cb9cf050a27191e36f38d4e773bd7e5236ade9550337dba2d8fd37896cb2eb"
+}

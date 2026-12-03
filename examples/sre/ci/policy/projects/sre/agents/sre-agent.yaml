@@ -1,0 +1,34 @@
+# CI overlay (design/14 §3.4, R82): `demo.sh --ci` copies `examples/sre/policy/` and replaces the
+# file at this same relative path with this one, whole (no YAML merge). Never applied on its own.
+# The image digest is a placeholder: the release pipeline (M20a) publishes the example images
+# and pins their digests here. Until then the policy validates and compiles, but `fort apply`
+# of the unedited example cannot pull the image.
+kind: Agent
+name: sre-agent
+description: Investigates unhealthy deployments and remediates with human approval
+image: ghcr.io/spawningpool/fort-examples/sre-agent@sha256:0000000000000000000000000000000000000000000000000000000000000000
+command: ["/usr/local/bin/python3.12", "-m", "sre_agent"]
+binaries: ["/usr/local/bin/python3.12"]
+env:
+  SRE_MODEL: claude-opus-5-5
+  SRE_EFFORT: medium
+  SRE_NAMESPACES: checkout,payments
+  SRE_SWEEP_INTERVAL_SECONDS: "300"
+resources: { cpus: 1.0, memory_mb: 1024 }
+restart: always                             # OpenShell restarts crashed processes (RTM-015)
+providers: [fake-anthropic]                 # an openai-compatible provider that demo.sh --ci registers (README); it supplies ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY, so this file sets neither
+egress: []                                  # no other network access
+tool_access:
+  - server: ops
+    rulesets: [ops-read]
+    rules:
+      - id: remediation
+        tools: [restart_deployment, rollback_deployment]
+        when:
+          - { arg: $.namespace, in: [checkout, payments, staging] }
+        outcome: ask
+        reason: change_requires_approval
+        ask:
+          expiry: 15m
+          allow_run_grant: true
+          summary: Restart or roll back a deployment

@@ -1,0 +1,12 @@
+kind: ToolServer
+name: warehouse
+description: Read-only queries on the analytics warehouse
+image: registry.acme.example/tools/warehouse-tools@sha256:3a5c7e9f1b0d24863a5c7e9f1b0d24863a5c7e9f1b0d24863a5c7e9f1b0d2486
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+credentials:
+  - { secret: warehouse-key, env: WAREHOUSE_KEY }
+backends:
+  - { host: warehouse.internal.acme.example, ports: [443] }
+tools:
+  - { name: run_query }

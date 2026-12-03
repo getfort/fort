@@ -1,0 +1,7 @@
+expect = ["ARC-017: fort-reconciler may not depend on fort-api (architecture §B)"]
+
+[crates.fort-core]
+[crates.fort-api]
+manifest = "[dependencies]\nfort-core.workspace = true"
+[crates.fort-reconciler]
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-api.workspace = true"

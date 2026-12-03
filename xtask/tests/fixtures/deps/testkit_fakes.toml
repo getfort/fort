@@ -1,0 +1,9 @@
+# fort-testkit (dev-only) may use rmcp for the design/09 §7 test client; the contract rows
+# (OpenShell protos, cedar, sqlx) stay with their owners.
+expect = ["ARC-001: crate fort-testkit depends on openshell protos (opentelemetry-proto; only fort-openshell may)"]
+
+[vendor.rmcp]
+[vendor.opentelemetry-proto]
+[crates.fort-core]
+[crates.fort-testkit]
+manifest = "[dependencies]\nfort-core.workspace = true\nrmcp.workspace = true\nopentelemetry-proto.workspace = true"

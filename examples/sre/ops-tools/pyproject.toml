@@ -1,0 +1,31 @@
+[project]
+name = "ops-tools"
+version = "0.1.0"
+description = "Fort SRE example: ops MCP tool server (design/14 §2.3)"
+license = "PolyForm-Noncommercial-1.0.0 OR LicenseRef-PolyForm-Free-Trial-1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  # 1.30.0 is the SDK the M0 spike ran behind OpenShell's MCP L7 (report on branch m00-a-openshell-spike, L-D8).
+  "mcp==1.30.0",
+  "httpx==0.28.1",
+  "jsonschema==4.26.0",
+  "pyyaml==6.0.3",
+  "starlette==1.10.0",
+  "uvicorn==0.38.0",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+
+[tool.ruff]
+line-length = 120
+lint.select = ["E", "F", "W", "I", "B", "UP"]
+lint.isort.known-first-party = ["ops_tools", "conftest"]

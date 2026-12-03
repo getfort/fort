@@ -1,0 +1,20 @@
+---
+source: crates/fort-openshell/src/profiles/tests.rs
+expression: p.yaml
+---
+id: "arc-acme-prod"
+display_name: "AWS Bedrock (prod)"
+description: "Bedrock runtime in us-east-1, us-west-2 via proxy-side SigV4 (Fort-managed)"
+category: inference
+inference_capable: true
+annotations: { fort.io/template: "bedrock@1", fort.io/provider-id: "00000000010000000000000007" }
+credentials:
+  - { name: access_key_id, description: "AWS access key ID", env_vars: [AWS_ACCESS_KEY_ID], required: true, stable_placeholder: true }
+  - { name: secret_access_key, description: "AWS secret access key", env_vars: [AWS_SECRET_ACCESS_KEY], required: true, stable_placeholder: true }
+  - { name: session_token, description: "AWS session token", env_vars: [AWS_SESSION_TOKEN], required: false, stable_placeholder: true }
+endpoints:
+  - { host: "bedrock-runtime.us-east-1.amazonaws.com", port: 443, path: "/model/**", protocol: rest, access: read-write, enforcement: enforce }
+  - { host: "bedrock-runtime-fips.us-east-1.amazonaws.com", port: 443, path: "/model/**", protocol: rest, access: read-write, enforcement: enforce }
+  - { host: "bedrock-runtime.us-west-2.amazonaws.com", port: 443, path: "/model/**", protocol: rest, access: read-write, enforcement: enforce }
+  - { host: "bedrock-runtime-fips.us-west-2.amazonaws.com", port: 443, path: "/model/**", protocol: rest, access: read-write, enforcement: enforce }
+binaries: []

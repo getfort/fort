@@ -1,0 +1,53 @@
+[package]
+name = "fort-testkit"
+description = "Test support: fake runtime, mock supervisor and gateway, fake IdP, MCP and model servers, and repository fakes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+# `MockSupervisor` (M04d): the shell's neutral client; no OpenShell type reaches this crate.
+# `fake-server` (M08a): the fake OpenShell gateway, re-exported as `openshell_server`.
+fort-openshell = { workspace = true, features = ["runtime", "testing", "fake-server"] }
+fort-config.workspace = true
+fort-proto.workspace = true
+fort-store.workspace = true
+fort-ledger = { workspace = true, features = ["store"] }
+fort-toolhost.workspace = true
+async-trait.workspace = true
+axum = { workspace = true, features = ["ws"] }
+base64.workspace = true
+bollard.workspace = true
+futures-core.workspace = true
+hmac.workspace = true
+# `FakeSlack::connector`: the plain-HTTP connector a test hands `fort_notify_slack::start_with`.
+hyper-util = { workspace = true, features = ["client-legacy", "http1", "tokio"] }
+jsonwebtoken.workspace = true
+proptest.workspace = true
+prost.workspace = true
+prost-types.workspace = true
+# RSA keys (the fake IdP, Google service accounts) need aws-lc-rs; ring cannot generate RSA keys.
+rcgen = { workspace = true, features = ["aws_lc_rs"] }
+rmcp = { workspace = true, features = ["client", "elicitation"] }
+serde_json.workspace = true
+sha2.workspace = true
+# `FakeSlack::connector` (M18d), with the features fort-notify-slack uses.
+slack-morphism = { workspace = true, features = ["hyper"] }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tokio-rustls.workspace = true
+# The OTLP harness stops the receiver through its shutdown token (M06d).
+tokio-util.workspace = true
+tonic = { workspace = true, features = ["tls-aws-lc"] }
+tonic-types.workspace = true
+ulid.workspace = true
+
+[dev-dependencies]
+insta.workspace = true

@@ -1,0 +1,33 @@
+[package]
+name = "fort-reconciler"
+description = "The control loop that converges desired state (the applied bundle) with actual state (runtime and tool host)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+fort-config.workspace = true
+fort-store.workspace = true
+fort-toolhost.workspace = true
+async-trait.workspace = true
+getrandom.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tracing.workspace = true
+tokio-util.workspace = true
+
+[dev-dependencies]
+fort-testkit.workspace = true
+proptest.workspace = true
+ulid.workspace = true
+async-trait.workspace = true
+tokio = { workspace = true, features = ["full", "test-util"] }

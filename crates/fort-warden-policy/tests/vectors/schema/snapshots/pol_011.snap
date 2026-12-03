@@ -1,0 +1,38 @@
+---
+source: crates/fort-warden-policy/src/schema/schema_tests.rs
+expression: report
+---
+== approvers-in-ask
+error[POL-E0702] projects/p/rulesets/r.yaml:12:7-12:16: `approvers`: roles and bindings are managed with `fort role …` (IdentityService), never in the policy repo (POL-011)
+  12 |       approvers: [alice]
+     |       ^^^^^^^^^
+== bindings-at-root
+error[POL-E0702] fort.yaml:5:1-5:9: `bindings`: roles and bindings are managed with `fort role …` (IdentityService), never in the policy repo (POL-011)
+   5 | bindings: []
+     | ^^^^^^^^
+== groups-in-tool-server
+error[POL-E0702] projects/p/tool-servers/s.yaml:9:1-9:7: `groups`: roles and bindings are managed with `fort role …` (IdentityService), never in the policy repo (POL-011)
+   9 | groups: [sre]
+     | ^^^^^^
+== permissions-in-tool-access
+error[POL-E0702] projects/p/agents/a.yaml:10:5-10:16: `permissions`: roles and bindings are managed with `fort role …` (IdentityService), never in the policy repo (POL-011)
+  10 |     permissions: [call]
+     |     ^^^^^^^^^^^
+== principals-role-bindings-service-accounts
+error[POL-E0702] projects/p/rulesets/r.yaml:6:1-6:11: `principals`: roles and bindings are managed with `fort role …` (IdentityService), never in the policy repo (POL-011)
+   6 | principals: []
+     | ^^^^^^^^^^
+error[POL-E0702] projects/p/rulesets/r.yaml:7:1-7:14: `role_bindings`: roles and bindings are managed with `fort role …` (IdentityService), never in the policy repo (POL-011)
+   7 | role_bindings: []
+     | ^^^^^^^^^^^^^
+error[POL-E0702] projects/p/rulesets/r.yaml:8:1-8:17: `service_accounts`: roles and bindings are managed with `fort role …` (IdentityService), never in the policy repo (POL-011)
+   8 | service_accounts: []
+     | ^^^^^^^^^^^^^^^^
+== roles-in-agent
+error[POL-E0702] projects/p/agents/a.yaml:8:1-8:6: `roles`: roles and bindings are managed with `fort role …` (IdentityService), never in the policy repo (POL-011)
+   8 | roles: [admin]
+     | ^^^^^
+== users-in-project
+error[POL-E0702] projects/p/project.yaml:5:1-5:6: `users`: roles and bindings are managed with `fort role …` (IdentityService), never in the policy repo (POL-011)
+   5 | users: [alice]
+     | ^^^^^

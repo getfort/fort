@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO step_up_challenges (id, org_id, approval_id, principal_id, decision,\n               grant_scope, grant_hash, binding_digest, method, issuer, nonce, state, failure,\n               created_at, expires_at, consumed_at,local_credential_epoch)\n             VALUES (?1, (SELECT org_id FROM approvals WHERE id = ?2), ?2, ?3, ?4, ?5, ?6, ?7, ?8,\n               ?9, ?10, ?11, ?12, ?13, ?14, ?15,?16)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 16
+    },
+    "nullable": []
+  },
+  "hash": "235cb83ef5084b6a58d95d00d26d38f51b27a577cb3ce476eeb94927744f0399"
+}

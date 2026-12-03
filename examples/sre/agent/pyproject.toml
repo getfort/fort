@@ -1,0 +1,17 @@
+[project]
+name = "sre-agent"
+version = "0.1.0"
+description = "Fort SRE reference agent (design/14)"
+license = "PolyForm-Noncommercial-1.0.0 OR LicenseRef-PolyForm-Free-Trial-1.0.0"
+requires-python = "==3.12.*"
+dependencies = ["anthropic==2.1.0", "httpx==0.28.1"]
+
+[dependency-groups]
+dev = ["pytest==9.1.1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "../fake-llm"]

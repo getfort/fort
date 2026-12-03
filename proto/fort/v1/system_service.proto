@@ -1,0 +1,165 @@
+// proto/fort/v1/system_service.proto
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/options.proto";
+import "google/protobuf/timestamp.proto";
+
+service SystemService {
+  rpc Health(HealthRequest) returns (HealthResponse) {
+    option (permission) = "none";
+    option (scope) = { source: SCOPE_SOURCE_NONE };
+  }
+  // Public data only: lets `fort login` discover the IdP before it holds any credential.
+  rpc GetAuthConfig(GetAuthConfigRequest) returns (GetAuthConfigResponse) {
+    option (permission) = "none";
+    option (scope) = { source: SCOPE_SOURCE_NONE };
+  }
+  rpc GetRuntimeInfo(GetRuntimeInfoRequest) returns (GetRuntimeInfoResponse) {
+    option (permission) = "system:read";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc GetStats(GetStatsRequest) returns (GetStatsResponse) {
+    option (permission) = "system:read";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  // `fort doctor --probe` escape test (design/16 §2.3, §3.2; TRU-003, TRU-004).
+  rpc RunProbe(RunProbeRequest) returns (RunProbeResponse) {
+    option (permission) = "system:admin";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+}
+
+enum ServingStatus {
+  SERVING_STATUS_UNSPECIFIED = 0;
+  SERVING_STATUS_STARTING = 1;
+  SERVING_STATUS_SERVING = 2;
+  SERVING_STATUS_SHUTTING_DOWN = 3;
+}
+
+message HealthRequest {}
+message HealthResponse {
+  ServingStatus status = 1;
+  string version = 2;                    // fortd semver
+  string boot_id = 3;                    // ULID per process start
+  reserved 4;                            // was login discovery; moved to GetAuthConfig
+}
+
+// One configured OIDC issuer (design/05 §2.2); no secrets.
+message AuthIssuer {
+  string name = 1;                       // IssuerName, e.g. "corp"
+  string issuer = 2;                     // exact `iss`
+  string client_id = 3;
+  repeated string scopes = 4;
+  bool default = 5;
+  string bearer = 6;                     // "id_token" (also when empty) or "access_token" (auth.oidc.issuers[].bearer)
+}
+message GetAuthConfigRequest {}
+message GetAuthConfigResponse { repeated AuthIssuer issuers = 1; }   // empty = OIDC disabled
+
+enum ExtensionKind {
+  EXTENSION_KIND_UNSPECIFIED = 0;
+  EXTENSION_KIND_GATEWAY_INTERCEPTOR = 1;
+  EXTENSION_KIND_SUPERVISOR_MIDDLEWARE = 2;
+  EXTENSION_KIND_OTHER = 3;
+}
+message RuntimeExtension {
+  ExtensionKind kind = 1;
+  string configured_name = 2;
+  string implementation_name = 3;
+  string implementation_version = 4;
+  uint32 protocol_major = 5;
+  uint32 protocol_minor = 6;
+}
+message GetRuntimeInfoRequest {}
+message GetRuntimeInfoResponse {
+  bool connected = 1;
+  bool governed = 2;                     // RTM-007
+  repeated string missing_extensions = 3;
+  string runtime = 4;                    // "openshell"
+  string gateway_version = 5;
+  string compute_driver = 6;
+  repeated RuntimeExtension extensions = 7;
+  bool global_policy_active = 8;         // critical drift (§3.9)
+  google.protobuf.Timestamp last_contact_time = 9;
+  string last_error = 10;                // safe text
+}
+
+message RunProbeRequest { bool keep_on_failure = 1; }
+enum ProbeOutcome { PROBE_OUTCOME_UNSPECIFIED = 0; PROBE_OUTCOME_BLOCKED = 1; PROBE_OUTCOME_SUCCEEDED = 2; PROBE_OUTCOME_ERROR = 3; }
+enum ProbeResult { PROBE_RESULT_UNSPECIFIED = 0; PROBE_RESULT_PASS = 1; PROBE_RESULT_FAIL = 2; PROBE_RESULT_INCONCLUSIVE = 3; }
+message ProbeAttempt {
+  string id = 1;                         // "P01_unknown_host" … (design/16 §3.2)
+  string from = 2;                       // "sandbox" | "host"
+  string target = 3;
+  ProbeOutcome outcome = 4;
+  string evidence = 5;                   // ≤ 128 chars; reason code / HTTP status / errno, never bodies
+}
+message RunProbeResponse {
+  string probe_id = 1;
+  repeated ProbeAttempt attempts = 2;
+  ProbeResult result = 3;
+  uint64 ledger_seq = 4;                 // system-stream seq of the probe_run entry (TRU-004)
+  uint64 checkpoint_seq = 5;             // system-stream checkpoint covering it
+  uint32 duration_ms = 6;
+}
+
+message GetStatsRequest {}
+message StateCount { string state = 1; uint32 count = 2; }
+message GetStatsResponse {
+  repeated StateCount agents_by_state = 1;
+  uint32 projects = 2;
+  uint32 tool_servers = 3;
+  uint32 approvals_pending = 4;
+  uint64 ledger_entries = 5;
+  uint32 ledger_streams = 6;
+  // Gate decision entries (a batch counts once) appended since fortd booted and read so far. A
+  // lower bound: while the ledger cannot be read it can lag the true count, and the next
+  // successful call catches up.
+  uint64 gate_decisions_since_boot = 7;
+  google.protobuf.Timestamp boot_time = 8;
+  // The effective global stop: true when Warden is denying every agent's tool calls, including
+  // a stop that is in effect in memory but could not be persisted (STP-007).
+  bool global_stop_active = 9;
+  // The last 24 hours, over ledger entries whose own timestamp is in (now - 24 h, now], to one
+  // 5-minute bucket (an entry stamped in the future after a clock step back is not counted
+  // until now reaches it). Each field is ABSENT when the ledger could not be scanned: read it
+  // as unknown, never as zero.
+  optional uint64 approvals_decided_24h = 10;
+  optional uint64 approvals_expired_24h = 11;
+  // Decisions per call item (a batch with three calls counts three times).
+  DecisionCounts decisions_24h = 12;
+  // `loss` entries (records OpenShell reported dropped, or that Fort could not ingest) in the
+  // same 24-hour window, one per entry (not the records each one counts). ABSENT like the fields
+  // above.
+  optional uint64 loss_records_24h = 13;
+  // The ledger writer's health. ABSENT when it could not be read: read it as unknown, never as OK.
+  LedgerWriterHealth ledger_writer = 14;
+}
+
+enum LedgerWriterState {
+  LEDGER_WRITER_STATE_UNSPECIFIED = 0;   // never sent; read as unknown
+  LEDGER_WRITER_STATE_OK = 1;
+  LEDGER_WRITER_STATE_DEGRADED = 2;      // commits failing and retried, or no progress for 15 s
+  LEDGER_WRITER_STATE_DISK_LOW = 3;      // below ledger.min_free_bytes: OCSF ingest refused
+  LEDGER_WRITER_STATE_DISK_CRITICAL = 4; // below ledger.critical_free_bytes: decisions refused
+  LEDGER_WRITER_STATE_DOWN = 5;          // stopped: every record refused
+}
+
+message LedgerWriterHealth {
+  LedgerWriterState state = 1;           // the worst that holds: DOWN, DISK_CRITICAL, DEGRADED, DISK_LOW, OK
+  uint32 decision_queue_depth = 2;       // slots in use, reserved ones included
+  uint32 decision_queue_capacity = 3;
+  // How long the oldest entry not yet covered by a signed checkpoint has waited, ms. ABSENT when
+  // every stream is covered.
+  optional uint64 oldest_uncovered_age_ms = 4;
+}
+
+// Gate decisions by outcome. `fail` is a deny whose reason code is class `fail` (`arc_fail_*`):
+// the ledger's verdicts are allow, ask and deny only, so `deny` here excludes those.
+message DecisionCounts {
+  uint64 allow = 1;
+  uint64 ask = 2;
+  uint64 deny = 3;
+  uint64 fail = 4;
+}

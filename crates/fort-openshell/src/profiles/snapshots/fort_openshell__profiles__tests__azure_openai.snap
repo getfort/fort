@@ -1,0 +1,21 @@
+---
+source: crates/fort-openshell/src/profiles/tests.rs
+expression: p.yaml
+---
+id: "arc-acme-prod"
+display_name: "Azure OpenAI (prod)"
+description: "Azure OpenAI resource contoso-ai.openai.azure.com (Fort-managed)"
+category: inference
+inference_capable: true
+annotations: { fort.io/template: "azure-openai@1", fort.io/provider-id: "00000000010000000000000007" }
+credentials:
+  - name: api_key
+    description: "Azure OpenAI resource key"
+    env_vars: [AZURE_OPENAI_API_KEY]
+    required: true
+    auth_style: header
+    header_name: api-key
+    stable_placeholder: true
+endpoints:
+  - { host: "contoso-ai.openai.azure.com", port: 443, path: "/openai/**", protocol: rest, access: read-write, enforcement: enforce }
+binaries: []

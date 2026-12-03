@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM step_up_challenges WHERE id IN (SELECT id FROM step_up_challenges\n               WHERE state <> 'waiting' AND created_at < ?1 ORDER BY created_at LIMIT ?2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "da19c4e7ffafbe198bc92cbf69928e8d27a352d1cadc1baea8a3f0444712ad28"
+}

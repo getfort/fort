@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS n FROM local_accounts l JOIN principals p ON p.id=l.principal_id AND p.org_id=l.org_id WHERE l.principal_id=?1 AND l.credential_epoch=?2 AND l.state='active' AND l.person IS NOT NULL AND p.kind='local_user' AND p.disabled_at IS NULL AND EXISTS(SELECT 1 FROM approvals a WHERE a.id=?3 AND a.org_id=l.org_id)",
+  "describe": {
+    "columns": [
+      {
+        "name": "n",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "dc934790ea16c7ab884843e1d41dc5fbfd84e8217b535c5f60a48dc19b639a00"
+}

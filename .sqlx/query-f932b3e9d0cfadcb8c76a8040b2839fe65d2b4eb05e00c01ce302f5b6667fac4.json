@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT ts_ms, stream_id, seq FROM entries\n                 WHERE (?1 IS NULL OR stream_id = ?1) AND (?2 IS NULL OR kind = ?2)\n                   AND ts_ms >= ?3 AND ts_ms < ?4\n                   AND (?5 IS NULL OR seq >= ?5) AND reason_code = ?6\n                   AND (?7 IS NULL OR approval_id = ?7) AND (?8 IS NULL OR call_hash = ?8)\n                   AND (?9 IS NULL OR ocsf_class_uid = ?9) AND (?10 IS NULL OR provider = ?10)\n                   AND (ts_ms, stream_id, seq) < (?11, ?12, ?13)\n                 ORDER BY ts_ms DESC, stream_id DESC, seq DESC LIMIT ?14",
+  "describe": {
+    "columns": [
+      {
+        "name": "ts_ms",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "ts_ms"
+          }
+        }
+      },
+      {
+        "name": "stream_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "stream_id"
+          }
+        }
+      },
+      {
+        "name": "seq",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "seq"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 14
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f932b3e9d0cfadcb8c76a8040b2839fe65d2b4eb05e00c01ce302f5b6667fac4"
+}

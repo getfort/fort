@@ -1,0 +1,65 @@
+/* Direction A, "Field Station" (design/17 §2.6). System fonts only: no web fonts (CON-005).
+   Light only, whatever the visitor's system setting (owner, 2026-11-23): there is no dark theme.
+   Text pairs meet WCAG 2.2 AA (tests/design.test.tsx checks them). */
+:root {
+  color-scheme: light;
+  --bg: oklch(98% 0.006 125);
+  --bg-deep: oklch(95.6% 0.012 130);
+  --card: oklch(99.5% 0.003 125);
+  --fg: oklch(24% 0.02 155);
+  --muted-fg: oklch(46% 0.02 155);
+  --border: oklch(35% 0.03 155 / 0.16);
+  --brand: oklch(43% 0.08 155);
+  --brand-strong: oklch(38% 0.08 155);
+  --allow: oklch(52% 0.12 150);
+  --ask: oklch(60% 0.14 70);
+  --deny: oklch(53% 0.18 28);
+  --deny-strong: oklch(46% 0.17 28);
+  --allow-text: oklch(42% 0.11 150);
+  --ask-text: oklch(47% 0.12 65);
+  --deny-text: oklch(47% 0.17 28);
+  --allow-tint: oklch(95% 0.04 150);
+  --ask-tint: oklch(95% 0.05 85);
+  --deny-tint: oklch(95% 0.03 28);
+  --brand-tint: oklch(94% 0.03 155);
+  --on-brand: oklch(99% 0.003 125);
+  /* The amber count badge (small bold text: 4.5:1 like body text). */
+  --badge-bg: oklch(50% 0.13 62);
+  --badge-fg: oklch(99% 0.003 125);
+  --backdrop: oklch(30% 0.02 155 / 0.35);
+  --shadow: 0 1px 2px oklch(30% 0.02 155 / 0.06), 0 1px 1px oklch(30% 0.02 155 / 0.04);
+  --shadow-lg: 0 24px 64px oklch(25% 0.02 155 / 0.22);
+
+  --serif: "Iowan Old Style", Palatino, Charter, Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 32px;
+  --text-3xl: 36px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 40px;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  --sidebar-width: 232px;
+  --topbar-height: 56px;
+
+  /* Stacking: the stop control stays above every dialog (design/17 §3.5). */
+  --z-topbar: 10;
+  --z-backdrop: 100;
+  --z-dialog: 110;
+  --z-stop: 200;
+}

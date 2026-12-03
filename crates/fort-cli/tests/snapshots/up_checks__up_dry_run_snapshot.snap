@@ -1,0 +1,102 @@
+---
+source: crates/fort-cli/tests/up_checks.rs
+expression: out
+---
+S01 pass os
+S01 pass arch
+S01 pass systemd
+S01 pass kernel
+S01 pass landlock
+S01 pass cgroup2
+S01 pass docker
+S01 pass docker0
+S01 pass glibc
+S01 pass disk
+S01 pass ports
+S01 pass subnet
+S01 pass time
+S01 pass apparmor
+S02 api_addr 10.0.1.20 (default route)
+S02 tools_subnet 172.30.0.0/24 (default)
+S02 docker0 172.17.0.1
+S02 hostname fort-vm (/etc/hostname)
+S03 create group fort-icp
+S03 create user fort
+S03 update groups of fort (docker, fort-icp)
+S03 create user openshell
+S03 update groups of openshell (docker, fort-icp)
+S04 create /etc/fort root:fort 0751
+S04 create /etc/fort/secrets fort:fort 0700
+S04 create /etc/openshell root:openshell 0751
+S04 create /var/lib/fort fort:fort 0750
+S04 create /var/lib/fort/backups fort:fort 0700
+S04 create /var/lib/openshell openshell:openshell 0700
+S04 create /var/lib/openshell/gateway openshell:openshell 0700
+S04 create /opt/fort root:root 0755
+S04 create /opt/fort/releases root:root 0755
+S04 create /opt/openshell root:root 0755
+S04 create /opt/openshell/releases root:root 0755
+S04 create /var/backups/fort root:root 0700
+S04 create /var/lib/fort/keys fort:fort 0700
+S04 create /var/lib/fort/tls fort:fort 0700
+S04 create /var/lib/fort/keys/ledger.pub.d fort:fort 0700
+S04 create /etc/openshell/tls root:root 0755
+S04 create /etc/openshell/jwt root:root 0755
+S04 create /var/lib/fort/install.json root:fort 0640
+S05 create /opt/fort/releases/0.0.0/bin/fort root:root 0755
+S05 create /opt/fort/releases/0.0.0/bin/fortd root:root 0755
+S05 create /opt/fort/current
+S05 create /usr/local/bin/fort
+S05 create /usr/local/bin/fortd
+S06 create /opt/openshell/releases/0.1.9/bin/openshell-gateway root:root 0755
+S06 create /opt/openshell/current
+S07 create image ghcr.io/nvidia/openshell/supervisor@sha256:f1ec231b5dbe5b6a40c33acb2ac847995aabb959a56134ef6d7d7aa4f43199d3
+S07 create image ghcr.io/nvidia/openshell/sandbox@sha256:e57d07cd6cc1fc314b80368d6b51ec6fbf825fb62cd8f081312941180846866f
+S07 create image nvcr.io/nvidia/base/ubuntu@sha256:7e0f726d635d440d28a7f18e6498d3bdb76c7038bd4c90a090c21eb7c9f40686
+S08 create network fort-tools 172.30.0.0/24
+S09 create /var/lib/fort/keys/attest.key fort:fort 0600
+S09 create /var/lib/fort/keys/slack-action.key fort:fort 0600
+S09 create /var/lib/fort/keys/token.pepper fort:fort 0600
+S09 create /var/lib/fort/keys/local-password.pepper fort:fort 0600
+S09 create /var/lib/fort/keys/toolsecrets.kek fort:fort 0600
+S09 create /var/lib/fort/keys/otlp.token fort:fort 0600
+S09 create /var/lib/fort/keys/ledger.ed25519 fort:fort 0600
+S09 create /var/lib/fort/keys/ledger.pub fort:fort 0644
+S09 create /var/lib/fort/keys/ca.key fort:fort 0600
+S09 create /etc/fort/ca.pem root:root 0644
+S09 create /var/lib/fort/tls/api.key fort:fort 0600
+S09 create /var/lib/fort/tls/api.pem fort:fort 0644
+S09 create /var/lib/fort/tls/mcp-gate.key fort:fort 0600
+S09 create /var/lib/fort/tls/mcp-gate.pem fort:fort 0644
+S09 create /var/lib/fort/keys/openshell-operator.key fort:fort 0600
+S09 create /var/lib/fort/keys/openshell-operator.pem fort:fort 0644
+S09 create /etc/openshell/tls/ca.pem root:root 0644
+S09 create /etc/openshell/tls/server.pem root:root 0644
+S09 create /etc/openshell/tls/server.key openshell:openshell 0600
+S09 create /etc/openshell/jwt/signing.pem openshell:openshell 0600
+S09 create /etc/openshell/jwt/public.pem root:root 0644
+S09 create /etc/openshell/jwt/kid root:root 0644
+S13 create /etc/fort/fortd.toml root:fort 0640
+S14 create /etc/openshell/gateway.toml root:openshell 0640
+S15 create /etc/fort/openshell-gateway.env root:root 0600
+S16 create /etc/fort/firewall.nft root:root 0644
+S16 create /etc/systemd/system/fort-firewall.service root:root 0644
+S16 update systemctl daemon-reload
+S16 create start fort-firewall.service
+S17 create /etc/systemd/system/fortd.service root:root 0644
+S17 create /etc/systemd/system/openshell-gateway.service root:root 0644
+S17 create /etc/systemd/system/systemd-time-wait-sync.service.d/fort.conf root:root 0644
+S17 update systemctl daemon-reload
+S17 create enable fort-firewall.service
+S17 create enable fortd.service
+S17 create enable openshell-gateway.service
+S17 create enable systemd-time-wait-sync.service
+S17 create start systemd-time-wait-sync.service
+S17 create hold docker-ce
+S17 create hold containerd.io
+S18 update service fortd.service
+S19 update service openshell-gateway.service
+S20 skip wait until the runtime is governed
+S21 create bootstrap token, only if no admin exists
+S23 skip doctor checks run against the new record (not in a dry run)
+S24 update /var/lib/fort/install.json root:fort 0640

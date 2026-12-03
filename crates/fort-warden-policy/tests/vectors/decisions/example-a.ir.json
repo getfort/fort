@@ -1,0 +1,604 @@
+{
+  "ir_version": 2,
+  "source_schema_version": 1,
+  "compiler_version": "fort-warden-policy@0.0.0",
+  "bundle_hash": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0",
+  "ir_hash": "aa3a446899a9d5833f8ca5967c44ab1eaf4521dbd18c59e7c3c2ef1f7aaf21ac",
+  "projects": {
+    "sre": {
+      "name": "sre",
+      "description": "Platform SRE automation",
+      "labels": {},
+      "tool_servers": {
+        "ops": {
+          "project": "sre",
+          "name": "ops",
+          "description": "Kubernetes and observability operations for the prod cluster",
+          "image": {
+            "reference": "ghcr.io/spawningpool/fort-examples/ops-tools",
+            "digest": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "registry_auth": null,
+          "listen_port": 8080,
+          "listen_path": "/mcp",
+          "command": [],
+          "args": [],
+          "run_as": [
+            10001,
+            10001
+          ],
+          "allow_root": false,
+          "env": {
+            "OPS_ALLOWED_NAMESPACES": "checkout,payments,staging"
+          },
+          "credentials": [
+            {
+              "secret": "prod-kube-token",
+              "env": "KUBE_TOKEN"
+            },
+            {
+              "secret": "grafana-token",
+              "env": "GRAFANA_TOKEN"
+            }
+          ],
+          "backends": [
+            {
+              "target": {
+                "host": "k8s-api.prod.internal.acme.com"
+              },
+              "ports": [
+                6443
+              ]
+            },
+            {
+              "target": {
+                "host": "grafana.internal.acme.com"
+              },
+              "ports": [
+                443
+              ]
+            },
+            {
+              "target": {
+                "host": "loki.internal.acme.com"
+              },
+              "ports": [
+                443
+              ]
+            },
+            {
+              "target": {
+                "cidr": "10.20.0.0/16"
+              },
+              "ports": null
+            }
+          ],
+          "resources": {
+            "cpus_milli": 500,
+            "memory_mb": 256,
+            "pids": 256
+          },
+          "health": "tcp",
+          "mcp": {
+            "versions": [
+              "2025-03-26",
+              "2025-06-18",
+              "2025-11-25"
+            ],
+            "max_body_bytes": 1048576
+          },
+          "response_headers_timeout": 120,
+          "tools": {
+            "delete_deployment": {
+              "name": "delete_deployment",
+              "description": "",
+              "destructive": true
+            },
+            "delete_pod": {
+              "name": "delete_pod",
+              "description": "",
+              "destructive": true
+            },
+            "describe_deployment": {
+              "name": "describe_deployment",
+              "description": "",
+              "destructive": false
+            },
+            "get_logs": {
+              "name": "get_logs",
+              "description": "",
+              "destructive": false
+            },
+            "list_deployments": {
+              "name": "list_deployments",
+              "description": "",
+              "destructive": false
+            },
+            "query_metrics": {
+              "name": "query_metrics",
+              "description": "",
+              "destructive": false
+            },
+            "restart_deployment": {
+              "name": "restart_deployment",
+              "description": "",
+              "destructive": true
+            },
+            "rollback_deployment": {
+              "name": "rollback_deployment",
+              "description": "",
+              "destructive": true
+            },
+            "scale_deployment": {
+              "name": "scale_deployment",
+              "description": "",
+              "destructive": true
+            }
+          },
+          "source": {
+            "file": "projects/sre/tool-servers/ops.yaml",
+            "line": 1,
+            "column": 1
+          }
+        }
+      },
+      "agents": {
+        "sre-agent": {
+          "key": {
+            "project": "sre",
+            "agent": "sre-agent"
+          },
+          "description": "Investigates alerts and remediates with human approval",
+          "labels": {},
+          "runtime": {
+            "agent": {
+              "project": "sre",
+              "agent": "sre-agent"
+            },
+            "image": {
+              "reference": "ghcr.io/spawningpool/fort-examples/sre-agent",
+              "digest": "2222222222222222222222222222222222222222222222222222222222222222"
+            },
+            "argv": [
+              "/usr/local/bin/sre-agent",
+              "--mcp-url-env",
+              "FORT_TOOL_OPS_URL"
+            ],
+            "env": {
+              "FORT_AGENT": "sre/sre-agent",
+              "FORT_TOOL_OPS_URL": "http://host.openshell.internal:7450/tools/ops/mcp",
+              "LOG_LEVEL": "info"
+            },
+            "resources": {
+              "cpus_milli": 1000,
+              "memory_mb": 1024
+            },
+            "restart": "on_failure",
+            "binaries": [
+              "/usr/local/bin/sre-agent"
+            ],
+            "providers": [
+              "anthropic"
+            ],
+            "egress": [
+              {
+                "name": "pagerduty",
+                "host": "api.pagerduty.com",
+                "ports": [
+                  443
+                ],
+                "allowed_ips": [],
+                "kind": {
+                  "rest": {
+                    "preset": "read-only"
+                  }
+                },
+                "binaries": [
+                  "/usr/local/bin/sre-agent"
+                ]
+              }
+            ],
+            "tool_endpoints": [
+              {
+                "server": "ops",
+                "relay_path": "/tools/ops/mcp",
+                "mcp_versions": [
+                  "2025-03-26",
+                  "2025-06-18",
+                  "2025-11-25"
+                ],
+                "max_body_bytes": 1048576,
+                "allowed_methods": [
+                  "initialize",
+                  "notifications/cancelled",
+                  "notifications/initialized",
+                  "ping",
+                  "tools/list"
+                ],
+                "prefilter_tools": [
+                  "describe_deployment",
+                  "get_logs",
+                  "list_deployments",
+                  "query_metrics",
+                  "restart_deployment",
+                  "rollback_deployment",
+                  "scale_deployment"
+                ],
+                "denied_tools": [
+                  "delete_deployment",
+                  "delete_pod"
+                ]
+              }
+            ]
+          },
+          "tool_access": {
+            "ops": {
+              "server": "ops",
+              "methods": [
+                "initialize",
+                "notifications/cancelled",
+                "notifications/initialized",
+                "ping",
+                "tools/list"
+              ],
+              "rules": [
+                {
+                  "id": "sre/agents/sre-agent#change-needs-approval",
+                  "outcome": "ask",
+                  "tools": [
+                    "restart_deployment",
+                    "rollback_deployment"
+                  ],
+                  "tool_patterns": [
+                    "restart_deployment",
+                    "rollback_deployment"
+                  ],
+                  "predicates": [],
+                  "reason": "change_requires_approval",
+                  "ask": {
+                    "expiry": 1800,
+                    "allow_run_grant": true,
+                    "summary": "Restart or roll back a production deployment",
+                    "step_up": "any",
+                    "required_approvals": 1
+                  },
+                  "description": "",
+                  "origin": "agent",
+                  "source": {
+                    "file": "sre/agents/sre-agent.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "sre/agents/sre-agent#scale-needs-approval",
+                  "outcome": "ask",
+                  "tools": [
+                    "scale_deployment"
+                  ],
+                  "tool_patterns": [
+                    "scale_deployment"
+                  ],
+                  "predicates": [
+                    {
+                      "index": 0,
+                      "path": {
+                        "text": "$.replicas",
+                        "segments": [
+                          {
+                            "key": "replicas"
+                          }
+                        ]
+                      },
+                      "op": {
+                        "between": [
+                          {
+                            "int": "1"
+                          },
+                          {
+                            "int": "20"
+                          }
+                        ]
+                      },
+                      "each": null,
+                      "source": {
+                        "file": "sre/agents/sre-agent.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "reason": "scale_requires_approval",
+                  "ask": {
+                    "expiry": 900,
+                    "allow_run_grant": false,
+                    "summary": null,
+                    "step_up": "any",
+                    "required_approvals": 1
+                  },
+                  "description": "",
+                  "origin": "agent",
+                  "source": {
+                    "file": "sre/agents/sre-agent.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "sre/rulesets/ops-guardrails#never-delete",
+                  "outcome": "deny",
+                  "tools": [
+                    "delete_deployment",
+                    "delete_pod"
+                  ],
+                  "tool_patterns": [
+                    "*delete*"
+                  ],
+                  "predicates": [],
+                  "reason": "delete_forbidden",
+                  "ask": null,
+                  "description": "",
+                  "origin": {
+                    "ruleset": {
+                      "name": "ops-guardrails",
+                      "applies_to_all": true
+                    }
+                  },
+                  "source": {
+                    "file": "sre/rulesets/ops-guardrails.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "sre/rulesets/ops-guardrails#no-scale-to-zero",
+                  "outcome": "deny",
+                  "tools": [
+                    "scale_deployment"
+                  ],
+                  "tool_patterns": [
+                    "scale*"
+                  ],
+                  "predicates": [
+                    {
+                      "index": 0,
+                      "path": {
+                        "text": "$.replicas",
+                        "segments": [
+                          {
+                            "key": "replicas"
+                          }
+                        ]
+                      },
+                      "op": {
+                        "lte": {
+                          "int": "0"
+                        }
+                      },
+                      "each": null,
+                      "source": {
+                        "file": "sre/rulesets/ops-guardrails.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "reason": "scale_to_zero_forbidden",
+                  "ask": null,
+                  "description": "",
+                  "origin": {
+                    "ruleset": {
+                      "name": "ops-guardrails",
+                      "applies_to_all": true
+                    }
+                  },
+                  "source": {
+                    "file": "sre/rulesets/ops-guardrails.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "sre/rulesets/ops-guardrails#no-system-namespaces",
+                  "outcome": "deny",
+                  "tools": [
+                    "restart_deployment",
+                    "rollback_deployment",
+                    "scale_deployment"
+                  ],
+                  "tool_patterns": [
+                    "restart_deployment",
+                    "rollback_deployment",
+                    "scale*"
+                  ],
+                  "predicates": [
+                    {
+                      "index": 0,
+                      "path": {
+                        "text": "$.namespace",
+                        "segments": [
+                          {
+                            "key": "namespace"
+                          }
+                        ]
+                      },
+                      "op": {
+                        "in": {
+                          "kind": "str",
+                          "items": [
+                            {
+                              "str": "kube-public"
+                            },
+                            {
+                              "str": "kube-system"
+                            }
+                          ]
+                        }
+                      },
+                      "each": null,
+                      "source": {
+                        "file": "sre/rulesets/ops-guardrails.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "reason": "system_namespace_forbidden",
+                  "ask": null,
+                  "description": "",
+                  "origin": {
+                    "ruleset": {
+                      "name": "ops-guardrails",
+                      "applies_to_all": true
+                    }
+                  },
+                  "source": {
+                    "file": "sre/rulesets/ops-guardrails.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "sre/rulesets/ops-read#allow-bounded-logs",
+                  "outcome": "allow",
+                  "tools": [
+                    "get_logs"
+                  ],
+                  "tool_patterns": [
+                    "get_logs"
+                  ],
+                  "predicates": [
+                    {
+                      "index": 0,
+                      "path": {
+                        "text": "$.tail_lines",
+                        "segments": [
+                          {
+                            "key": "tail_lines"
+                          }
+                        ]
+                      },
+                      "op": {
+                        "between": [
+                          {
+                            "int": "1"
+                          },
+                          {
+                            "int": "5000"
+                          }
+                        ]
+                      },
+                      "each": null,
+                      "source": {
+                        "file": "sre/rulesets/ops-read.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "reason": null,
+                  "ask": null,
+                  "description": "",
+                  "origin": {
+                    "ruleset": {
+                      "name": "ops-read",
+                      "applies_to_all": false
+                    }
+                  },
+                  "source": {
+                    "file": "sre/rulesets/ops-read.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "sre/rulesets/ops-read#allow-default-logs",
+                  "outcome": "allow",
+                  "tools": [
+                    "get_logs"
+                  ],
+                  "tool_patterns": [
+                    "get_logs"
+                  ],
+                  "predicates": [
+                    {
+                      "index": 0,
+                      "path": {
+                        "text": "$.tail_lines",
+                        "segments": [
+                          {
+                            "key": "tail_lines"
+                          }
+                        ]
+                      },
+                      "op": "absent",
+                      "each": null,
+                      "source": {
+                        "file": "sre/rulesets/ops-read.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "reason": null,
+                  "ask": null,
+                  "description": "",
+                  "origin": {
+                    "ruleset": {
+                      "name": "ops-read",
+                      "applies_to_all": false
+                    }
+                  },
+                  "source": {
+                    "file": "sre/rulesets/ops-read.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "sre/rulesets/ops-read#allow-reads",
+                  "outcome": "allow",
+                  "tools": [
+                    "describe_deployment",
+                    "list_deployments",
+                    "query_metrics"
+                  ],
+                  "tool_patterns": [
+                    "list_deployments",
+                    "describe_deployment",
+                    "query_metrics"
+                  ],
+                  "predicates": [],
+                  "reason": null,
+                  "ask": null,
+                  "description": "",
+                  "origin": {
+                    "ruleset": {
+                      "name": "ops-read",
+                      "applies_to_all": false
+                    }
+                  },
+                  "source": {
+                    "file": "sre/rulesets/ops-read.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                }
+              ]
+            }
+          },
+          "source": {
+            "file": "projects/sre/agents/sre-agent.yaml",
+            "line": 1,
+            "column": 1
+          }
+        }
+      },
+      "source": {
+        "file": "projects/sre/project.yaml",
+        "line": 1,
+        "column": 1
+      }
+    }
+  }
+}

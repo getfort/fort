@@ -1,0 +1,18 @@
+{
+  "caller": "supervisor",
+  "header": {
+    "alg": "EdDSA",
+    "kid": "dfdd53eaa35cfc91",
+    "typ": "openshell-ext+jwt"
+  },
+  "claims": {
+    "aud": "urn:openshell:extension:middleware:arcology-mcp",
+    "caller_kind": "supervisor",
+    "exp": 1792707159,
+    "iat": 1792703559,
+    "iss": "openshell-gateway:arcology",
+    "jti": "5aa4722a-6268-ffae-55a3-f32ccb15bc85",
+    "sandbox_id": "079b980c-e9b0-4bdf-8a6e-b44302c378e3",
+    "sub": "spiffe://openshell/sandbox/079b980c-e9b0-4bdf-8a6e-b44302c378e3"
+  }
+}

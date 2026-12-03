@@ -1,0 +1,96 @@
+{
+  "status": "SERVICE_STATUS_HEALTHY",
+  "gatewayVersion": "0.1.5",
+  "computeDrivers": [
+    {
+      "name": "docker",
+      "capabilities": {
+        "driverName": "docker",
+        "driverVersion": "0.1.5",
+        "resourceCapabilities": {
+          "cpu": {
+            "limitSupported": true
+          },
+          "memory": {
+            "limitSupported": true
+          },
+          "gpu": {
+            "defaultSelectionSupported": true,
+            "countSelectionSupported": true
+          }
+        }
+      }
+    }
+  ],
+  "extensions": [
+    {
+      "kind": "EXTENSION_KIND_COMPUTE_DRIVER",
+      "configuredName": "docker",
+      "implementationName": "openshell/docker",
+      "implementationVersion": "0.1.5",
+      "protocolMajor": 1,
+      "supportedCapabilities": [
+        "openshell.compute.contract"
+      ],
+      "requiredCapabilities": [
+        "openshell.compute.contract"
+      ]
+    },
+    {
+      "kind": "EXTENSION_KIND_CREDENTIAL_DRIVER",
+      "configuredName": "openshell-driver-db-credstore",
+      "implementationName": "openshell/openshell-driver-db-credstore",
+      "implementationVersion": "0.1.5",
+      "protocolMajor": 1,
+      "supportedCapabilities": [
+        "openshell.credentials.contract"
+      ],
+      "requiredCapabilities": [
+        "openshell.credentials.contract"
+      ]
+    },
+    {
+      "kind": "EXTENSION_KIND_GATEWAY_INTERCEPTOR",
+      "configuredName": "arcology",
+      "implementationName": "spike/arcology",
+      "implementationVersion": "0.0.0-spike",
+      "protocolMajor": 1,
+      "supportedCapabilities": [
+        "openshell.gateway-interceptor.contract"
+      ]
+    },
+    {
+      "kind": "EXTENSION_KIND_GATEWAY_INTERCEPTOR",
+      "configuredName": "arcology-audit",
+      "implementationName": "spike/arcology-audit",
+      "implementationVersion": "0.0.0-spike",
+      "protocolMajor": 1,
+      "supportedCapabilities": [
+        "openshell.gateway-interceptor.contract"
+      ]
+    },
+    {
+      "kind": "EXTENSION_KIND_SUPERVISOR_MIDDLEWARE",
+      "configuredName": "arcology-mcp",
+      "implementationName": "spike/arcology-mcp",
+      "implementationVersion": "0.0.0-spike",
+      "protocolMajor": 1,
+      "supportedCapabilities": [
+        "openshell.supervisor-middleware.contract"
+      ]
+    },
+    {
+      "kind": "EXTENSION_KIND_SUPERVISOR_MIDDLEWARE",
+      "configuredName": "openshell/regex",
+      "implementationName": "openshell/regex",
+      "implementationVersion": "0.1.5",
+      "protocolMajor": 1,
+      "supportedCapabilities": [
+        "openshell.supervisor-middleware.contract"
+      ],
+      "requiredCapabilities": [
+        "openshell.supervisor-middleware.contract"
+      ]
+    }
+  ]
+}

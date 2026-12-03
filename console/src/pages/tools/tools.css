@@ -1,0 +1,9 @@
+/* The Tools page (card M22h): log panel, tool list, secret commands. */
+.fort-tools-toolbar { padding: var(--space-3) var(--space-5) 0; margin: 0; }
+.fort-tools-tool { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.fort-tools-cmds { display: grid; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-top: 1px solid var(--border); }
+.fort-tools-cmd { display: grid; gap: var(--space-1); }
+.fort-tools-logs { margin-top: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.fort-tools-logs__bar { display: flex; align-items: center; justify-content: space-between; padding: var(--space-1) var(--space-3); background: var(--bg-deep); }
+.fort-tools-logs__lines { background: oklch(22% 0.025 155); color: oklch(92% 0.02 110); font-family: var(--mono); font-size: var(--text-xs); line-height: 1.55; padding: var(--space-2) var(--space-3); max-height: 320px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fort-tools-logs__empty { color: oklch(70% 0.03 140); }

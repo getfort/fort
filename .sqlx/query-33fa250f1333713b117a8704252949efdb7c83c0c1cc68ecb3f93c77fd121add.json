@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT (SELECT org_id FROM agents WHERE id = ?1) AS agent_org,\n           (SELECT org_id FROM projects WHERE id = ?2) AS project_org",
+  "describe": {
+    "columns": [
+      {
+        "name": "agent_org",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "project_org",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "org_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "33fa250f1333713b117a8704252949efdb7c83c0c1cc68ecb3f93c77fd121add"
+}

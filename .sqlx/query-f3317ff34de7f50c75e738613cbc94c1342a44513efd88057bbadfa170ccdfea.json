@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE apply_step_ups SET consumed_at = ?1, consumed_by_apply = ?2\n             WHERE id = ?3 AND state = 'completed' AND consumed_at IS NULL AND valid_until > ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "f3317ff34de7f50c75e738613cbc94c1342a44513efd88057bbadfa170ccdfea"
+}

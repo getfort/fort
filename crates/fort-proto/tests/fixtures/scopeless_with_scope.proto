@@ -1,0 +1,16 @@
+// RBAC-003 fixture: an allow-listed `none` RPC that declares a scope (SCOPE_SOURCE_NONE iff
+// none or authenticated). Package fort.v1 so the name passes the `none` allow-list.
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/options.proto";
+
+service SystemService {
+  rpc Health(HealthRequest) returns (HealthResponse) {
+    option (permission) = "none";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+}
+
+message HealthRequest {}
+message HealthResponse {}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE agents SET intent_static_hash = ?1, intent_network_hash = ?2\n             WHERE id = ?3 AND deleted_at IS NULL\n               AND project_id NOT IN (SELECT id FROM projects WHERE name = ?4)\n               AND (intent_static_hash <> ?1 OR intent_network_hash <> ?2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "c3dbc982417e0afaf47310602715bad5072c67066284de9031bcd06a4912c72b"
+}

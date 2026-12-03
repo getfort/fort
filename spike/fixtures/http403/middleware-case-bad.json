@@ -1,0 +1,1 @@
+{"error":"middleware_failed","detail":"Request could not be processed by configured middleware","policy":"relay","layer":"l7","method":"POST","path":"/tools/ops/mcp","host":"host.openshell.internal","port":7450,"binary":"/usr/bin/curl"}

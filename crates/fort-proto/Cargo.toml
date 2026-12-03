@@ -1,0 +1,29 @@
+[package]
+name = "fort-proto"
+description = "Generated tonic client and server code for proto/fort/v1 and the RBAC-003 method-rule table"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+prost.workspace = true
+prost-types.workspace = true
+tonic.workspace = true
+tonic-prost.workspace = true
+
+[build-dependencies]
+fort-core.workspace = true
+prost-reflect.workspace = true
+protox.workspace = true
+tonic-prost-build.workspace = true
+
+[dev-dependencies]
+prost-reflect.workspace = true
+protox.workspace = true

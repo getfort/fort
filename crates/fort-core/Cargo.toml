@@ -1,0 +1,31 @@
+[package]
+name = "fort-core"
+description = "Typed ids, time, actors, domain types, policy IR data and the neutral traits every other crate shares"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+futures-core.workspace = true
+hmac.workspace = true
+serde.workspace = true
+serde_jcs.workspace = true
+# `float_roundtrip`: `CanonicalCall::from_jcs` compares a parse-and-reserialise round trip
+# byte for byte, so a double must parse to the exact value JCS writes back.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+sha2 = { workspace = true, features = ["zeroize"] }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync"] }
+ulid.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

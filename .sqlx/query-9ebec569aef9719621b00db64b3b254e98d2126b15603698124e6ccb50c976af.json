@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE tool_servers SET image_digest = ?1, spec_json = ?2, spec_version = ?3,\n           spec_hash = ?4, desired = ?5, updated_at = ?6 WHERE id = ?7",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "9ebec569aef9719621b00db64b3b254e98d2126b15603698124e6ccb50c976af"
+}

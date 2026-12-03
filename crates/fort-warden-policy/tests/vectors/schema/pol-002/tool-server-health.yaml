@@ -1,0 +1,11 @@
+# file: projects/p/tool-servers/s.yaml
+# expect: E0201
+kind: ToolServer
+name: s
+image: ghcr.io/acme/s@sha256:1111111111111111111111111111111111111111111111111111111111111111
+backends: []
+tools:
+  - name: t
+health:
+  path: /healthz
+  interval: 5s

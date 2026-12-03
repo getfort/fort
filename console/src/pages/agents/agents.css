@@ -1,0 +1,21 @@
+/* Shared by the Overview, Agents and Agent pages (overview.png, agent.png). */
+.fort-page-head { display: flex; align-items: flex-end; gap: var(--space-4); margin-bottom: var(--space-5); }
+.fort-page-head h1 { margin: 0; }
+.fort-page-head__sub { margin: var(--space-1) 0 0; color: var(--muted-fg); }
+.fort-page-head__actions { margin-left: auto; display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; justify-content: flex-end; }
+.fort-page-head__date { color: var(--muted-fg); font-size: var(--text-lg); margin-right: var(--space-2); }
+
+.fort-agent-name { font-size: var(--text-lg); white-space: nowrap; }
+.fort-agent-name__project { color: var(--muted-fg); }
+.fort-agent-name__name { font-weight: 600; }
+.fort-agent-detail { color: var(--muted-fg); }
+.fort-agent-detail--deny { color: var(--deny-text); }
+.fort-num { font-variant-numeric: tabular-nums; }
+
+.fort-filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.fort-agents .fort-notice,
+.fort-overview > .fort-notice,
+.fort-agent > .fort-notice { border-radius: var(--radius); margin-bottom: var(--space-4); }
+
+.fort-chip { display: inline-block; font-family: var(--mono); font-size: var(--text-sm); background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 7px; margin: 1px 6px 1px 0; }
+.fort-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }

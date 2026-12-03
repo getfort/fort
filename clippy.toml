@@ -1,0 +1,15 @@
+# Clippy thresholds (engineering-standards §1, §5). Lint levels, including the reviewed
+# `clippy::pedantic` allow-list, are in `[workspace.lints.clippy]` of the root Cargo.toml:
+# clippy.toml can only configure lints, not set their levels.
+too-many-lines-threshold = 60
+cognitive-complexity-threshold = 15
+too-many-arguments-threshold = 6
+
+# Panicking helpers are fine in tests.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+
+# Product names in prose are not code (`clippy::doc_markdown`); ".." keeps clippy's defaults.
+doc-valid-idents = ["OpenShell", "SQLite", "OpenID", "IdP", ".."]

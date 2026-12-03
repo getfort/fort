@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO ledger_checkpoint_heads (org_id, stream_id, head_seq, head_hash, updated_at)\n                 VALUES (?1, ?2, ?3, ?4, ?5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "da5173fe96e444454840e1c6d3581c39c58ca731b60d114e0ffa06a0f3574684"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE step_up_challenges SET state = 'completed', consumed_at = ?1\n         WHERE id = ?2 AND approval_id = ?3 AND principal_id = ?4 AND decision = ?5\n         AND grant_scope = ?6 AND state = 'waiting' AND consumed_at IS NULL\n         AND binding_digest = ?7 AND expires_at > ?1 AND method=?8 AND local_credential_epoch IS ?9",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "fe658b32c6f929e36aea295097258d319599b5afb8094e09949cab7e6cfd82d9"
+}

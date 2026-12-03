@@ -1,0 +1,8 @@
+expect = ["ARC-001: crate fort-api depends on openshell protos (opentelemetry-proto; only fort-openshell may)"]
+
+[vendor.opentelemetry-proto]
+[crates.fort-core]
+[crates.fort-openshell]
+manifest = "[dependencies]\nfort-core.workspace = true\nopentelemetry-proto.workspace = true"
+[crates.fort-api]
+manifest = "[dependencies]\nfort-core.workspace = true\nopentelemetry-proto.workspace = true"

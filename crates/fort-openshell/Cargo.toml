@@ -1,0 +1,123 @@
+[package]
+name = "fort-openshell"
+description = "The OpenShell adapter: vendored protos, gateway client (Runtime impl), runtime intent mapping, middleware and interceptor shells, OTLP receiver and gateway.toml rendering"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+fort-config.workspace = true
+async-trait = { workspace = true, optional = true }
+base64 = { workspace = true, optional = true }
+futures-core = { workspace = true, optional = true }
+# The gateway JWKS cross-check's one HTTPS GET (design/02 §2.4; SPA-339): hyper over tokio-rustls, the
+# gateway CA as the only trust root. Already workspace dependencies (the relay, the testkit).
+http-body-util = { workspace = true, optional = true }
+hyper = { workspace = true, features = ["client", "http1"], optional = true }
+hyper-util = { workspace = true, features = ["tokio"], optional = true }
+jsonwebtoken = { workspace = true, optional = true }
+opentelemetry-proto = { workspace = true, optional = true }
+prost = { workspace = true, optional = true }
+prost-types = { workspace = true, optional = true }
+prost-reflect = { workspace = true, optional = true, features = ["serde"] }
+rcgen = { workspace = true, optional = true, features = ["aws_lc_rs"] }
+serde_json = { workspace = true, optional = true }
+# Only to install aws-lc-rs as the process provider: a workspace build enables both rustls
+# backends, and rustls then refuses to pick one.
+rustls = { workspace = true, optional = true }
+saphyr-parser = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"], optional = true }
+tokio-rustls = { workspace = true, optional = true }
+tokio-util = { workspace = true, optional = true }
+tracing = { workspace = true, optional = true }
+toml = { workspace = true, optional = true }
+# `tls-aws-lc`: the gate listener's TLS (aws-lc-rs is already rustls's provider). `gzip`: the
+# OTLP receiver accepts compressed requests (design/04 §3.5; M06d D9).
+tonic = { workspace = true, optional = true, features = ["tls-aws-lc", "gzip"] }
+tonic-prost = { workspace = true, optional = true }
+tonic-types = { workspace = true, optional = true }
+zeroize = { workspace = true, optional = true }
+
+[build-dependencies]
+protox = { workspace = true, optional = true }
+tonic-prost-build = { workspace = true, optional = true }
+
+[dev-dependencies]
+async-trait.workspace = true
+fort-testkit.workspace = true
+fort-warden-gate.workspace = true
+fort-warden-policy.workspace = true
+insta.workspace = true
+jsonwebtoken.workspace = true
+proptest.workspace = true
+serde_json.workspace = true
+ulid.workspace = true
+prost-reflect.workspace = true
+rcgen = { workspace = true, features = ["aws_lc_rs"] }
+sha2.workspace = true
+tokio-rustls.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread", "time", "test-util"] }
+tokio-util.workspace = true
+# The OTLP log-leak test (M06d D9) and the client's log capture (M08b, RTM-005) read every log line.
+tracing-subscriber.workspace = true
+
+# `runtime` is everything that speaks gRPC to OpenShell: the generated protos, the gateway client
+# (`OpenShellRuntime`), the runtime-policy compiler, the middleware and interceptor shells and the
+# OTLP receiver. `render` and `profiles` are pure and need none of it, so `fort-cli` (which may
+# enable only those two, architecture §B) compiles no OpenShell proto. The workspace dependency
+# turns default features off, so fortd must name `runtime` and `profiles` (its card, M01l).
+[features]
+default = ["runtime", "render", "profiles"]
+runtime = [
+    "dep:async-trait",
+    "dep:base64",
+    "dep:futures-core",
+    "dep:http-body-util",
+    "dep:hyper",
+    "dep:hyper-util",
+    "dep:jsonwebtoken",
+    "dep:opentelemetry-proto",
+    "dep:prost",
+    "dep:prost-types",
+    "dep:sha2",
+    "dep:protox",
+    "dep:tokio",
+    "dep:tokio-rustls",
+    "dep:tokio-util",
+    "dep:tonic",
+    "dep:tonic-prost",
+    "dep:tonic-prost-build",
+    "dep:tonic-types",
+    "dep:serde_json",
+    "dep:rustls",
+    "dep:tracing",
+    "profiles",
+    "render",
+]
+render = ["dep:toml", "dep:zeroize"]
+profiles = ["dep:saphyr-parser", "dep:sha2"]
+# The neutral middleware and interceptor clients `fort-testkit`'s `MockSupervisor` and
+# `MockGateway` drive the shells with; the interceptor client reaches its Unix socket through the
+# fake gateway's loopback pipe.
+testing = ["runtime", "fake-server"]
+# The fake OpenShell gateway for tests (`fake_server`, M08a; owner decision A on PR #103): it
+# lives here because the generated OpenShell types are private to this crate (ARC-001), and
+# `fort-testkit` re-exports it. Off by default, so fortd never compiles it.
+fake-server = [
+    "runtime",
+    "tonic/tls-aws-lc",
+    "dep:prost-reflect",
+    "dep:rcgen",
+    "dep:rustls",
+    "dep:serde_json",
+    "dep:sha2",
+]

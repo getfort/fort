@@ -1,0 +1,37 @@
+{
+  "ledger_id": "01JB2K00000000000000000000",
+  "epoch": 1,
+  "genesis_system": "a5d525c0822b9019eaa860b1cdf21440a277ee0087a05b268dc856b762504f09",
+  "genesis_agent": "030437fff48ee1f6c63121dffa5901439515d592f6d0179d7604e8a16514677d",
+  "e1": {
+    "jcs": "{\"actor\":{\"kind\":\"system\"},\"kind\":\"daemon_start\",\"payload\":{\"config_sha256\":\"776202cb9fdc3914b95dab8a3596f8810b887bed6e570c610bd42013ce04074b\",\"first_start\":true,\"fort_version\":\"0.1.0\",\"ledger_schema_version\":1,\"state_schema_version\":1},\"payload_version\":1,\"prev_hash\":\"a5d525c0822b9019eaa860b1cdf21440a277ee0087a05b268dc856b762504f09\",\"seq\":1,\"stream_id\":\"system\",\"ts\":\"2026-10-22T09:00:00.000Z\",\"v\":1}",
+    "hash": "11e788fb983e0e9f80690f37cdd18c275d9dcc37826921d8dc0e04086d72c9fd"
+  },
+  "e2": {
+    "jcs": "{\"actor\":{\"agent_id\":\"01JB2K6Y8Q9V3W4X5Y6Z7A8B9C\",\"generation\":3,\"kind\":\"agent\",\"sandbox_id\":\"sbx-7f3a\"},\"decision\":{\"bundle_hash\":\"aa9f93d00149377b6d1ec8d2e35cb6b67f13751e52f9cbccc0109972efa4bcc0\",\"engine_id\":\"cedar@4.14.0\",\"layer\":\"fort_gate\",\"reason_code\":\"arc_deny_no_delete\",\"rule_ids\":[\"ops.deny-delete\"],\"verdict\":\"deny\"},\"kind\":\"tool_call_decided\",\"payload\":{\"batch\":false,\"decision_id\":\"01JB2K70000000000000000D01\",\"deployment_bundle_hash\":\"aa9f93d00149377b6d1ec8d2e35cb6b67f13751e52f9cbccc0109972efa4bcc0\",\"http_method\":\"POST\",\"items\":[{\"call\":{\"arguments\":{\"namespace\":\"prod\"},\"server\":{\"host\":\"host.openshell.internal\",\"path\":\"/tools/ops/mcp\",\"port\":7450,\"scheme\":\"http\"},\"tool\":\"delete_namespace\"},\"call_bytes\":156,\"call_hash\":\"5dc7cede8fc5e1be09834260e8373b75c64e7a9e442c91ef36622fdac6aecf22\",\"index\":0,\"kind\":\"call\",\"method\":\"tools/call\",\"reason_code\":\"arc_deny_no_delete\",\"rule_ids\":[\"ops.deny-delete\"],\"tool\":\"delete_namespace\",\"verdict\":\"deny\"}],\"latency_us\":840,\"mcp_revision\":\"2025-11-25\",\"request_id\":\"5b0c6c1e-8f0e-4c55-9d1e-2b7f3c9a0d11\",\"sandbox_id\":\"sbx-7f3a\",\"server\":{\"host\":\"host.openshell.internal\",\"path\":\"/tools/ops/mcp\",\"port\":7450,\"scheme\":\"http\"},\"transport\":\"post\"},\"payload_version\":1,\"prev_hash\":\"030437fff48ee1f6c63121dffa5901439515d592f6d0179d7604e8a16514677d\",\"seq\":1,\"stream_id\":\"agent:01JB2K6Y8Q9V3W4X5Y6Z7A8B9C\",\"ts\":\"2026-10-22T09:00:05.250Z\",\"v\":1}",
+    "hash": "304bfd9c93ad30bf9940ae39327469db9075558dc295b5f07cd7e03fe9431ab5"
+  },
+  "e2_tampered": {
+    "jcs": "{\"actor\":{\"agent_id\":\"01JB2K6Y8Q9V3W4X5Y6Z7A8B9C\",\"generation\":3,\"kind\":\"agent\",\"sandbox_id\":\"sbx-7f3a\"},\"decision\":{\"bundle_hash\":\"aa9f93d00149377b6d1ec8d2e35cb6b67f13751e52f9cbccc0109972efa4bcc0\",\"engine_id\":\"cedar@4.14.0\",\"layer\":\"fort_gate\",\"reason_code\":\"arc_deny_no_delete\",\"rule_ids\":[\"ops.deny-delete\"],\"verdict\":\"allow\"},\"kind\":\"tool_call_decided\",\"payload\":{\"batch\":false,\"decision_id\":\"01JB2K70000000000000000D01\",\"deployment_bundle_hash\":\"aa9f93d00149377b6d1ec8d2e35cb6b67f13751e52f9cbccc0109972efa4bcc0\",\"http_method\":\"POST\",\"items\":[{\"call\":{\"arguments\":{\"namespace\":\"prod\"},\"server\":{\"host\":\"host.openshell.internal\",\"path\":\"/tools/ops/mcp\",\"port\":7450,\"scheme\":\"http\"},\"tool\":\"delete_namespace\"},\"call_bytes\":156,\"call_hash\":\"5dc7cede8fc5e1be09834260e8373b75c64e7a9e442c91ef36622fdac6aecf22\",\"index\":0,\"kind\":\"call\",\"method\":\"tools/call\",\"reason_code\":\"arc_deny_no_delete\",\"rule_ids\":[\"ops.deny-delete\"],\"tool\":\"delete_namespace\",\"verdict\":\"deny\"}],\"latency_us\":840,\"mcp_revision\":\"2025-11-25\",\"request_id\":\"5b0c6c1e-8f0e-4c55-9d1e-2b7f3c9a0d11\",\"sandbox_id\":\"sbx-7f3a\",\"server\":{\"host\":\"host.openshell.internal\",\"path\":\"/tools/ops/mcp\",\"port\":7450,\"scheme\":\"http\"},\"transport\":\"post\"},\"payload_version\":1,\"prev_hash\":\"030437fff48ee1f6c63121dffa5901439515d592f6d0179d7604e8a16514677d\",\"seq\":1,\"stream_id\":\"agent:01JB2K6Y8Q9V3W4X5Y6Z7A8B9C\",\"ts\":\"2026-10-22T09:00:05.250Z\",\"v\":1}",
+    "hash": "3cacb58d6d287f86a3228093f5586f51f38464b478117c789f6a3837dfa428fb"
+  },
+  "e3": {
+    "jcs": "{\"actor\":{\"kind\":\"runtime\"},\"kind\":\"loss\",\"payload\":{\"cause\":\"openshell_reported\",\"dropped\":12,\"origin\":\"supervisor\",\"sandbox_id\":\"sbx-7f3a\",\"since_unix_ms\":1792659604000,\"source\":\"openshell_otlp\"},\"payload_version\":1,\"prev_hash\":\"304bfd9c93ad30bf9940ae39327469db9075558dc295b5f07cd7e03fe9431ab5\",\"seq\":2,\"stream_id\":\"agent:01JB2K6Y8Q9V3W4X5Y6Z7A8B9C\",\"ts\":\"2026-10-22T09:00:05.300Z\",\"v\":1}",
+    "hash": "4d53ef924d77f28780f0ef66c3e7fd592e206317d4855aa90e1a0ed254737c5c"
+  },
+  "call": {
+    "jcs": "{\"arguments\":{\"namespace\":\"prod\"},\"server\":{\"host\":\"host.openshell.internal\",\"path\":\"/tools/ops/mcp\",\"port\":7450,\"scheme\":\"http\"},\"tool\":\"delete_namespace\"}",
+    "bytes": 156,
+    "call_hash": "5dc7cede8fc5e1be09834260e8373b75c64e7a9e442c91ef36622fdac6aecf22"
+  },
+  "key": {
+    "seed": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+    "public": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+    "key_id": "ed25519:21fe31dfa154a261626bf854046fd227"
+  },
+  "cp1": {
+    "jcs": "{\"epoch\":1,\"head_hash\":\"4d53ef924d77f28780f0ef66c3e7fd592e206317d4855aa90e1a0ed254737c5c\",\"key_id\":\"ed25519:21fe31dfa154a261626bf854046fd227\",\"ledger_id\":\"01JB2K00000000000000000000\",\"seq\":2,\"stream_id\":\"agent:01JB2K6Y8Q9V3W4X5Y6Z7A8B9C\",\"ts\":\"2026-10-22T09:01:05.000Z\",\"v\":1}",
+    "signature": "1c9107024811518dc267d638ee178a3225e3ed18506e0b7e93d5e455b8bccc845249d544bfc6a6a31f0ae96b0aa262e5fb5bf889d8a764e5ed4a2ee17393080f",
+    "digest": "5e6ec0d3063d5cd5c4702fda9205b4d14bf44d2854324dc930b63f1fe321b568"
+  }
+}

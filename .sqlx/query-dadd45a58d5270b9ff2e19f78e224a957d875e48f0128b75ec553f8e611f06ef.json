@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO ocsf_seen (metadata_uid, seen_ms) VALUES (?1, ?2)\n             ON CONFLICT (metadata_uid) DO UPDATE SET seen_ms = excluded.seen_ms",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "dadd45a58d5270b9ff2e19f78e224a957d875e48f0128b75ec553f8e611f06ef"
+}

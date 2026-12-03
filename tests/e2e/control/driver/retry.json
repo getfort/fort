@@ -1,0 +1,2 @@
+{ "version": 1, "run_id": "${run_id}", "server": "ops",
+  "steps": [ { "label": "retry", "call": "restart_deployment", "args": { "namespace": "checkout", "name": "api" } } ] }

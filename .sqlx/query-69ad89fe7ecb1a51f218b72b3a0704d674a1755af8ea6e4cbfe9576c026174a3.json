@@ -1,0 +1,278 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, purpose, challenger_id, principal_id, bundle_hash, base_hash, widening_digest,\n           summary_json, binding_digest, nonce, method, issuer, state, failure, evidence_json,\n           local_credential_epoch, created_at, expires_at, completed_at, valid_until, consumed_at, consumed_by_apply\n         FROM apply_step_ups WHERE id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "purpose",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "purpose"
+          }
+        }
+      },
+      {
+        "name": "challenger_id",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "challenger_id"
+          }
+        }
+      },
+      {
+        "name": "principal_id",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "principal_id"
+          }
+        }
+      },
+      {
+        "name": "bundle_hash",
+        "ordinal": 4,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "bundle_hash"
+          }
+        }
+      },
+      {
+        "name": "base_hash",
+        "ordinal": 5,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "base_hash"
+          }
+        }
+      },
+      {
+        "name": "widening_digest",
+        "ordinal": 6,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "widening_digest"
+          }
+        }
+      },
+      {
+        "name": "summary_json",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "summary_json"
+          }
+        }
+      },
+      {
+        "name": "binding_digest",
+        "ordinal": 8,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "binding_digest"
+          }
+        }
+      },
+      {
+        "name": "nonce",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "nonce"
+          }
+        }
+      },
+      {
+        "name": "method",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "method"
+          }
+        }
+      },
+      {
+        "name": "issuer",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "issuer"
+          }
+        }
+      },
+      {
+        "name": "state",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "name": "failure",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "failure"
+          }
+        }
+      },
+      {
+        "name": "evidence_json",
+        "ordinal": 14,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "evidence_json"
+          }
+        }
+      },
+      {
+        "name": "local_credential_epoch",
+        "ordinal": 15,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "local_credential_epoch"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 16,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "expires_at",
+        "ordinal": 17,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "expires_at"
+          }
+        }
+      },
+      {
+        "name": "completed_at",
+        "ordinal": 18,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "completed_at"
+          }
+        }
+      },
+      {
+        "name": "valid_until",
+        "ordinal": 19,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "valid_until"
+          }
+        }
+      },
+      {
+        "name": "consumed_at",
+        "ordinal": 20,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "consumed_at"
+          }
+        }
+      },
+      {
+        "name": "consumed_by_apply",
+        "ordinal": 21,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "consumed_by_apply"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "69ad89fe7ecb1a51f218b72b3a0704d674a1755af8ea6e4cbfe9576c026174a3"
+}

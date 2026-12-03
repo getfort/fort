@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT expires_at,grant_hash,step_up FROM approvals WHERE id=?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "expires_at",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "expires_at"
+          }
+        }
+      },
+      {
+        "name": "grant_hash",
+        "ordinal": 1,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "grant_hash"
+          }
+        }
+      },
+      {
+        "name": "step_up",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "step_up"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2ac8c599a82ac4abb72d17efffb34b40baf54c0d59af0ae8fbf3d1dfc69a7134"
+}

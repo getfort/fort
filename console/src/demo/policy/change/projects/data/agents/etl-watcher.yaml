@@ -1,0 +1,14 @@
+kind: Agent
+name: etl-watcher
+description: Watches nightly ETL runs and files a ticket when one fails
+image: registry.acme.example/agents/etl-watcher@sha256:e1c3a5f7b9d20468e1c3a5f7b9d20468e1c3a5f7b9d20468e1c3a5f7b9d20468
+command: ["/app/etl-watcher"]
+binaries: ["/app/etl-watcher"]
+resources: { cpus: 0.5, memory_mb: 256 }
+restart: on_failure
+providers: [anthropic]
+egress:
+  - name: airflow
+    host: airflow.internal.acme.example
+    ports: [443]
+    access: read-only

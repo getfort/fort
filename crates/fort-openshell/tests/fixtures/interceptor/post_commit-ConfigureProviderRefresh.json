@@ -1,0 +1,18 @@
+{
+  "method": "ConfigureProviderRefresh",
+  "principal": {
+    "certificate_sha256": "b495d17ccfd5fd1300b873fbf01ac64308216f5b49cb419397d634919f9ca4b1",
+    "kind": "operator",
+    "provider": "mtls",
+    "subject": "arcologyd"
+  },
+  "committed_response": {
+    "status": {
+      "credentialKey": "PROBE_TOKEN",
+      "provider": "probe",
+      "providerId": "60802182-2653-46a6-bce9-2b3fdd295bab",
+      "status": "configured",
+      "strategy": "PROVIDER_CREDENTIAL_REFRESH_STRATEGY_OAUTH2_CLIENT_CREDENTIALS"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "run_id": "${run_id}",
+  "server": "echo",
+  "session": { "initialize": false },
+  "steps": [
+    { "label": "initialize", "rpc": "initialize",
+      "params": { "protocolVersion": "2025-06-18", "capabilities": {},
+                  "clientInfo": { "name": "fort-e2e-driver", "version": "1" } } },
+    { "label": "initialized", "rpc": "notifications/initialized" },
+    { "label": "tools/list", "rpc": "tools/list" }
+  ]
+}

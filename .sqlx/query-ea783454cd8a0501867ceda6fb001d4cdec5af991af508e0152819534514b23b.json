@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO grants (id, org_id, approval_id, agent_id, generation, grant_hash, scope,\n           max_uses, remaining_uses, state, created_at, expires_at)\n         VALUES (?1, ?11, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'active', ?9, ?10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 11
+    },
+    "nullable": []
+  },
+  "hash": "ea783454cd8a0501867ceda6fb001d4cdec5af991af508e0152819534514b23b"
+}

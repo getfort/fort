@@ -1,0 +1,23 @@
+kind: Agent
+name: ticket-triage
+description: Tags merchant tickets and drafts first replies
+image: registry.sorami-pay.example/agents/ticket-triage@sha256:f42a96d0f42a96d0f42a96d0f42a96d0f42a96d0f42a96d0f42a96d0f42a96d0
+command: ["/usr/local/bin/python3.12", "-m", "agent"]
+binaries: ["/usr/local/bin/python3.12"]
+resources: { cpus: 0.5, memory_mb: 512 }
+restart: on_failure
+providers: [anthropic]
+egress: []
+tool_access:
+  - server: tickets
+    rules:
+      - id: triage
+        tools: [list_tickets, add_tag]
+        outcome: allow
+      - id: reply-ask
+        tools: [reply_to_merchant]
+        outcome: ask
+        reason: reply
+        ask:
+          expiry: 20m
+          summary: Reply to a merchant

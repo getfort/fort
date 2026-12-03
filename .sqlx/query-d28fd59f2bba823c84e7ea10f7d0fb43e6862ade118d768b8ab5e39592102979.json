@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT principal_id FROM slack_links WHERE slack_team_id = ?1 AND slack_user_id = ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "principal_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "slack_links",
+            "name": "principal_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d28fd59f2bba823c84e7ea10f7d0fb43e6862ade118d768b8ab5e39592102979"
+}

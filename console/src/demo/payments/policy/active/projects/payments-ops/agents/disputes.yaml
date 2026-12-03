@@ -1,0 +1,16 @@
+kind: Agent
+name: disputes
+description: Answers card disputes and chargebacks with evidence
+image: registry.sorami-pay.example/agents/disputes@sha256:6d0c3a816d0c3a816d0c3a816d0c3a816d0c3a816d0c3a816d0c3a816d0c3a81
+command: ["/usr/local/bin/python3.12", "-m", "agent"]
+binaries: ["/usr/local/bin/python3.12"]
+resources: { cpus: 0.5, memory_mb: 512 }
+restart: on_failure
+providers: [anthropic]
+egress: []
+tool_access:
+  - server: payments
+    rules:
+      - id: reads
+        tools: [get_payment]
+        outcome: allow

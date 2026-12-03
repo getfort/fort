@@ -1,0 +1,7 @@
+# file: projects/p/rulesets/r.yaml
+# expect: E0503
+kind: Ruleset
+name: r
+server: s
+rules:
+  - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, gt: "5" }] }

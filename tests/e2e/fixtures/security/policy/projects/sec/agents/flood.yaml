@@ -1,0 +1,23 @@
+# A driver agent of the threat-model suite (M18d, impl-plan §3): M18b's shared driver
+# (tests/e2e/common/driver), scripted by the test through ExecSandbox. Agents that change state
+# have their own so the shared ones are never stopped, flooded or re-applied.
+kind: Agent
+name: flood
+description: M18d driver agent
+image: @DRIVER_IMAGE@
+command: ["/usr/local/bin/python3.12", "-I", "/app/driver.py", "idle"]
+binaries: ["/usr/local/bin/python3.12"]
+env: {}
+resources: { cpus: 0.5, memory_mb: 256 }
+restart: always
+providers: [fake-model]
+egress: []
+tool_access:
+  - server: sec-tools
+    rules:
+      - { id: echo-report-slow, tools: [echo, report, slow], outcome: allow }
+      - id: danger-ask
+        tools: [danger]
+        outcome: ask
+        reason: sec_danger
+        ask: { expiry: 15m, summary: Run the M18d danger tool }

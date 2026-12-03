@@ -1,0 +1,40 @@
+#!/bin/bash
+# Customer first boot: no credentials in metadata, tracing or process arguments.
+# shellcheck disable=SC2016 # Terraform substitutes these values before Bash sees the script.
+set -euo pipefail
+umask 077
+trap 'echo "Fort preparation failed; see the customer deployment README." >&2' ERR
+
+install -d -m 0700 /var/lib/fort-onboarding
+printf '%s' '${config_b64}' | base64 -d > /var/lib/fort-onboarding/config.json.new
+printf '%s' '${python_b64}' | base64 -d > /var/lib/fort-onboarding/bootstrap.py
+chmod 0700 /var/lib/fort-onboarding/bootstrap.py${extra_files_block}
+# Keep the last configuration for maintenance. Never silently replay changed settings.
+if test -f /var/lib/fort-onboarding/config.json; then
+  cmp -s /var/lib/fort-onboarding/config.json.new /var/lib/fort-onboarding/config.json || {
+    echo "Fort configuration changed; use the documented maintenance procedure." >&2
+    exit 1
+  }
+  rm /var/lib/fort-onboarding/config.json.new
+else
+  mv /var/lib/fort-onboarding/config.json.new /var/lib/fort-onboarding/config.json
+fi
+if test -f /var/lib/fort-onboarding/done; then
+  exit 0
+fi
+
+export DEBIAN_FRONTEND=noninteractive${preamble}
+apt-get update -qq
+apt-get install -y ca-certificates curl gnupg jq nftables openssl python3 python3-boto3${extra_packages}
+install -d -m 0755 /etc/apt/keyrings
+curl --fail --silent --show-error --proto '=https' --max-time 60 \
+  https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+chmod 0644 /etc/apt/keyrings/docker.asc
+printf '%s\n' 'deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable' \
+  > /etc/apt/sources.list.d/docker.list
+apt-get update -qq
+apt-get install -y 'docker-ce=${docker_version}' 'docker-ce-cli=${docker_version}' containerd.io
+systemctl enable --now docker
+# Docker may leave docker0 administratively down before any sandbox has started.
+ip link set docker0 up
+python3 /var/lib/fort-onboarding/${entrypoint}

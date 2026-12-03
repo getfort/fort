@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT max(id) AS max_id FROM ledger_outbox",
+  "describe": {
+    "columns": [
+      {
+        "name": "max_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "643ccfa07492b7cb29ff23236a824f6be061df6d0ef32c8dc621912690d34783"
+}

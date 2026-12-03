@@ -1,0 +1,17 @@
+# Provider probes only (PRV-002): the `claude` provider, the interpreter as its one binary (curl
+# is in the image but not listed), and the relay so a placeholder can be sent to the wrong host.
+kind: Agent
+name: prov
+description: M18b provider probes
+image: ${IMAGE_AGENT}
+command: ["/usr/local/bin/python3.12", "-I", "/app/probe.py", "idle"]
+binaries: ["/usr/local/bin/python3.12"]
+env: {}
+resources: { cpus: 0.5, memory_mb: 256 }
+restart: always
+providers: [claude]
+egress: []
+tool_access:
+  - server: echo
+    rules:
+      - { id: echo, tools: [echo], outcome: allow }

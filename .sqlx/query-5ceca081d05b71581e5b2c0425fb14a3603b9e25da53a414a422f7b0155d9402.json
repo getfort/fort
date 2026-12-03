@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT principal_id AS \"principal_id!\" FROM approval_decisions\n           WHERE approval_id = ?1 AND decision = 'approve' AND voided_at IS NULL\n           AND principal_id IS NOT NULL AND step_up_ref <> ?2 AND policy_apply_id IS NOT ?3",
+  "describe": {
+    "columns": [
+      {
+        "name": "principal_id!",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "principal_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "5ceca081d05b71581e5b2c0425fb14a3603b9e25da53a414a422f7b0155d9402"
+}

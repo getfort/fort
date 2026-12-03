@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM approvals WHERE agent_id = ?1 AND state = 'pending'\n         AND (?2 IS NULL OR generation < ?2) ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b15c71286ee5666d64974e5cca1ed3c294411f4216f1b0484fe56b8c2ddce909"
+}

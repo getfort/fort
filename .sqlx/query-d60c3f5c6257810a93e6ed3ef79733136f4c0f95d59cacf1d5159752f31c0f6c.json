@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS n FROM role_bindings b WHERE b.org_id=?1 AND b.role='admin' AND b.scope='global' AND (EXISTS(SELECT 1 FROM principals p WHERE p.id=b.principal_id AND p.org_id=?1 AND p.disabled_at IS NULL) OR EXISTS(SELECT 1 FROM principal_groups g JOIN principals p ON p.id=g.principal_id WHERE g.issuer=b.group_issuer AND g.group_name=b.group_name AND g.observed_at>?2 AND p.org_id=?1 AND p.kind='user' AND p.disabled_at IS NULL))",
+  "describe": {
+    "columns": [
+      {
+        "name": "n",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d60c3f5c6257810a93e6ed3ef79733136f4c0f95d59cacf1d5159752f31c0f6c"
+}

@@ -1,0 +1,3 @@
+[package]
+name = "fort-api"
+x = { a = '//', b = "../../third_party/openshell/p.proto" }

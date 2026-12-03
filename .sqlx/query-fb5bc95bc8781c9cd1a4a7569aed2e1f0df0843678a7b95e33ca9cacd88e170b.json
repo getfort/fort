@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM agent_legacy_wideners WHERE agent_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "fb5bc95bc8781c9cd1a4a7569aed2e1f0df0843678a7b95e33ca9cacd88e170b"
+}

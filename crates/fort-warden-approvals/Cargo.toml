@@ -1,0 +1,29 @@
+[package]
+name = "fort-warden-approvals"
+description = "Warden's approval state machine, grants (in-memory authoritative, write-through) and the stop set"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+fort-config.workspace = true
+fort-store.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tracing.workspace = true
+ulid.workspace = true
+
+[dev-dependencies]
+fort-testkit.workspace = true
+insta.workspace = true
+# Paused time for the store-request budget tests (SPA-617).
+tokio = { workspace = true, features = ["full", "test-util"] }
+proptest.workspace = true

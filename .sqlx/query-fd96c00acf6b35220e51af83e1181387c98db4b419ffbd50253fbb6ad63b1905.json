@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM labels WHERE org_id = ?1 AND source = 'bundle'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "fd96c00acf6b35220e51af83e1181387c98db4b419ffbd50253fbb6ad63b1905"
+}

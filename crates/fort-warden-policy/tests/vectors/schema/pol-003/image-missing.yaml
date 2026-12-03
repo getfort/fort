@@ -1,0 +1,6 @@
+# file: projects/p/agents/a.yaml
+# expect: E0202
+kind: Agent
+name: a
+command: ["/bin/a"]
+binaries: ["/bin/a"]

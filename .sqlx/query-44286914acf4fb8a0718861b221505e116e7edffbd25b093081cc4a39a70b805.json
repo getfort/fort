@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE streams SET last_checkpoint_seq = CASE WHEN last_checkpoint_seq < ?2 THEN ?2\n           ELSE last_checkpoint_seq END WHERE stream_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "44286914acf4fb8a0718861b221505e116e7edffbd25b093081cc4a39a70b805"
+}

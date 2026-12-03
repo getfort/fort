@@ -1,0 +1,110 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT stream_id, org_id, first_seq, head_seq, head_hash, head_ts_ms,\n           last_checkpoint_seq, created_ts_ms FROM streams ORDER BY stream_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "stream_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "stream_id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "first_seq",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "first_seq"
+          }
+        }
+      },
+      {
+        "name": "head_seq",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "head_seq"
+          }
+        }
+      },
+      {
+        "name": "head_hash",
+        "ordinal": 4,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "head_hash"
+          }
+        }
+      },
+      {
+        "name": "head_ts_ms",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "head_ts_ms"
+          }
+        }
+      },
+      {
+        "name": "last_checkpoint_seq",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "last_checkpoint_seq"
+          }
+        }
+      },
+      {
+        "name": "created_ts_ms",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "streams",
+            "name": "created_ts_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "81c94796a299333622b03d391ee847c1fc4c64739d752b49dadcd81de37d6092"
+}

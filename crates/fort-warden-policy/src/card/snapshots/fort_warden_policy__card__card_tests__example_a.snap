@@ -1,0 +1,55 @@
+---
+source: crates/fort-warden-policy/src/card/card_tests.rs
+expression: "texts(&vector_ir(\"example-a\"))"
+---
+Agent sre/sre-agent
+  Investigates alerts and remediates with human approval
+Generated from the applied policy (bundle a0a0a0a0…, IR aa3a4468…). Not hand-written.
+Default: anything not listed below is DENIED.
+
+Model providers
+  anthropic
+
+Tools on server "ops" — Kubernetes and observability operations for the prod cluster
+  delete_deployment (destructive), delete_pod (destructive)
+    DENIED          always
+                    (reason delete_forbidden; rule sre/rulesets/ops-guardrails#never-delete)
+    otherwise       DENIED (no_matching_rule)
+  describe_deployment, list_deployments, query_metrics
+    ALLOWED         always   (rule sre/rulesets/ops-read#allow-reads)
+  get_logs
+    ALLOWED         when tail_lines is between 1 and 5000 (inclusive)
+                    (rule sre/rulesets/ops-read#allow-bounded-logs)
+    ALLOWED         when tail_lines is not given   (rule sre/rulesets/ops-read#allow-default-logs)
+    otherwise       DENIED (no_matching_rule)
+  restart_deployment (destructive), rollback_deployment (destructive)
+    DENIED          when namespace is one of: kube-public, kube-system
+                    (reason system_namespace_forbidden;
+                    rule sre/rulesets/ops-guardrails#no-system-namespaces)
+    NEEDS APPROVAL  always
+                    (reason change_requires_approval;
+                    rule sre/agents/sre-agent#change-needs-approval)
+                    approval expires after 30m; the approver may allow it for the rest of this run;
+                    approval by Slack button or browser sign-in
+                    summary: "Restart or roll back a production deployment"
+  scale_deployment (destructive)
+    DENIED          when replicas is at most 0
+                    (reason scale_to_zero_forbidden;
+                    rule sre/rulesets/ops-guardrails#no-scale-to-zero)
+    DENIED          when namespace is one of: kube-public, kube-system
+                    (reason system_namespace_forbidden;
+                    rule sre/rulesets/ops-guardrails#no-system-namespaces)
+    NEEDS APPROVAL  when replicas is between 1 and 20 (inclusive)
+                    (reason scale_requires_approval; rule sre/agents/sre-agent#scale-needs-approval)
+                    approval expires after 15m; one approval allows one call;
+                    approval by Slack button or browser sign-in
+    otherwise       DENIED (no_matching_rule)
+  Other MCP methods: only the defaults (initialize, notifications/initialized,
+    notifications/cancelled, tools/list, ping)
+  Tools not declared by "ops" are denied.
+
+Network
+  pagerduty: api.pagerduty.com:443
+    read-only (GET, HEAD, OPTIONS)
+
+Anything not listed above is denied.

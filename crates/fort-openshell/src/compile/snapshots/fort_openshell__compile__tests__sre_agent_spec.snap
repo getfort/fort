@@ -1,0 +1,57 @@
+---
+source: crates/fort-openshell/src/compile/tests.rs
+expression: spec_view
+---
+name: askcocv5dfvz4qg3thi
+labels: {
+    "fort.io/agent": "00000000010000000000000007",
+    "fort.io/generation": "3",
+    "fort.io/managed-by": "fortd",
+}
+log_level: info
+command: ["/usr/local/bin/python3.12", "-m", "sre_agent"]
+providers: ["anthropic"]
+tty: false
+restart_policy: 2
+template: Some(
+    SandboxTemplate {
+        image: "ghcr.io/acme/sre-agent@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        runtime_class_name: "",
+        agent_socket: "",
+        labels: {},
+        annotations: {},
+        environment: {},
+        resources: Some(
+            Struct {
+                fields: {
+                    "limits": Value {
+                        kind: Some(
+                            StructValue(
+                                Struct {
+                                    fields: {
+                                        "cpu": Value {
+                                            kind: Some(
+                                                StringValue(
+                                                    "500m",
+                                                ),
+                                            ),
+                                        },
+                                        "memory": Value {
+                                            kind: Some(
+                                                StringValue(
+                                                    "512Mi",
+                                                ),
+                                            ),
+                                        },
+                                    },
+                                },
+                            ),
+                        ),
+                    },
+                },
+            },
+        ),
+        user_namespaces: None,
+        driver_config: None,
+    },
+)

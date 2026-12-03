@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE approvals SET state = 'refused', refusal_reason = ?1, decided_at = ?2\n         WHERE id = ?3 AND state = 'pending' RETURNING agent_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "agent_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "agent_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "634863b338c13bb4eaf849e38be96dffb12d770d7319112262d8ee4b32852ffb"
+}

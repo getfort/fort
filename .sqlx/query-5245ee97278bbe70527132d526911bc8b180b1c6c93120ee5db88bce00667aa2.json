@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE local_setup_tickets SET consumed_at=?1 WHERE hash=?2 AND org_id=?3 AND principal_id=?4 AND credential_epoch=?5 AND consumed_at IS NULL AND expires_at>?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "5245ee97278bbe70527132d526911bc8b180b1c6c93120ee5db88bce00667aa2"
+}

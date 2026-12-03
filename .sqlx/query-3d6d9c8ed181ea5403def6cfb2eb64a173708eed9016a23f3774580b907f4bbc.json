@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE principals SET disabled_at = ?1, disabled_by = ?2 WHERE id = ?3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "3d6d9c8ed181ea5403def6cfb2eb64a173708eed9016a23f3774580b907f4bbc"
+}

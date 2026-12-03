@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM approvals WHERE agent_id = ?1 AND generation = ?2 AND grant_hash = ?3\n             AND state = 'pending'",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approvals",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "338192fc7e9e88d30e8c244ed1333be3957e96967177f26a1188b2ad1adf2b66"
+}

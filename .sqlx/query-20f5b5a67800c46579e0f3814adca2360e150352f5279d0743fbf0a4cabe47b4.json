@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT stop_context, stop_legacy_observation FROM runtime_ops WHERE id=?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "stop_context",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "stop_context"
+          }
+        }
+      },
+      {
+        "name": "stop_legacy_observation",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "stop_legacy_observation"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "20f5b5a67800c46579e0f3814adca2360e150352f5279d0743fbf0a4cabe47b4"
+}

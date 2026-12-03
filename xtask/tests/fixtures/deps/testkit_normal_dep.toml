@@ -1,0 +1,10 @@
+# fort-testkit is a dev-dependency only; a dev-dependency on it is fine.
+expect = ["ARC-017: fort-api may not depend on fort-testkit (architecture §B: dev-dependency only)"]
+
+[crates.fort-core]
+[crates.fort-testkit]
+manifest = "[dependencies]\nfort-core.workspace = true"
+[crates.fort-api]
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-testkit.workspace = true"
+[crates.fort-store]
+manifest = "[dev-dependencies]\nfort-testkit.workspace = true"

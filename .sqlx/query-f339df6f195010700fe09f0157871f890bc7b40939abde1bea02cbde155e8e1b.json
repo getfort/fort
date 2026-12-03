@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO tokens (id, org_id, principal_id, prefix, phc_hash, pepper_id, description,\n           created_at, created_by, expires_at)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 10
+    },
+    "nullable": []
+  },
+  "hash": "f339df6f195010700fe09f0157871f890bc7b40939abde1bea02cbde155e8e1b"
+}

@@ -1,0 +1,2 @@
+# Bundle vectors are hashed byte for byte (POL-001): never convert line endings.
+* -text

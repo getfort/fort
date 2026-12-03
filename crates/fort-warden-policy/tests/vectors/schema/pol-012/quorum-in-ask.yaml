@@ -1,0 +1,21 @@
+# file: projects/p/rulesets/r.yaml
+# expect:
+kind: Ruleset
+name: r
+server: s
+rules:
+  - id: r1
+    tools: [t]
+    outcome: ask
+    reason: needs_review
+    ask: { quorum: 1 }
+  - id: r2
+    tools: [t]
+    outcome: ask
+    reason: needs_review
+    ask: { quorum: 2 }
+  - id: r3
+    tools: [t]
+    outcome: ask
+    reason: needs_review
+    ask: { quorum: 5 }

@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS \"n!: i64\" FROM approval_decisions\n           WHERE approval_id = ?1 AND decision = 'approve' AND grant_scope <> ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "n!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d2325ff7ce2d08fbe9c6757101cc8f9459d1d139402195c49e43230f3a68553d"
+}

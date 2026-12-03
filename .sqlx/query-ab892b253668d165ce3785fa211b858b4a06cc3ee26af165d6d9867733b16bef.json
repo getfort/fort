@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE tool_servers SET desired = 'absent', deleted_at = ?1, updated_at = ?1\n             WHERE id = ?2 AND deleted_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "ab892b253668d165ce3785fa211b858b4a06cc3ee26af165d6d9867733b16bef"
+}

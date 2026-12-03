@@ -1,0 +1,104 @@
+// proto/fort/v1/common.proto
+syntax = "proto3";
+package fort.v1;
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+// Machine-readable error reason. Carried in ErrorDetail inside the
+// google.rpc.Status details of every non-OK response (API-005).
+enum ErrorCode {
+  ERROR_CODE_UNSPECIFIED = 0;
+  ERROR_CODE_INVALID_REQUEST = 1;          // INVALID_ARGUMENT
+  ERROR_CODE_UNAUTHENTICATED = 2;          // UNAUTHENTICATED
+  ERROR_CODE_TOKEN_EXPIRED = 3;            // UNAUTHENTICATED
+  ERROR_CODE_PERMISSION_DENIED = 4;        // PERMISSION_DENIED
+  ERROR_CODE_NOT_FOUND = 5;                // NOT_FOUND
+  ERROR_CODE_ALREADY_EXISTS = 6;           // ALREADY_EXISTS
+  ERROR_CODE_BUNDLE_INVALID = 7;           // INVALID_ARGUMENT, diagnostics set
+  ERROR_CODE_BUNDLE_CONFLICT = 8;          // ABORTED, active_bundle_hash set
+  ERROR_CODE_PAYLOAD_TOO_LARGE = 9;        // RESOURCE_EXHAUSTED
+  ERROR_CODE_PAGE_TOKEN_INVALID = 10;      // INVALID_ARGUMENT
+  ERROR_CODE_STEP_UP_REQUIRED = 11;        // FAILED_PRECONDITION
+  ERROR_CODE_STEP_UP_INVALID = 12;         // PERMISSION_DENIED
+  ERROR_CODE_SELF_APPROVAL = 13;           // PERMISSION_DENIED (APR-003)
+  ERROR_CODE_APPROVAL_NOT_PENDING = 14;    // FAILED_PRECONDITION
+  ERROR_CODE_AGENT_STOPPED = 15;           // FAILED_PRECONDITION
+  ERROR_CODE_LAST_ADMIN = 16;              // FAILED_PRECONDITION (RBAC-007)
+  ERROR_CODE_BUILTIN_ROLE = 17;            // FAILED_PRECONDITION (RBAC-001)
+  ERROR_CODE_ROLE_ESCALATION = 18;         // PERMISSION_DENIED (doc 05)
+  ERROR_CODE_RUNTIME_UNAVAILABLE = 19;     // UNAVAILABLE, retryable
+  ERROR_CODE_RUNTIME_NOT_GOVERNED = 20;    // FAILED_PRECONDITION (RTM-007)
+  ERROR_CODE_RUNTIME_REJECTED = 21;        // FAILED_PRECONDITION (gateway refused a write)
+  ERROR_CODE_STORE_BUSY = 22;              // UNAVAILABLE, retryable
+  ERROR_CODE_LEDGER_UNAVAILABLE = 23;      // UNAVAILABLE, retryable (LED-005 analogue)
+  ERROR_CODE_SHUTTING_DOWN = 24;           // UNAVAILABLE, retryable
+  ERROR_CODE_IDEMPOTENCY_MISMATCH = 25;    // ALREADY_EXISTS (request_id reused, payload differs)
+  ERROR_CODE_RATE_LIMITED = 26;            // RESOURCE_EXHAUSTED, retryable
+  ERROR_CODE_IDP_UNAVAILABLE = 27;         // UNAVAILABLE, retryable
+  ERROR_CODE_INTERNAL = 28;                // INTERNAL
+}
+
+message FieldViolation {
+  string field = 1;        // dotted request path, e.g. "page_size"
+  string description = 2;  // never echoes the offending value
+}
+
+message MissingPermission {
+  string permission = 1;   // "agents:create"
+  string scope = 2;        // "global" | "project:<id>"
+  string object = 3;       // "agent sre/sre-agent", "project billing"
+}
+
+enum DiagnosticSeverity {
+  DIAGNOSTIC_SEVERITY_UNSPECIFIED = 0;
+  DIAGNOSTIC_SEVERITY_ERROR = 1;
+  DIAGNOSTIC_SEVERITY_WARNING = 2;
+}
+
+// Policy compiler diagnostic (shape owned by doc 01).
+message Diagnostic {
+  DiagnosticSeverity severity = 1;
+  string code = 2;         // stable design/01 diagnostic code, e.g. "POL-E0601" (design/01 §2.11)
+  string message = 3;
+  string file = 4;         // path inside the bundle
+  uint32 line = 5;
+  uint32 column = 6;
+  string path = 7;         // YAML path, e.g. "agents[0].egress[2].host"
+}
+
+message ErrorDetail {
+  ErrorCode code = 1;
+  string message = 2;                       // safe text; no secrets, no tool arguments
+  bool retryable = 3;
+  google.protobuf.Duration retry_after = 4; // set when retryable
+  repeated FieldViolation field_violations = 5;
+  repeated MissingPermission missing_permissions = 6;
+  repeated Diagnostic diagnostics = 7;
+  string active_bundle_hash = 8;            // BUNDLE_CONFLICT
+  string request_id = 9;                    // server-assigned trace id (also in logs)
+  string reason = 10;                       // sub-reason, ^[a-z][a-z0-9_]{0,63}$
+}
+
+enum PrincipalKind {
+  PRINCIPAL_KIND_UNSPECIFIED = 0;
+  PRINCIPAL_KIND_USER = 1;
+  PRINCIPAL_KIND_SERVICE_ACCOUNT = 2;
+  PRINCIPAL_KIND_LOCAL_ADMIN = 3;           // admin socket (AUTH-004)
+  PRINCIPAL_KIND_SYSTEM = 4;                // fortd itself (reconciler, gate)
+  PRINCIPAL_KIND_LOCAL_USER = 5;            // optional named local human
+}
+
+message PrincipalRef {
+  string id = 1;
+  PrincipalKind kind = 2;
+  string display = 3;
+}
+
+// Sent on every server stream at least every api.watch_heartbeat (API-008).
+message Heartbeat {
+  google.protobuf.Timestamp server_time = 1;
+}
+
+// Marks the end of the initial snapshot on Watch* streams.
+message SnapshotEnd {}

@@ -1,0 +1,27 @@
+[package]
+name = "fort-warden-policy"
+description = "Warden's policy language: YAML schema, validation, compiler, IR builders and ir_hash, the PolicyEngine trait, the reference evaluator and the agent card"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+regex.workspace = true
+saphyr-parser.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_jcs.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+proptest.workspace = true

@@ -1,0 +1,79 @@
+{
+ "event_name": "",
+ "attributes": {
+  "ocsf.activity_id": 1,
+  "ocsf.class_uid": 2004,
+  "ocsf.metadata.uid": "582016d8-5e2e-437c-b383-bf5aded7f81c",
+  "ocsf.severity_id": 4,
+  "openshell.sandbox.id": "d4e0fab2-f0cf-4bf8-8aa6-34b99700d699"
+ },
+ "resource": {
+  "openshell.gateway.name": "arcology",
+  "openshell.sandbox.id": "d4e0fab2-f0cf-4bf8-8aa6-34b99700d699",
+  "service.name": "openshell-supervisor",
+  "service.version": "0.1.5",
+  "telemetry.sdk.language": "rust",
+  "telemetry.sdk.name": "opentelemetry",
+  "telemetry.sdk.version": "0.32.1"
+ },
+ "body": {
+  "action": "Denied",
+  "action_id": 2,
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_name": "Findings",
+  "category_uid": 2,
+  "class_name": "Detection Finding",
+  "class_uid": 2004,
+  "container": {
+   "name": "i1",
+   "uid": "d4e0fab2-f0cf-4bf8-8aa6-34b99700d699"
+  },
+  "device": {
+   "hostname": "lima-arcology-m0",
+   "os": {
+    "name": "Linux",
+    "type": "Linux",
+    "type_id": 200
+   },
+   "type": "Sandbox",
+   "type_id": 99
+  },
+  "disposition": "Blocked",
+  "disposition_id": 2,
+  "evidences": [
+   {
+    "data": {
+     "disposition": "denied",
+     "host": "host.openshell.internal",
+     "policy": "relay"
+    }
+   }
+  ],
+  "finding_info": {
+   "title": "Provider credential used at an unauthorized endpoint",
+   "uid": "openshell.provider_credential.endpoint_mismatch"
+  },
+  "is_alert": true,
+  "message": "Provider credential endpoint binding mismatch; request denied",
+  "metadata": {
+   "product": {
+    "name": "OpenShell Sandbox Supervisor",
+    "vendor_name": "OpenShell",
+    "version": "0.1.5"
+   },
+   "profiles": [
+    "security_control",
+    "container",
+    "host"
+   ],
+   "uid": "582016d8-5e2e-437c-b383-bf5aded7f81c",
+   "version": "1.8.0"
+  },
+  "severity": "High",
+  "severity_id": 4,
+  "time": 1792697442723,
+  "type_name": "Detection Finding: Create",
+  "type_uid": 200401
+ }
+}

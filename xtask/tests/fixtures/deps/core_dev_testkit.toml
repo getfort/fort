@@ -1,0 +1,6 @@
+# Core has no workspace dependency of any kind, dev-dependencies included (R69).
+expect = ["ARC-017: fort-core may not depend on fort-testkit (architecture §B: core depends on no workspace crate, R69)"]
+
+[crates.fort-testkit]
+[crates.fort-core]
+manifest = "[dev-dependencies]\nfort-testkit.workspace = true"

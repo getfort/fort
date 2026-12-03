@@ -1,0 +1,26 @@
+An install may require more approvers than this policy says.
+Default: anything not listed below is DENIED.
+
+Model providers
+  anthropic
+
+Tools on server "docs-tools" — Search, read and delete pages of an internal wiki
+  delete_page (destructive)
+    DENIED          when space is one of: legal, policies
+                    (reason protected_space; rule main/agents/helper#protected)
+    NEEDS APPROVAL  when space is one of: drafts, sandbox
+                    (reason deleting_needs_approval; rule main/agents/helper#tidy)
+                    approval expires after 15m; the approver may allow it for the rest of this run;
+                    approval by Slack button or browser sign-in
+                    summary: "Delete a wiki page"
+    otherwise       DENIED (no_matching_rule)
+  read_page, search_pages
+    ALLOWED         always   (rule main/agents/helper#read)
+  Other MCP methods: only the defaults (initialize, notifications/initialized,
+    notifications/cancelled, tools/list, ping)
+  Tools not declared by "docs-tools" are denied.
+
+Network
+  No direct network access besides its tool servers and model providers.
+
+Anything not listed above is denied.

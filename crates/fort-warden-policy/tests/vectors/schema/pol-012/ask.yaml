@@ -1,0 +1,15 @@
+# file: projects/p/rulesets/r.yaml
+# expect: E0701 E0701 E0701
+kind: Ruleset
+name: r
+server: s
+rules:
+  - id: r1
+    tools: [t]
+    outcome: ask
+    reason: needs_review
+    ask:
+      limits: {}
+      signals: []
+      models: []
+      quorum: 2

@@ -1,0 +1,37 @@
+# Copyright lines of the third-party packages that ship no licence file of their own, for which
+# THIRD-PARTY-NOTICES.txt falls back to the standard texts in this folder (SPA-673). Each package's
+# `lines` map a licence id to the holder's notice for the code under that licence. A fallback to
+# any licence not in `fallback::NOTICE_FREE` (Apache-2.0, LLVM-exception, 0BSD, CC0-1.0,
+# Unlicense) refuses the release unless its id has lines here. Each line is copied from the
+# package as published at that exact version; `source` and the comment above it say where.
+# Reviewed with every change.
+
+[[package]]
+name = "@bufbuild/protobuf"
+version = "2.16.0"
+# The npm tarball pnpm installs (console/pnpm-lock.yaml, integrity sha512-FWa0sPlqYGJgpTs6…):
+#   package/dist/esm/index.js line 1: Buf's own code (Apache-2.0);
+#   package/dist/esm/wire/varint.js line 1: code from Google's protobuf (BSD-3-Clause), whose
+#   header carries the BSD terms under this notice.
+source = "https://registry.npmjs.org/@bufbuild/protobuf/-/protobuf-2.16.0.tgz"
+[package.lines]
+"Apache-2.0" = ["Copyright 2021-2026 Buf Technologies, Inc."]
+"BSD-3-Clause" = ["Copyright 2008 Google Inc.  All rights reserved."]
+
+[[package]]
+name = "tonic-prost"
+version = "0.14.6"
+# MIT, from the tonic workspace's root LICENSE line 1 at tag tonic-prost-v0.14.6; the crate's
+# folder has no licence file of its own (the published tonic 0.14.6 crate ships the same LICENSE).
+source = "https://github.com/hyperium/tonic/blob/tonic-prost-v0.14.6/LICENSE"
+[package.lines]
+"MIT" = ["Copyright (c) 2025 Lucio Franco"]
+
+[[package]]
+name = "tonic-prost-build"
+version = "0.14.6"
+# MIT, the same root LICENSE as tonic-prost: tonic-prost-build 0.14.6 is in that tag's workspace,
+# with no licence file in its folder (the published tonic-build 0.14.6 crate ships the same LICENSE).
+source = "https://github.com/hyperium/tonic/blob/tonic-prost-v0.14.6/LICENSE"
+[package.lines]
+"MIT" = ["Copyright (c) 2025 Lucio Franco"]

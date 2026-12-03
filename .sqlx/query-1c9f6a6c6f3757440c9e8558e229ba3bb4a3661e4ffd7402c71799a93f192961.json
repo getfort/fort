@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE runtime_ops SET state = ?2, last_error = ?3, updated_at = ?4, stop_settlement = ?5\n         WHERE id = ?1 AND state = ?6 AND stop_context IS ?7 AND stop_settlement IS ?8",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "1c9f6a6c6f3757440c9e8558e229ba3bb4a3661e4ffd7402c71799a93f192961"
+}

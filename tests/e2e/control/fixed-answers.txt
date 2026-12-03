@@ -1,0 +1,9 @@
+# Fixed DNS answers for this suite (M18a's stub; `name address`, exact names only). The SRE
+# fixture's provider, `fake-anthropic`, is registered by IP literal (198.19.0.10, L-I10), and the
+# agents reach the relay and the gateway by address, so no sandbox resolves a provider host name.
+#
+# `e2e-v2.invalid` is the never-contacted `rest` egress host of `e2e_out_of_band_policy_corrected`'s
+# drv policy (`support/sre.rs`, L-G4). OpenShell's supervisor resolves a policy's hosts when it
+# loads the policy, so it is answered with an unused address in the harness's fake range that
+# nothing listens on and the guard never opens (SPA-681, coordinator decision on #432).
+e2e-v2.invalid 198.19.0.254

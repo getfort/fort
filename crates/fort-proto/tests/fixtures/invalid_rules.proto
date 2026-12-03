@@ -1,0 +1,84 @@
+// RBAC-003 fixture: one RPC per rule the build check enforces (design/06 §2.6).
+syntax = "proto3";
+package fixture.v1;
+
+import "fort/v1/options.proto";
+
+service FixtureService {
+  rpc StepUp(Req) returns (Resp) {
+    option (fort.v1.permission) = "step_up";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc NoneOutsideHealth(Req) returns (Resp) {
+    option (fort.v1.permission) = "none";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_NONE };
+  }
+  rpc UnknownPermission(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:fly";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc NoScope(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:read";
+  }
+  rpc UnspecifiedScope(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:read";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_UNSPECIFIED };
+  }
+  rpc UnknownScopeNumber(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:read";
+    option (fort.v1.scope) = { source: 99 };
+  }
+  rpc DeferredOutsideApply(Req) returns (Resp) {
+    option (fort.v1.permission) = "policy:apply";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_DEFERRED };
+  }
+  rpc FieldNotString(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:read";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_AGENT, field: "count" };
+  }
+  rpc FieldMissing(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:read";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_AGENT, field: "nope" };
+  }
+  rpc FieldRepeated(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:read";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_AGENT, field: "ids" };
+  }
+  rpc FieldOnGlobal(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:read";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_GLOBAL, field: "project" };
+  }
+  rpc ProjectWithoutField(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:read";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_PROJECT };
+  }
+  rpc AuthenticatedOutsideAllowList(Req) returns (Resp) {
+    option (fort.v1.permission) = "authenticated";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_NONE };
+  }
+  rpc CataloguePermissionWithoutScope(Req) returns (Resp) {
+    option (fort.v1.permission) = "agents:read";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_NONE };
+  }
+  rpc GlobalOnlyAtProject(Req) returns (Resp) {
+    option (fort.v1.permission) = "identities:manage";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_PROJECT, field: "project" };
+  }
+  rpc GlobalOnlyAtAgent(Req) returns (Resp) {
+    option (fort.v1.permission) = "system:admin";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_AGENT, field: "project" };
+  }
+  rpc NestedPathOk(Req) returns (Resp) {
+    option (fort.v1.permission) = "tools:manage";
+    option (fort.v1.scope) = { source: SCOPE_SOURCE_PROJECT, field: "header.project" };
+  }
+}
+
+message Header { string project = 1; }
+message Req {
+  string project = 1;
+  repeated string ids = 2;
+  uint32 count = 3;
+  oneof part { Header header = 4; bytes chunk = 5; }
+}
+message Resp {}

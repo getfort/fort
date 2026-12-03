@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE grants SET state = 'revoked', revoked_reason = ?1\n         WHERE id = ?2 AND state = 'active' RETURNING agent_id, approval_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "agent_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "grants",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "name": "approval_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "grants",
+            "name": "approval_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "9138bb89ea3321febcb0ceefebbf6f7024d71918afe7c45b2197aa60fafd4cb0"
+}

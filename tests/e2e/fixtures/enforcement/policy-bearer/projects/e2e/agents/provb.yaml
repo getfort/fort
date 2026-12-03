@@ -1,0 +1,19 @@
+# policy-bearer (M26a, owner decision `3B` on #442): `provb` declares `claude-b`, the Anthropic
+# provider registered with `--auth bearer`, so its key is placed as `Authorization: Bearer`
+# (the Python anthropic library's placement, M0 L-I12). Applied only by
+# `prv_anthropic_bearer_provider_reaches`, which removes it again.
+kind: Agent
+name: provb
+description: M26a Anthropic bearer placement probe
+image: ${IMAGE_AGENT}
+command: ["/usr/local/bin/python3.12", "-I", "/app/probe.py", "idle"]
+binaries: ["/usr/local/bin/python3.12"]
+env: {}
+resources: { cpus: 0.5, memory_mb: 256 }
+restart: always
+providers: [claude-b]
+egress: []
+tool_access:
+  - server: echo
+    rules:
+      - { id: echo, tools: [echo], outcome: allow }

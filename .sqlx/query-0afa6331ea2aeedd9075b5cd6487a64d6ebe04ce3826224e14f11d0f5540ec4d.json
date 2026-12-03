@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM step_up_challenges WHERE principal_id=?1 AND org_id=?2 AND method='local_password' AND state='waiting'",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "0afa6331ea2aeedd9075b5cd6487a64d6ebe04ce3826224e14f11d0f5540ec4d"
+}

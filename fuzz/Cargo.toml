@@ -1,0 +1,76 @@
+# cargo-fuzz targets (engineering-standards §7: every parser that reads untrusted bytes is
+# fuzzed). Its own workspace: libfuzzer needs a nightly toolchain and sanitizer flags, so it
+# stays out of the main build. Run: `cargo +nightly fuzz run <target>`.
+[package]
+name = "fort-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "PolyForm-Noncommercial-1.0.0 OR LicenseRef-PolyForm-Free-Trial-1.0.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+fort-core = { path = "../crates/fort-core" }
+fort-ledger = { path = "../crates/fort-ledger", default-features = false, features = ["verify-only"] }
+ed25519-dalek = "3"
+fort-warden-policy = { path = "../crates/fort-warden-policy" }
+fort-warden-inspect = { path = "../crates/fort-warden-inspect" }
+fort-toolhost = { path = "../crates/fort-toolhost" }
+fort-notify-slack = { path = "../crates/fort-notify-slack" }
+fort-openshell = { path = "../crates/fort-openshell" }
+hyper = "1"
+libfuzzer-sys = "0.4"
+
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "yaml_parse"
+path = "fuzz_targets/yaml_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "verify"
+path = "fuzz_targets/verify.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "json"
+path = "fuzz_targets/json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_mcp"
+path = "fuzz_targets/parse_mcp.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "relay_headers"
+path = "fuzz_targets/relay_headers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "slack_payload"
+path = "fuzz_targets/slack_payload.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "otlp"
+path = "fuzz_targets/otlp.rs"
+test = false
+doc = false
+bench = false

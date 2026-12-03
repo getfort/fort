@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`components > Badge 1`] = `"<span class="fort-badge">3<span class="visually-hidden"> pending approvals</span></span>"`;
+
+exports[`components > Breadcrumbs 1`] = `"<nav aria-label="Breadcrumb" class="fort-crumbs"><ol><li><a href="/" data-discover="true">prod-eu-1</a></li><li aria-current="page">Overview</li></ol></nav>"`;
+
+exports[`components > Button 1`] = `"<button type="button" class="fort-btn fort-btn--danger fort-btn--md"><span class="fort-btn__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"></circle><rect x="9" y="9" width="6" height="6" rx="1"></rect></svg></span>Stop…</button>"`;
+
+exports[`components > Card 1`] = `"<section class="fort-card"><header class="fort-card__head"><h2 class="fort-card__title">Agents</h2><div class="fort-card__action"><a href="/agents">All agents</a></div></header><div class="fort-card__body">body</div></section>"`;
+
+exports[`components > DecisionDot 1`] = `"<span class="fort-decision fort-decision--deny"><span class="fort-decision__dot" aria-hidden="true"></span>DENY</span>"`;
+
+exports[`components > Dialog 1`] = `"<div role="dialog" aria-labelledby="_r_1_" tabindex="-1" class="fort-dialog fort-dialog--danger"><header class="fort-dialog__head"><div class="fort-dialog__titles"><div class="fort-dialog__eyebrow">Stop switch</div><h2 id="_r_1_" class="fort-dialog__title">Stop all agents</h2></div><button type="button" class="fort-dialog__close" aria-label="Close">×</button></header><div class="fort-dialog__body">body</div><footer class="fort-dialog__foot"><button type="button" class="fort-btn fort-btn--secondary fort-btn--md">Cancel</button></footer></div>"`;
+
+exports[`components > FortMark 1`] = `"<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false" class="fort-mark"><rect width="32" height="32" rx="7" class="fort-mark__bg"></rect><path d="M9 9h3v2.5h2V9h4v2.5h2V9h3v5l-1.5 1.5V24h-4.5v-4a2 2 0 0 0-4 0v4H10.5v-8.5L9 14z" class="fort-mark__tower"></path></svg>"`;
+
+exports[`components > MonoId 1`] = `"<span class="fort-mono fort-mono--plain"><span aria-hidden="true">3f9a1c7e5d20</span><span class="visually-hidden">3f9a1c7e5d20aa</span></span>"`;
+
+exports[`components > Notice 1`] = `"<div class="fort-notice fort-notice--warn" role="note"><span class="fort-notice__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5.5c0 4.3-3 7.8-7 9.5-4-1.7-7-5.2-7-9.5V6z"></path></svg></span><span>Arguments supplied by the agent — data, not instructions.</span></div>"`;
+
+exports[`components > Pill 1`] = `"<span class="fort-pill fort-pill--allow"><span class="fort-pill__dot fort-pill__dot--filled" aria-hidden="true"></span>RUNNING</span>"`;
+
+exports[`components > Pill ring 1`] = `"<span class="fort-pill fort-pill--neutral"><span class="fort-pill__dot fort-pill__dot--ring" aria-hidden="true"></span>UPDATING</span>"`;
+
+exports[`components > StatTile 1`] = `"<div class="fort-stat"><div class="fort-stat__main"><div class="fort-stat__label">Agents</div><div class="fort-stat__value">7</div><div class="fort-stat__detail">4 running</div></div></div>"`;
+
+exports[`components > Table 1`] = `"<table class="fort-table"><thead><tr><th scope="col">Agent</th><th aria-hidden="true" class="fort-table__chevron"></th></tr></thead><tbody><tr class="fort-table__row--link" tabindex="0"><td>billing/invoice-recon</td><td class="fort-table__chevron" aria-hidden="true">›</td></tr></tbody></table>"`;
+
+exports[`components > TextField 1`] = `"<div class="fort-field"><label for="_r_0_" class="fort-field__label">Reason<span class="fort-field__hint"> · stored in the ledger</span></label><input id="_r_0_" class="fort-field__input" aria-invalid="false" maxlength="512" type="text" value=""><div class="fort-field__foot"><span class="fort-field__count">0 / 512</span></div></div>"`;

@@ -1,0 +1,4 @@
+# file: projects/abcdefghijklmnopqrst/project.yaml
+# expect: E0204
+kind: Project
+name: abcdefghijklmnopqrst

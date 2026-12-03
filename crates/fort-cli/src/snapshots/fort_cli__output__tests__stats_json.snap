@@ -1,0 +1,16 @@
+---
+source: crates/fort-cli/src/output_tests.rs
+expression: text(&buf)
+---
+{
+  "agentsByState": [
+    {
+      "state": "running",
+      "count": 2
+    },
+    {
+      "state": "stopped"
+    }
+  ],
+  "projects": 1
+}

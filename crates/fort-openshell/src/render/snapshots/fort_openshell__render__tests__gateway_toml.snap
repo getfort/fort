@@ -1,0 +1,305 @@
+---
+source: crates/fort-openshell/src/render/tests.rs
+expression: rendered()
+---
+# Managed by `fort up` — edits are detected as drift (OPS-007). Change via fort, not by hand.
+[openshell]
+version = 2
+
+[openshell.gateway]
+name                              = "fort"
+bind_address                      = "127.0.0.1:17670"
+health_bind_address               = "127.0.0.1:17671"
+metrics_bind_address              = "127.0.0.1:17672"
+log_level                         = "info"
+compute_driver                    = "docker"
+image_preparation_timeout_seconds = 1800
+policy_validation_failure_mode    = "fail_closed"
+enable_loopback_service_http      = false
+enable_websocket_tunnel           = false
+disable_tls                       = false
+guest_tls_ca                      = "/etc/openshell/tls/ca.pem"
+provider_profile_sources          = [ { type = "interceptor", name = "fort" } ]
+
+[openshell.gateway.tls]
+cert_path      = "/etc/openshell/tls/server.pem"
+key_path       = "/etc/openshell/tls/server.key"
+client_ca_path = "/etc/openshell/tls/ca.pem"
+
+[openshell.gateway.auth]
+allow_unauthenticated_users = false
+
+[openshell.gateway.mtls_auth]
+enabled          = false
+operator_enabled = true
+
+[openshell.gateway.gateway_jwt]
+signing_key_path = "/etc/openshell/jwt/signing.pem"
+public_key_path  = "/etc/openshell/jwt/public.pem"
+kid_path         = "/etc/openshell/jwt/kid"
+gateway_id       = "fort"
+ttl_secs         = 3600
+
+[openshell.gateway.credential_storage]
+key_encryption_key_path = "/var/lib/openshell/gateway/credentials/key-encryption-key.bin"
+
+[openshell.gateway.otlp]
+service_name = "openshell-gateway"
+
+[openshell.gateway.otlp.ocsf]
+enabled  = true
+endpoint = "http://127.0.0.1:7417"
+
+[[openshell.gateway.interceptors]]
+name                     = "fort"
+grpc_endpoint            = "unix:///run/fort/icp/validate.sock"
+audience                 = "urn:openshell:extension:interceptor:fort"
+order                    = 0
+failure_policy           = "fail_closed"
+binding_policy           = "exact"
+timeout                  = "500ms"
+max_response_bytes       = 1048576
+max_patches              = 0
+allow_insecure_transport = false
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/CreateSandbox"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/AttachSandboxProvider"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DetachSandboxProvider"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DeleteSandbox"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/StartSandbox"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/SuspendSandbox"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/ResumeSandbox"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/CreateSshSession"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/ExposeService"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DeleteService"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/RevokeSshSession"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/CreateProvider"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/ImportProviderProfiles"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/UpdateProviderProfiles"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/UpdateProvider"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/ConfigureProviderRefresh"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/RotateProviderCredential"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DeleteProviderRefresh"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DeleteProvider"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DeleteProviderProfile"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/UpdateConfig"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/SubmitPolicyAnalysis"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/ApproveDraftChunk"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/RejectDraftChunk"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/ApproveAllDraftChunks"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/EditDraftChunk"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/UndoDraftChunk"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/ClearDraftChunks"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.SandboxUpdates/UpdateSandbox"
+  phases = ["validate"]
+  failure_policy = "fail_closed"
+
+[[openshell.gateway.interceptors]]
+name                     = "fort-audit"
+grpc_endpoint            = "unix:///run/fort/icp/audit.sock"
+audience                 = "urn:openshell:extension:interceptor:fort-audit"
+order                    = 10
+failure_policy           = "fail_open"
+binding_policy           = "exact"
+timeout                  = "500ms"
+max_response_bytes       = 1048576
+max_patches              = 0
+allow_insecure_transport = false
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/CreateSandbox"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DeleteSandbox"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/UpdateConfig"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/CreateProvider"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/UpdateProvider"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DeleteProvider"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/ImportProviderProfiles"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/UpdateProviderProfiles"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DeleteProviderProfile"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/ConfigureProviderRefresh"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/RotateProviderCredential"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+  [[openshell.gateway.interceptors.bindings]]
+  rpc = "openshell.v1.OpenShell/DeleteProviderRefresh"
+  phases = ["post_commit"]
+  failure_policy = "fail_open"
+
+[[openshell.supervisor.middleware]]
+name                     = "fort-mcp"
+grpc_endpoint            = "https://127.0.0.1:7444"
+tls_ca_cert_path         = "/etc/fort/ca.pem"
+audience                 = "urn:openshell:extension:middleware:fort-mcp"
+allow_insecure_transport = false
+binding_policy           = "exact"
+bindings                 = ["http_request_pre_credentials"]
+max_payload_bytes        = 1048576
+timeout                  = "500ms"
+
+[openshell.drivers.docker]
+socket_path             = "/var/run/docker.sock"
+grpc_endpoint           = "https://127.0.0.1:17670"
+supervisor_network_mode = "host"
+host_gateway_ip         = "172.17.0.1"
+sandbox_label           = "fort"
+default_image           = "nvcr.io/nvidia/base/ubuntu@sha256:7e0f726d635d440d28a7f18e6498d3bdb76c7038bd4c90a090c21eb7c9f40686"
+image_pull_policy       = "if_not_present"
+sandbox_runtime_image   = "ghcr.io/nvidia/openshell/sandbox@sha256:e9adf9ecde328122414ad2ee8c6fc5d5b389e4cf168daf4357c46f5a77d55851"
+supervisor_image        = "ghcr.io/nvidia/openshell/supervisor@sha256:fabcd01f656e9d23df4386f82e80b4f48b90f3452d7d5c58889007643a069161"
+allow_driver_config     = false
+enable_bind_mounts      = false
+sandbox_pids_limit      = 2048

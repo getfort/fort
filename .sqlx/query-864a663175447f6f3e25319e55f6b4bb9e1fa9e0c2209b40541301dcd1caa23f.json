@@ -1,0 +1,122 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT org_id, agent_id, generation, sandbox_name, workspace, created_at,\n        bundle_hash, intent_static_hash, intent_network_hash FROM sandboxes WHERE sandbox_id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "org_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "agent_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "name": "generation",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "generation"
+          }
+        }
+      },
+      {
+        "name": "sandbox_name",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "sandbox_name"
+          }
+        }
+      },
+      {
+        "name": "workspace",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "workspace"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "bundle_hash",
+        "ordinal": 6,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "bundle_hash"
+          }
+        }
+      },
+      {
+        "name": "intent_static_hash",
+        "ordinal": 7,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "intent_static_hash"
+          }
+        }
+      },
+      {
+        "name": "intent_network_hash",
+        "ordinal": 8,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "intent_network_hash"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "864a663175447f6f3e25319e55f6b4bb9e1fa9e0c2209b40541301dcd1caa23f"
+}

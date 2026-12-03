@@ -1,0 +1,15 @@
+# The real pattern: `test-support` only under [dev-dependencies], and a forwarding feature
+# named `test-support` that nothing ships. No findings (TLH-014).
+expect = []
+
+[crates.fort-toolhost]
+manifest = "[features]\ntest-support = []"
+[crates.fort-api]
+manifest = '''
+[dependencies]
+fort-toolhost.workspace = true
+[dev-dependencies]
+fort-toolhost = { workspace = true, features = ["test-support"] }
+[features]
+test-support = ["fort-toolhost/test-support"]
+'''

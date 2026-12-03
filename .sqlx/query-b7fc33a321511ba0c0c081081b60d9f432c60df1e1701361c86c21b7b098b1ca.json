@@ -1,0 +1,158 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT hash, ir_hash, schema_version, ir_version, compiler_version, engine_id,\n               source_tar, ir_json, cedar_schema, cedar_policies, created_at, created_by\n             FROM bundles WHERE hash = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "hash",
+        "ordinal": 0,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "hash"
+          }
+        }
+      },
+      {
+        "name": "ir_hash",
+        "ordinal": 1,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "ir_hash"
+          }
+        }
+      },
+      {
+        "name": "schema_version",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "schema_version"
+          }
+        }
+      },
+      {
+        "name": "ir_version",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "ir_version"
+          }
+        }
+      },
+      {
+        "name": "compiler_version",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "compiler_version"
+          }
+        }
+      },
+      {
+        "name": "engine_id",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "engine_id"
+          }
+        }
+      },
+      {
+        "name": "source_tar",
+        "ordinal": 6,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "source_tar"
+          }
+        }
+      },
+      {
+        "name": "ir_json",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "ir_json"
+          }
+        }
+      },
+      {
+        "name": "cedar_schema",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "cedar_schema"
+          }
+        }
+      },
+      {
+        "name": "cedar_policies",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "cedar_policies"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "created_by",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bundles",
+            "name": "created_by"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "b7fc33a321511ba0c0c081081b60d9f432c60df1e1701361c86c21b7b098b1ca"
+}

@@ -1,0 +1,35 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT\n                 (SELECT count(*) FROM apply_step_ups\n                    WHERE challenger_id = ?3 AND state = 'waiting' AND expires_at > ?4)\n                   AS \"open!: i64\",\n                 (SELECT count(*) FROM apply_step_ups WHERE id = ?1) AS \"taken!: i64\",\n                 (SELECT count(*) FROM principals WHERE id = ?2) AS \"principal!: i64\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "open!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "taken!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "principal!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "dbd9d2aa62760fc130710969898d3f3db3be617453a193bbb27dc9c65f5f1c9d"
+}

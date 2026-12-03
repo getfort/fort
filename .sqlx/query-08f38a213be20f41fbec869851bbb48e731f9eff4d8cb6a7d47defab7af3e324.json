@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT request_id, method, fingerprint, key_id, result_json, created_at\n         FROM api_requests WHERE org_id = ?1 AND request_id = ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "request_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "api_requests",
+            "name": "request_id"
+          }
+        }
+      },
+      {
+        "name": "method",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "api_requests",
+            "name": "method"
+          }
+        }
+      },
+      {
+        "name": "fingerprint",
+        "ordinal": 2,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "api_requests",
+            "name": "fingerprint"
+          }
+        }
+      },
+      {
+        "name": "key_id",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "api_requests",
+            "name": "key_id"
+          }
+        }
+      },
+      {
+        "name": "result_json",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "api_requests",
+            "name": "result_json"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "api_requests",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "08f38a213be20f41fbec869851bbb48e731f9eff4d8cb6a7d47defab7af3e324"
+}

@@ -1,0 +1,52 @@
+[package]
+name = "fort-warden-gate"
+description = "Warden's ToolCallGate (stop, parse, signals, limiter, policy, grants and approvals) and the interceptor's ControlPlaneGuard"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+fort-config.workspace = true
+fort-store.workspace = true
+fort-warden-policy.workspace = true
+fort-warden-inspect.workspace = true
+fort-warden-approvals.workspace = true
+arc-swap.workspace = true
+async-trait.workspace = true
+futures-util.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tokio-util.workspace = true
+tracing.workspace = true
+ulid.workspace = true
+
+[dev-dependencies]
+# The gate bench (M04e): the middleware shell's test surface and the production engine.
+fort-openshell = { workspace = true, features = ["runtime", "testing"] }
+fort-testkit.workspace = true
+fort-warden-cedar.workspace = true
+proptest.workspace = true
+# Paused time for the deadline tests (ENF-015).
+tokio = { workspace = true, features = ["full", "test-util"] }
+tracing-subscriber.workspace = true
+# The bench's global allocator: fortd's, so `bench` and `bench-musl` measure what ships (SPA-672).
+mimalloc.workspace = true
+
+# `enf_009_bench` (ENF-009); `harness = false` keeps it out of `cargo test` and nextest.
+[[bench]]
+name = "gate"
+harness = false
+
+# The bench's pure parts, tested under `cargo test` and nextest.
+[[bench]]
+name = "bench_stats"
+test = true

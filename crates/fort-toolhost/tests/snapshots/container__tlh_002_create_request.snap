@@ -1,0 +1,61 @@
+---
+source: crates/fort-toolhost/tests/container.rs
+expression: sorted_json(&snap)
+---
+{
+  "body": {
+    "Env": [
+      "LOG_LEVEL=info",
+      "KUBE_TOKEN=s3cr3t-kube-value",
+      "FORT_TOOL_SERVER=ops",
+      "FORT_PROJECT=acme",
+      "FORT_RELAY_TOKEN=relay-token-abc"
+    ],
+    "HostConfig": {
+      "Binds": [],
+      "CapAdd": [],
+      "CapDrop": [
+        "ALL"
+      ],
+      "ExtraHosts": [],
+      "IpcMode": "private",
+      "LogConfig": {
+        "Config": {
+          "max-file": "3",
+          "max-size": "10m"
+        },
+        "Type": "json-file"
+      },
+      "Memory": 268435456,
+      "MemorySwap": 268435456,
+      "Mounts": [],
+      "NanoCpus": 500000000,
+      "NetworkMode": "fort-tools",
+      "PidsLimit": 128,
+      "PortBindings": {},
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": true,
+      "RestartPolicy": {
+        "Name": "no"
+      },
+      "SecurityOpt": [
+        "no-new-privileges:true"
+      ],
+      "Tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=64m"
+      },
+      "VolumesFrom": []
+    },
+    "Image": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "Labels": {
+      "fort.io/managed-by": "fortd",
+      "fort.io/project": "00000000010000000000000002",
+      "fort.io/rev": "3",
+      "fort.io/spec-hash": "0707070707070707070707070707070707070707070707070707070707070707",
+      "fort.io/tool-server": "00000000010000000000000001"
+    },
+    "User": "10001"
+  },
+  "name": "arc-tool-acme-ops-3-00000000010000000000000001"
+}

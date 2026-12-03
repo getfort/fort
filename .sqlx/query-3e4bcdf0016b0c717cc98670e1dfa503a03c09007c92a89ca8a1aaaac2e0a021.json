@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM role_bindings WHERE principal_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "3e4bcdf0016b0c717cc98670e1dfa503a03c09007c92a89ca8a1aaaac2e0a021"
+}

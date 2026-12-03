@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT t.id, l.value FROM tool_servers t JOIN labels l ON l.org_id = t.org_id\n           AND l.entity_kind = 'tool_server' AND l.entity_id = t.id AND l.key = ?2\n         WHERE t.project_id = ?1 AND t.deleted_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "value",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "labels",
+            "name": "value"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "24a0bd5ff39e67574e6261cdc296a18de989fd28ddda9532e469f6cae63462bf"
+}

@@ -1,0 +1,10 @@
+kind: Agent
+name: report-writer
+description: Writes the weekly revenue summary
+image: registry.acme.example/agents/report-writer@sha256:7b9d1f3a5c0e28467b9d1f3a5c0e28467b9d1f3a5c0e28467b9d1f3a5c0e2846
+command: ["/usr/local/bin/python3.12", "-m", "reports"]
+binaries: ["/usr/local/bin/python3.12"]
+resources: { cpus: 1.0, memory_mb: 2048 }
+restart: on_failure
+providers: [vertex]
+egress: []

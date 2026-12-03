@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE tool_servers SET relay_token_nonce = ?1, relay_token_ct = ?2,\n               relay_token_kek_id = ?3, updated_at = ?4\n             WHERE id = ?5",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "866b3e2333edf22d34ed50d7d4b3c3397f51cbd4be17f32b95726c1848218dbc"
+}

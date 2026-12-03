@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE local_accounts SET password_phc=?1,pepper_id=?2,credential_epoch=?3,state=?4,temporary_expires_at=?5,temporary_exchanged_at=?6,credential_changed_at=?7,credential_changed_by=?8 WHERE principal_id=?9 AND org_id=?10 AND credential_epoch=?11 AND temporary_exchanged_at IS ?12",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 12
+    },
+    "nullable": []
+  },
+  "hash": "911cee93acdd5bb6c1e0871943d8bbec46084089b1421316b822c9fec74653fc"
+}

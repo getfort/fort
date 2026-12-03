@@ -1,0 +1,19 @@
+kind: ToolServer
+name: docs-tools
+description: Search, read and delete pages of an internal wiki
+image: registry.example.com/wiki-tools@sha256:1111111111111111111111111111111111111111111111111111111111111111
+listen: { port: 8080, path: /mcp }
+transport: streamable-http
+run_as: "10001:10001"
+env:
+  WIKI_URL: https://wiki.internal.example.com
+credentials:
+  - { secret: wiki-token, env: WIKI_TOKEN }
+backends:
+  - { host: wiki.internal.example.com, ports: [443] }
+resources: { cpus: 0.5, memory_mb: 256, pids: 128 }
+health: { path: /healthz }
+tools:
+  - { name: search_pages }
+  - { name: read_page }
+  - { name: delete_page, destructive: true }

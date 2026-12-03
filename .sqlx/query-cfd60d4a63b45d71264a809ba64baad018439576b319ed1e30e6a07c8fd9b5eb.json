@@ -1,0 +1,28 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT\n             (SELECT count(*) FROM stops WHERE org_id = ?2 AND scope = ?3 AND target = ?4\n                AND released_at IS NULL) AS \"active!: i64\",\n             (SELECT count(*) FROM stops WHERE id = ?1) AS \"taken!: i64\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "active!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "taken!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "cfd60d4a63b45d71264a809ba64baad018439576b319ed1e30e6a07c8fd9b5eb"
+}

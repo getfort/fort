@@ -1,0 +1,15 @@
+# Absolute URLs allowed in console/dist (design/17 §3.8, CON-005). The dist scan fails on any
+# other. Each entry is a prefix. None of these is ever fetched: they are identifiers or text.
+#
+# XML namespace URIs inside React DOM (createElementNS, attribute namespaces).
+http://www.w3.org/1999/xhtml
+http://www.w3.org/2000/svg
+http://www.w3.org/1998/Math/MathML
+http://www.w3.org/1999/xlink
+http://www.w3.org/XML/1998/namespace
+# React's production error messages point to its error decoder; printed, never requested.
+https://react.dev/errors/
+# react-router: the base it parses relative paths against (`new URL(path, "http://localhost")`),
+# and a docs link in an error message. Never requested.
+http://localhost
+https://reactrouter.com/en/main/routers/

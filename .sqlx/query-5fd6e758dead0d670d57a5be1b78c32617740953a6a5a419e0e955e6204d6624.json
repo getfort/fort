@@ -1,0 +1,170 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, org_id, bundle_hash, previous_hash, applied_by, authorised_by, request_id, state, diff_json,\n           diff_version, created_at, finished_at, abort_reason\n         FROM applies WHERE id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "bundle_hash",
+        "ordinal": 2,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "bundle_hash"
+          }
+        }
+      },
+      {
+        "name": "previous_hash",
+        "ordinal": 3,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "previous_hash"
+          }
+        }
+      },
+      {
+        "name": "applied_by",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "applied_by"
+          }
+        }
+      },
+      {
+        "name": "authorised_by",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "authorised_by"
+          }
+        }
+      },
+      {
+        "name": "request_id",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "request_id"
+          }
+        }
+      },
+      {
+        "name": "state",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "name": "diff_json",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "diff_json"
+          }
+        }
+      },
+      {
+        "name": "diff_version",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "diff_version"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "finished_at",
+        "ordinal": 11,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "finished_at"
+          }
+        }
+      },
+      {
+        "name": "abort_reason",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "abort_reason"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "5fd6e758dead0d670d57a5be1b78c32617740953a6a5a419e0e955e6204d6624"
+}

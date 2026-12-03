@@ -1,0 +1,102 @@
+name: fuzz
+
+# MCP-005: the parsers that read agent bytes never panic and never hang. Every Sunday each
+# inspect target runs for 10 minutes against the corpus the last run left (M04e; weekly, not
+# nightly, to save Actions minutes: owner, 2026-11-04); a PR that changes the fuzz code or the
+# parsers runs each for 60 s. Later cards add their targets here.
+
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+  pull_request:
+    # Draft PRs don't run CI (AGENTS.md step 6).
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "fuzz/**"
+      - "crates/fort-warden-inspect/src/**"
+      - "crates/fort-openshell/src/otlp/**"
+      - "crates/fort-ledger/src/**"
+      - "crates/fort-warden-policy/src/**"
+      - "crates/fort-toolhost/src/relay/**"
+      - "crates/fort-notify-slack/src/**"
+      - ".github/workflows/fuzz.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  # libfuzzer needs a nightly; this is the one `ci.yml` already pins for rustdoc JSON.
+  NIGHTLY: nightly-2026-01-15
+
+jobs:
+  fuzz:
+    name: fuzz
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the nightly
+        run: rustup toolchain install "$NIGHTLY" --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: fuzz
+      - name: Install cargo-fuzz
+        run: cargo +"$NIGHTLY" install cargo-fuzz --version 0.13.2 --locked
+      - name: Fuzz time
+        id: time
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            echo "secs=60" >> "$GITHUB_OUTPUT"
+          else
+            echo "secs=600" >> "$GITHUB_OUTPUT"
+          fi
+      # GitHub evicts a cache unused for 7 days, so a weekly run that starts late may begin
+      # from an empty corpus: that loses coverage, never a failure.
+      - name: Restore the corpus
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: fuzz/corpus
+          key: fuzz-corpus-${{ github.run_id }}
+          restore-keys: fuzz-corpus-
+      # Every registered target builds first, so a target that does not compile fails here and
+      # not halfway through the run. The targets then run one after another (about 70 minutes of
+      # fuzzing on the schedule, hence the job timeout); `fuzz_inventory` (M18d) checks that each
+      # file in `fuzz_targets/` has a `[[bin]]` entry and a step here, and that the timeout covers
+      # them all.
+      - name: Build every target
+        run: cargo +"$NIGHTLY" fuzz build
+      - name: json
+        run: cargo +"$NIGHTLY" fuzz run json -- -max_total_time=${{ steps.time.outputs.secs }} -timeout=10
+      - name: parse_mcp
+        run: cargo +"$NIGHTLY" fuzz run parse_mcp -- -max_total_time=${{ steps.time.outputs.secs }} -timeout=10
+      - name: relay_headers
+        run: cargo +"$NIGHTLY" fuzz run relay_headers -- -max_total_time=${{ steps.time.outputs.secs }} -timeout=10
+      - name: slack_payload
+        run: cargo +"$NIGHTLY" fuzz run slack_payload -- -max_total_time=${{ steps.time.outputs.secs }} -timeout=10
+      - name: verify
+        run: cargo +"$NIGHTLY" fuzz run verify -- -max_total_time=${{ steps.time.outputs.secs }} -timeout=10
+      - name: yaml_parse
+        run: cargo +"$NIGHTLY" fuzz run yaml_parse -- -max_total_time=${{ steps.time.outputs.secs }} -timeout=10
+      - name: otlp
+        run: cargo +"$NIGHTLY" fuzz run otlp -- -max_total_time=${{ steps.time.outputs.secs }} -timeout=10
+      # Only scheduled and manual runs grow the shared corpus; a PR's 60 s never replaces it.
+      - name: Save the corpus
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: fuzz/corpus
+          key: fuzz-corpus-${{ github.run_id }}
+      - name: Keep the crash inputs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-artifacts
+          path: fuzz/artifacts
+          if-no-files-found: ignore

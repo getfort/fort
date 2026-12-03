@@ -1,0 +1,41 @@
+# Fake cluster for demo.sh --ci (design/14 §3.5). checkout-api rev 7 ships a bad image and
+# crash-loops; a restart keeps it failing; a rollback to rev 6 makes it Healthy.
+incident_minutes_ago: 25
+metrics:
+  healthy: {cpu_cores: 0.35, memory_bytes: 268435456, restarts: 0, error_rate: 0.002, latency_p99_ms: 120, request_rate: 42}
+  failing: {cpu_cores: 0.04, memory_bytes: 41943040, restarts: 3, error_rate: 0.37, latency_p99_ms: 2400, request_rate: 40}
+logs:
+  healthy:
+    - "GET /healthz 200 1ms"
+    - "POST /v1/checkout 200 38ms order accepted"
+  failing:
+    - "starting checkout-api"
+    - "panic: missing env PAYMENTS_URL"
+    - "goroutine 1 [running]:"
+    - "main.mustEnv({0x9c1e2a, 0xc})"
+deployments:
+  - namespace: checkout
+    name: checkout-api
+    replicas: 3
+    revisions:
+      - {revision: 5, image: "ghcr.io/example/checkout-api:1.41.0", healthy: true, created_minutes_ago: 4320}
+      - {revision: 6, image: "ghcr.io/example/checkout-api:1.41.2", healthy: true, created_minutes_ago: 1440}
+      - {revision: 7, image: "ghcr.io/example/checkout-api:1.42.0", healthy: false, created_minutes_ago: 25}
+    failing_events:
+      - "Warning BackOff pod/{pod}: Back-off restarting failed container checkout-api"
+      - "Normal Pulled pod/{pod}: Container image already present on machine"
+  - namespace: checkout
+    name: checkout-web
+    replicas: 2
+    revisions:
+      - {revision: 12, image: "ghcr.io/example/checkout-web:3.8.1", healthy: true, created_minutes_ago: 2880}
+  - namespace: payments
+    name: payments-api
+    replicas: 3
+    revisions:
+      - {revision: 31, image: "ghcr.io/example/payments-api:2.17.0", healthy: true, created_minutes_ago: 10080}
+  - namespace: kube-system
+    name: coredns
+    replicas: 2
+    revisions:
+      - {revision: 1, image: "registry.k8s.io/coredns/coredns:v1.11.3", healthy: true, created_minutes_ago: 43200}

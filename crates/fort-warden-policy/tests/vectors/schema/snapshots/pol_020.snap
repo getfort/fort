@@ -1,0 +1,70 @@
+---
+source: crates/fort-warden-policy/src/schema/schema_tests.rs
+expression: report
+---
+== a2a-seams-in-rule
+error[POL-E0701] projects/p/rulesets/r.yaml:10:5-10:12: `exposes` is not yet supported in schema_version 1 (roadmap: agent-to-agent, after v0) (POL-020)
+  10 |     exposes: []
+     |     ^^^^^^^
+error[POL-E0701] projects/p/rulesets/r.yaml:11:5-11:10: `calls` is not yet supported in schema_version 1 (roadmap: agent-to-agent, after v0) (POL-020)
+  11 |     calls: []
+     |     ^^^^^
+error[POL-E0701] projects/p/rulesets/r.yaml:12:5-12:11: `parent` is not yet supported in schema_version 1 (roadmap: agent-to-agent sub-agents, after v0) (POL-020)
+  12 |     parent: x
+     |     ^^^^^^
+== agent-resources-gpu-pids
+error[POL-E0701] projects/p/agents/a.yaml:10:3-10:6: `gpu` is not yet supported in schema_version 1 (roadmap: agent resources, later) (POL-020)
+  10 |   gpu: 1
+     |   ^^^
+error[POL-E0701] projects/p/agents/a.yaml:11:3-11:7: `pids` is not yet supported in schema_version 1 (roadmap: agent resources, later) (POL-020)
+  11 |   pids: 64
+     |   ^^^^
+== agent-top
+error[POL-E0701] projects/p/agents/a.yaml:8:1-8:8: `exposes` is not yet supported in schema_version 1 (roadmap: agent-to-agent, after v0) (POL-020)
+   8 | exposes: []
+     | ^^^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:9:1-9:6: `calls` is not yet supported in schema_version 1 (roadmap: agent-to-agent, after v0) (POL-020)
+   9 | calls: []
+     | ^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:10:1-10:5: `peer` is not yet supported in schema_version 1 (roadmap: agent-to-agent, after v0) (POL-020)
+  10 | peer: x
+     | ^^^^
+error[POL-E0701] projects/p/agents/a.yaml:11:1-11:6: `peers` is not yet supported in schema_version 1 (roadmap: agent-to-agent, after v0) (POL-020)
+  11 | peers: []
+     | ^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:12:1-12:7: `parent` is not yet supported in schema_version 1 (roadmap: agent-to-agent sub-agents, after v0) (POL-020)
+  12 | parent: x
+     | ^^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:13:1-13:11: `filesystem` is not yet supported in schema_version 1 (roadmap: filesystem and command policy, v0.x) (POL-020)
+  13 | filesystem: {}
+     | ^^^^^^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:14:1-14:8: `process` is not yet supported in schema_version 1 (roadmap: filesystem and command policy, v0.x) (POL-020)
+  14 | process: {}
+     | ^^^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:15:1-15:9: `commands` is not yet supported in schema_version 1 (roadmap: filesystem and command policy, v0.x) (POL-020)
+  15 | commands: []
+     | ^^^^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:16:1-16:5: `mask` is not yet supported in schema_version 1 (roadmap: outbound leak scanning and masking, v0.x) (POL-020)
+  16 | mask: []
+     | ^^^^
+error[POL-E0701] projects/p/agents/a.yaml:17:1-17:8: `masking` is not yet supported in schema_version 1 (roadmap: outbound leak scanning and masking, v0.x) (POL-020)
+  17 | masking: {}
+     | ^^^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:18:1-18:6: `taint` is not yet supported in schema_version 1 (roadmap: taint and provenance, v1) (POL-020)
+  18 | taint: {}
+     | ^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:19:1-19:7: `budget` is not yet supported in schema_version 1 (roadmap: limits and budgets, v0.x) (POL-020)
+  19 | budget: {}
+     | ^^^^^^
+== tool-server-credential-as
+error[POL-E0701] projects/p/tool-servers/s.yaml:12:5-12:7: `as` is not yet supported in schema_version 1 (roadmap: file credentials, design/10) (POL-020)
+  12 |     as: file
+     |     ^^
+== tool-server-egress
+error[POL-E0701] projects/p/tool-servers/s.yaml:9:1-9:7: `egress` is not yet supported in schema_version 1 (roadmap: tool-server egress, design/10) (POL-020)
+   9 | egress: []
+     | ^^^^^^
+== tool-server-tool-fingerprint
+error[POL-E0701] projects/p/tool-servers/s.yaml:9:5-9:16: `fingerprint` is not yet supported in schema_version 1 (roadmap: tool pinning and scanning, v0.x) (POL-020)
+   9 |     fingerprint: sha256:abc
+     |     ^^^^^^^^^^^

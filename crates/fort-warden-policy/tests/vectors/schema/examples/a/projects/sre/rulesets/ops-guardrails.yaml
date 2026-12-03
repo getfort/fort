@@ -1,0 +1,21 @@
+kind: Ruleset
+name: ops-guardrails
+server: ops
+applies_to: all
+rules:
+  - id: never-delete
+    tools: ["*delete*"]
+    outcome: deny
+    reason: delete_forbidden
+  - id: no-scale-to-zero
+    tools: ["scale*"]
+    when:
+      - { arg: $.replicas, lte: 0 }
+    outcome: deny
+    reason: scale_to_zero_forbidden
+  - id: no-system-namespaces
+    tools: [restart_deployment, rollback_deployment, "scale*"]
+    when:
+      - { arg: $.namespace, in: [kube-system, kube-public] }
+    outcome: deny
+    reason: system_namespace_forbidden

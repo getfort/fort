@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO local_accounts(principal_id,org_id,username,person,password_phc,pepper_id,credential_epoch,state,temporary_expires_at,created_at,created_by,credential_changed_at,credential_changed_by) VALUES(?1,?2,?3,?9,?4,?5,1,'delivery_pending',?6,?7,?8,?7,?8)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "51fa4876f690c642ddec9ceaf4cd0faed0a2efde824cf12da913c39b39a83b27"
+}

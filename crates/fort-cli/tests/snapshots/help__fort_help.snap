@@ -1,0 +1,158 @@
+---
+source: crates/fort-cli/tests/help.rs
+expression: help
+---
+Fort: run autonomous agents under your controls
+
+Usage: fort [OPTIONS] <COMMAND>
+
+Commands:
+  login      Sign in to a Fort server (OIDC device flow, or a token on stdin)
+  logout     Forget this context's credentials
+  whoami     Show who you are signed in as
+  status     Show the daemon's health, runtime and counters
+  init       Create a policy repository
+  policy     Validate, diff, compile, hash or show policy
+  explain    Explain what an agent may do (its agent card)
+  apply      Apply a policy repository
+  project    Projects
+  agent      Agents: list, watch, restart, stop and release
+  tool       Tool servers and their secrets
+  approval   Approvals: list, watch, approve and deny
+  ledger     The evidence ledger: query, verify and export
+  provider   Model providers
+  identity   Principals, service accounts, tokens and Slack links
+  role       Roles and role bindings
+  system     Daemon information and counters
+  mcp        Run the operator MCP server on stdio
+  doctor     Check the installation (and with --probe, run the escape test)
+  up         Install Fort on this host, or converge an installation
+  upgrade    Upgrade Fort and OpenShell, or roll back
+  backup     Create, verify or restore a backup
+  admin      Administrator bootstrap and break-glass recovery
+  logs       Show the daemon's (or the gateway's) logs
+  down       Stop and disable both services; keeps everything
+  uninstall  Remove Fort from this host
+
+Options:
+      --context <NAME>
+          CLI context to use (default `default`)
+
+      --server [<HOST:PORT>]
+          API address, overriding the context's (default 127.0.0.1:7443). A bare `--server` keeps the context's address; on `policy validate` it also runs the server-side checks
+
+  -o, --output <OUTPUT>
+          Output format (default: table on a terminal, json otherwise)
+
+          Possible values:
+          - table: Aligned columns
+          - json:  proto3 JSON; streams print NDJSON
+          - yaml:  YAML
+
+      --json
+          Same as `-o json`
+
+      --project <ID|NAME>
+          Project id or name (default from the context)
+
+      --timeout <DURATION>
+          Per-call timeout (default 30s)
+
+      --no-color
+          No colours
+
+  -q, --quiet
+          Print only errors
+
+      --socket
+          Use the local admin socket /run/fort/admin.sock (break-glass)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+All commands:
+  fort login
+  fort logout
+  fort whoami
+  fort status
+  fort init [DIR]
+  fort policy validate [DIR]
+  fort policy diff
+  fort policy compile [DIR]
+  fort policy hash [DIR]
+  fort policy show
+  fort explain agent <AGENT>
+  fort apply [DIR]
+  fort project list
+  fort project create <NAME>
+  fort project get <PROJECT>
+  fort agent list
+  fort agent get <AGENT>
+  fort agent watch [AGENT...]
+  fort agent restart <AGENT>
+  fort agent stop [AGENT]
+  fort agent stop --all
+  fort agent release [AGENT]
+  fort agent release --all
+  fort tool list
+  fort tool get <TOOL-SERVER>
+  fort tool secret set <PROJECT/NAME>
+  fort tool secret list <PROJECT>
+  fort tool secret rm <PROJECT/NAME>
+  fort tool logs <TOOL-SERVER>
+  fort tool restart <TOOL-SERVER>
+  fort approval list
+  fort approval get <ID>
+  fort approval watch
+  fort approval approve <ID>
+  fort approval deny <ID>
+  fort ledger query
+  fort ledger streams
+  fort ledger checkpoint <STREAM>
+  fort ledger verify [PATH]
+  fort ledger verify --online --stream <STREAM>
+  fort ledger export
+  fort ledger accept-heads
+  fort provider list
+  fort provider get <NAME>
+  fort provider add <KIND>
+  fort provider rotate <NAME>
+  fort provider delete <NAME>
+  fort identity principals
+  fort identity principal disable <PRINCIPAL>
+  fort identity principal enable <PRINCIPAL>
+  fort identity sa create <NAME>
+  fort identity sa delete <SA>
+  fort identity token issue <SERVICE-ACCOUNT>
+  fort identity token list
+  fort identity token revoke <ID>
+  fort identity slack link
+  fort identity slack unlink [PRINCIPAL]
+  fort role list
+  fort role put <FILE.yaml>
+  fort role delete <NAME>
+  fort role bind <ROLE>
+  fort role bindings
+  fort role unbind <BINDING-ID>
+  fort system info
+  fort system stats
+  fort mcp
+  fort doctor
+  fort up
+  fort upgrade
+  fort backup create
+  fort backup verify <FILE>
+  fort backup restore [FILE]
+  fort admin bootstrap
+  fort admin recover
+  fort admin local create <USERNAME>
+  fort admin local attest <PRINCIPAL_ID>
+  fort admin local reset <PRINCIPAL_ID>
+  fort admin local finalize <PRINCIPAL_ID>
+  fort admin ops-account create <NAME>
+  fort logs
+  fort down
+  fort uninstall

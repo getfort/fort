@@ -1,0 +1,8 @@
+{
+  "_evidence": "Keycloak 26.0.8, oidc-group-membership-mapper: spike/evidence/L-K1/keycloak-gap40.jsonl line 2 (groups_claim: 3). Group names are synthetic; the recording keeps only the count.",
+  "groups": [
+    "kc-group-001",
+    "kc-group-002",
+    "kc-group-003"
+  ]
+}

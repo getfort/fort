@@ -1,0 +1,367 @@
+---
+source: crates/fort-warden-policy/src/schema/schema_tests.rs
+expression: report
+---
+== ask-keys-checked-on-deny-rule
+error[POL-E0506] projects/p/rulesets/r.yaml:11:10-11:23: `ask` options are only allowed on an ask rule
+  11 |     ask: { quorum: 2 }
+     |          ^^^^^^^^^^^^^
+== ask-quorum-range
+error[POL-E0506] projects/p/rulesets/r.yaml:11:20-11:21: `quorum` must be a whole number from 1 to 5
+  11 |     ask: { quorum: 0 }
+     |                    ^
+error[POL-E0506] projects/p/rulesets/r.yaml:16:20-16:21: `quorum` must be a whole number from 1 to 5
+  16 |     ask: { quorum: 6 }
+     |                    ^
+error[POL-E0506] projects/p/rulesets/r.yaml:21:20-21:24: `quorum` must be a whole number from 1 to 5
+  21 |     ask: { quorum: "2" }
+     |                    ^^^^
+== binary-control-character
+error[POL-E0204] projects/p/agents/a.yaml:7:12-7:25: `binaries` paths must not contain control or invisible characters
+   7 | binaries: ["/bin/a\e[0m"]
+     |            ^^^^^^^^^^^^^
+== binary-glob-warns
+warning[POL-W0204] projects/p/agents/a.yaml:7:12-7:31: binary pattern is a glob: it may match more executables than intended
+   7 | binaries: ["/usr/bin/python3*"]
+     |            ^^^^^^^^^^^^^^^^^^^
+== binary-relative
+error[POL-E0204] projects/p/agents/a.yaml:7:12-7:19: invalid `binaries`: must be an absolute path with a literal first segment, no empty, . or .. segment and no \ { }
+   7 | binaries: ["bin/a"]
+     |            ^^^^^^^
+== cpus-exponent-i32-min
+error[POL-E0204] projects/p/agents/a.yaml:9:9-9:22: `cpus` has at most 3 decimals
+   9 |   cpus: 1e-2147483648
+     |         ^^^^^^^^^^^^^
+== cpus-four-decimals
+error[POL-E0204] projects/p/agents/a.yaml:9:9-9:15: `cpus` has at most 3 decimals
+   9 |   cpus: 0.1234
+     |         ^^^^^^
+== cpus-huge-float
+error[POL-E0205] projects/p/agents/a.yaml:9:9-9:13: `cpus` must be between 0.1 and 64
+   9 |   cpus: 1e20
+     |         ^^^^
+== cpus-huge-integer
+error[POL-E0205] projects/p/agents/a.yaml:9:9-9:28: `cpus` must be between 0.1 and 64
+   9 |   cpus: 9223372036854775807
+     |         ^^^^^^^^^^^^^^^^^^^
+== description-too-long
+error[POL-E0205] projects/p/project.yaml:5:14-5:1039: `description` is longer than 1024 characters
+   5 | description: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…
+     |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+== document-not-mapping
+error[POL-E0203] projects/p/agents/a.yaml:3:1-4:1: the document must be a mapping, not a list
+   3 | - kind: Agent
+     | ^^^^^^^^^^^^^
+== egress-access-and-rules
+error[POL-E0204] projects/p/agents/a.yaml:13:12-13:38: a rest egress entry takes exactly one of `access` and `rules`
+  13 |     rules: [{ method: GET, path: / }]
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+== egress-binaries-explicit-empty
+error[POL-E0202] projects/p/agents/a.yaml:9:75-9:78: `binaries` must not be empty
+   9 |   - { name: e, host: a.example.com, ports: [443], access: full, binaries: [] }
+     |                                                                           ^^^
+== egress-binaries-not-subset
+error[POL-E0208] projects/p/agents/a.yaml:9:76-9:89: egress binary `/usr/bin/curl` is not one of the agent's `binaries` (write it exactly as listed there)
+   9 |   - { name: e, host: a.example.com, ports: [443], access: full, binaries: [/usr/bin/curl] }
+     |                                                                            ^^^^^^^^^^^^^
+== egress-binaries-subset
+== egress-cidr-host-bits
+error[POL-E0204] projects/p/agents/a.yaml:9:81-9:91: invalid `allowed_ips`: host bits must be zero
+   9 |   - { name: e, host: "*.example.com", ports: [443], access: full, allowed_ips: [10.0.0.1/8] }
+     |                                                                                 ^^^^^^^^^^
+== egress-duplicate-name
+error[POL-E0208] projects/p/agents/a.yaml:10:13-10:14: duplicate egress name `e`
+  10 |   - { name: e, host: b.example.com, ports: [443], access: full }
+     |             ^
+== egress-host-uppercase
+error[POL-E0204] projects/p/agents/a.yaml:9:22-9:37: invalid `host`: must be a lowercase host name, wildcard host or IP literal of at most 253 bytes
+   9 |   - { name: e, host: API.example.com, ports: [443], access: full }
+     |                      ^^^^^^^^^^^^^^^
+== egress-ip-trailing-dot
+error[POL-E0204] projects/p/agents/a.yaml:9:22-9:28: invalid `host`: must be a lowercase host name, wildcard host or IP literal of at most 253 bytes
+   9 |   - { name: e, host: "::1.", ports: [443], access: full }
+     |                      ^^^^^^
+== egress-port-zero
+error[POL-E0205] projects/p/agents/a.yaml:9:45-9:46: `ports` must be between 1 and 65535
+   9 |   - { name: e, host: a.example.com, ports: [0], access: full }
+     |                                             ^
+== egress-protocol-mcp
+error[POL-E0604] projects/p/agents/a.yaml:12:15-12:18: egress `protocol` must be rest or tcp: MCP and other RPC traffic goes through the relay (POL-014)
+  12 |     protocol: mcp
+     |               ^^^
+== egress-rest-without-access
+error[POL-E0202] projects/p/agents/a.yaml:9:5-12:1: a rest egress entry needs `access` or `rules`
+   9 |   - name: e
+     |     ^^^^^^^
+== egress-tcp-with-access
+error[POL-E0204] projects/p/agents/a.yaml:13:13-13:17: a tcp egress entry takes no `access` or `rules`
+  13 |     access: full
+     |             ^^^^
+== egress-wildcard-late-partial
+error[POL-E0204] projects/p/agents/a.yaml:9:22-9:42: invalid `host`: a wildcard needs 3 or more labels, `*` only in the first label or as a whole middle label, `**` only as the whole first label, and a literal last label
+   9 |   - { name: e, host: "api.a*.example.com", ports: [443], access: full }
+     |                      ^^^^^^^^^^^^^^^^^^^^
+== egress-wildcard-tld
+error[POL-E0204] projects/p/agents/a.yaml:9:22-9:35: invalid `host`: a wildcard needs 3 or more labels, `*` only in the first label or as a whole middle label, `**` only as the whole first label, and a literal last label
+   9 |   - { name: e, host: "**.github.*", ports: [443], access: full }
+     |                      ^^^^^^^^^^^^^
+== egress-wildcard-two-labels
+error[POL-E0204] projects/p/agents/a.yaml:9:22-9:29: invalid `host`: a wildcard needs 3 or more labels, `*` only in the first label or as a whole middle label, `**` only as the whole first label, and a literal last label
+   9 |   - { name: e, host: "*.com", ports: [443], access: full }
+     |                      ^^^^^^^
+== env-bad-name
+error[POL-E0204] projects/p/agents/a.yaml:9:3-9:7: invalid `env`: must match ^[A-Za-z_][A-Za-z0-9_]{0,127}$
+   9 |   1BAD: x
+     |   ^^^^
+== kind-mismatch
+error[POL-E0207] projects/p/agents/a.yaml:3:7-3:17: `kind` must be `Agent` for a file in this directory
+   3 | kind: ToolServer
+     |       ^^^^^^^^^^
+== kind-missing
+error[POL-E0202] projects/p/agents/a.yaml:3:1-7:1: missing required field `kind`
+   3 | name: a
+     | ^^^^^^^
+== labels-and-env-keys-are-data
+== memory-out-of-range
+error[POL-E0205] projects/p/agents/a.yaml:9:14-9:16: `memory_mb` must be between 64 and 262144
+   9 |   memory_mb: 32
+     |              ^^
+== name-invalid
+error[POL-E0204] projects/p/agents/a.yaml:4:7-4:10: invalid `name`: must match ^[a-z0-9][a-z0-9-]{0,62}$
+   4 | name: A_1
+     |       ^^^
+== name-not-stem
+error[POL-E0206] projects/p/agents/a.yaml:4:7-4:8: `name` must be `a`, the name of its file or directory
+   4 | name: b
+     |       ^
+== predicate-bad-path
+error[POL-E0501] projects/p/rulesets/r.yaml:7:57-7:70: invalid JSON path: a path has at most one `[*]`
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: "$.a[*].b[*]", equals: x }] }
+     |                                                         ^^^^^^^^^^^^^
+== predicate-between-mixed-kinds
+error[POL-E0503] projects/p/rulesets/r.yaml:7:71-7:80: `between` bounds must both be integers or both decimals (write `5.0`)
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, between: [1, 5.0] }] }
+     |                                                                       ^^^^^^^^^
+== predicate-decimal-five-digits
+error[POL-E0205] projects/p/rulesets/r.yaml:7:66-7:73: a decimal has at most 4 fractional digits and magnitude at most 922337203685477.5807
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, gt: 0.12345 }] }
+     |                                                                  ^^^^^^^
+== predicate-decimal-long-exact
+== predicate-decimal-rounded-by-double
+error[POL-E0205] projects/p/rulesets/r.yaml:7:77-7:99: a decimal has at most 4 fractional digits and magnitude at most 922337203685477.5807
+   7 |   - { id: r1, tools: [t], outcome: deny, reason: no, when: [{ arg: $.x, gt: 0.99999999999999999999 }…
+     |                                                                             ^^^^^^^^^^^^^^^^^^^^^^
+== predicate-each-without-wildcard
+error[POL-E0507] projects/p/rulesets/r.yaml:7:79-7:82: `each` is only allowed on a path with `[*]`
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, equals: y, each: any }] }
+     |                                                                               ^^^
+== predicate-exponent-i32-min
+error[POL-E0205] projects/p/rulesets/r.yaml:7:66-7:79: a decimal has at most 4 fractional digits and magnitude at most 922337203685477.5807
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, gt: 1e-2147483648 }] }
+     |                                                                  ^^^^^^^^^^^^^
+== predicate-glob-not-string
+error[POL-E0503] projects/p/rulesets/r.yaml:7:68-7:69: `glob` takes a string, not an integer
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, glob: 5 }] }
+     |                                                                    ^
+== predicate-glob-too-long
+error[POL-E0502] projects/p/rulesets/r.yaml:7:68-7:584: invalid `glob`: must be at most 512 bytes without NUL (POL-015)
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, glob: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…
+     |                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+== predicate-gt-string
+error[POL-E0503] projects/p/rulesets/r.yaml:7:66-7:70: `gt` takes a number, not a string
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, gt: "5" }] }
+     |                                                                  ^^^^
+== predicate-in-mixed-kinds
+error[POL-E0503] projects/p/rulesets/r.yaml:7:66-7:75: `in` items must all be strings, all integers, all decimals or all booleans
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, in: [1, 2.5] }] }
+     |                                                                  ^^^^^^^^^
+== predicate-in-not-list
+error[POL-E0503] projects/p/rulesets/r.yaml:7:66-7:67: `in` takes a list, not a string
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, in: x }] }
+     |                                                                  ^
+== predicate-no-operator
+error[POL-E0503] projects/p/rulesets/r.yaml:7:50-7:62: a predicate has exactly one operator, found 0
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x }] }
+     |                                                  ^^^^^^^^^^^^
+== predicate-numeric-on-wildcard
+error[POL-E0507] projects/p/rulesets/r.yaml:7:57-7:65: numeric operators, `present` and `absent` are not allowed on a `[*]` path
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: "$.x[*]", gt: 1 }] }
+     |                                                         ^^^^^^^^
+== predicate-present-false
+error[POL-E0204] projects/p/rulesets/r.yaml:7:71-7:76: `present` takes `true`
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, present: false }] }
+     |                                                                       ^^^^^
+== predicate-two-operators
+error[POL-E0503] projects/p/rulesets/r.yaml:7:50-7:76: a predicate has exactly one operator, found 2
+   7 |   - { id: r1, tools: [t], outcome: allow, when: [{ arg: $.x, gt: 1, lt: 5 }] }
+     |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+== project-name-not-directory
+error[POL-E0206] projects/p/project.yaml:4:7-4:8: `name` must be `p`, the name of its file or directory
+   4 | name: q
+     |       ^
+== project-name-r12-leading-digit
+error[POL-E0204] projects/1p/project.yaml:4:7-4:9: invalid `name`: must match ^[a-z]([a-z0-9-]{0,17}[a-z0-9])?$
+   4 | name: 1p
+     |       ^^
+== project-name-r12-too-long
+error[POL-E0204] projects/abcdefghijklmnopqrst/project.yaml:4:7-4:27: invalid `name`: must match ^[a-z]([a-z0-9-]{0,17}[a-z0-9])?$
+   4 | name: abcdefghijklmnopqrst
+     |       ^^^^^^^^^^^^^^^^^^^^
+== project-name-r12-trailing-hyphen
+error[POL-E0204] projects/p-/project.yaml:4:7-4:9: invalid `name`: must match ^[a-z]([a-z0-9-]{0,17}[a-z0-9])?$
+   4 | name: p-
+     |       ^^
+== providers-duplicate
+error[POL-E0208] projects/p/agents/a.yaml:8:21-8:27: duplicate provider `openai`
+   8 | providers: [openai, openai]
+     |                     ^^^^^^
+== restart-invalid
+error[POL-E0204] projects/p/agents/a.yaml:8:10-8:19: `restart` must be one of: never, on_failure, always
+   8 | restart: sometimes
+     |          ^^^^^^^^^
+== rule-ask-expiry-format
+error[POL-E0204] projects/p/rulesets/r.yaml:7:72-7:77: `expiry` must be a whole number of s, m or h, e.g. `15m`
+   7 |   - { id: r1, tools: [t], outcome: ask, reason: review, ask: { expiry: 1h30m } }
+     |                                                                        ^^^^^
+== rule-ask-expiry-too-long
+error[POL-E0506] projects/p/rulesets/r.yaml:7:72-7:75: `expiry` must be between 1m and 24h
+   7 |   - { id: r1, tools: [t], outcome: ask, reason: review, ask: { expiry: 25h } }
+     |                                                                        ^^^
+== rule-ask-on-deny
+error[POL-E0506] projects/p/rulesets/r.yaml:7:59-7:74: `ask` options are only allowed on an ask rule
+   7 |   - { id: r1, tools: [t], outcome: deny, reason: no, ask: { expiry: 5m } }
+     |                                                           ^^^^^^^^^^^^^^^
+== rule-ask-summary-bidi
+error[POL-E0204] projects/p/rulesets/r.yaml:7:73-7:92: `summary` is one line with no control or invisible characters
+   7 |   - { id: r1, tools: [t], outcome: ask, reason: review, ask: { summary: "ok \u202Edeppots" } }
+     |                                                                         ^^^^^^^^^^^^^^^^^^^
+== rule-ask-summary-line-separator
+error[POL-E0204] projects/p/rulesets/r.yaml:7:73-7:84: `summary` is one line with no control or invisible characters
+   7 |   - { id: r1, tools: [t], outcome: ask, reason: review, ask: { summary: "a\u2028b" } }
+     |                                                                         ^^^^^^^^^^^
+== rule-id-duplicate-across-entries
+error[POL-E0208] projects/p/agents/a.yaml:12:19-12:21: duplicate rule id `r1`
+  12 |     rules: [{ id: r1, tools: [t], outcome: allow }]
+     |                   ^^
+== rule-invalid-outcome-still-checks-reason-and-ask
+error[POL-E0204] projects/p/rulesets/r.yaml:7:36-7:41: `outcome` must be one of: allow, ask, deny
+   7 |   - { id: r1, tools: [t], outcome: maybe, reason: Bad-Slug, ask: { expiry: 2d } }
+     |                                    ^^^^^
+error[POL-E0505] projects/p/rulesets/r.yaml:7:51-7:59: invalid `reason`: must match ^[a-z][a-z0-9_]{0,54}$
+   7 |   - { id: r1, tools: [t], outcome: maybe, reason: Bad-Slug, ask: { expiry: 2d } }
+     |                                                   ^^^^^^^^
+error[POL-E0204] projects/p/rulesets/r.yaml:7:76-7:78: `expiry` must be a whole number of s, m or h, e.g. `15m`
+   7 |   - { id: r1, tools: [t], outcome: maybe, reason: Bad-Slug, ask: { expiry: 2d } }
+     |                                                                            ^^
+== rule-reason-missing-on-deny
+error[POL-E0202] projects/p/rulesets/r.yaml:7:5-7:42: missing required field `reason`
+   7 |   - { id: r1, tools: [t], outcome: deny }
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+== rule-reason-on-allow
+error[POL-E0204] projects/p/rulesets/r.yaml:7:51-7:55: an allow rule has no `reason`
+   7 |   - { id: r1, tools: [t], outcome: allow, reason: fine }
+     |                                                   ^^^^
+== rule-reason-reserved-prefix
+error[POL-E0505] projects/p/rulesets/r.yaml:7:50-7:60: `reason` is reserved for Warden's own codes (a fixed gate reason or a `mcp_`, `a2a_`, `limit_` or `declined_` prefix)
+   7 |   - { id: r1, tools: [t], outcome: deny, reason: mcp_custom }
+     |                                                  ^^^^^^^^^^
+== rule-reason-reserved
+error[POL-E0505] projects/p/rulesets/r.yaml:7:50-7:66: `reason` is reserved for Warden's own codes (a fixed gate reason or a `mcp_`, `a2a_`, `limit_` or `declined_` prefix)
+   7 |   - { id: r1, tools: [t], outcome: deny, reason: no_matching_rule }
+     |                                                  ^^^^^^^^^^^^^^^^
+== rule-tool-pattern-invalid
+error[POL-E0204] projects/p/rulesets/r.yaml:7:23-7:33: invalid `tools`: must match ^[A-Za-z0-9_.*?-]{1,128}$
+   7 |   - { id: r1, tools: ["get logs"], outcome: allow }
+     |                       ^^^^^^^^^^
+== rule-tools-empty
+error[POL-E0202] projects/p/rulesets/r.yaml:7:22-7:24: `tools` must not be empty
+   7 |   - { id: r1, tools: [], outcome: allow }
+     |                      ^^
+== ruleset-rules-empty
+error[POL-E0202] projects/p/rulesets/r.yaml:6:8-6:10: `rules` must not be empty
+   6 | rules: []
+     |        ^^
+== schema-version-2
+error[POL-E0305] fort.yaml:4:17-4:18: `schema_version` must be 1
+   4 | schema_version: 2
+     |                 ^
+== schema-version-string
+error[POL-E0203] fort.yaml:4:17-4:20: `schema_version` must be an integer, not a string
+   4 | schema_version: "1"
+     |                 ^^^
+== string-not-number
+error[POL-E0203] projects/p/agents/a.yaml:9:14-9:19: `memory_mb` must be an integer, not a string
+   9 |   memory_mb: "512"
+     |              ^^^^^
+== tool-access-duplicate-server
+error[POL-E0208] projects/p/agents/a.yaml:10:13-10:14: duplicate tool_access server `s`
+  10 |   - server: s
+     |             ^
+== tool-access-method-not-allowed
+error[POL-E0204] projects/p/agents/a.yaml:10:15-10:24: `methods` may only add notifications/progress, notifications/roots/list_changed, resources/*, prompts/*, completion/complete or logging/setLevel
+  10 |     methods: [tasks/get]
+     |               ^^^^^^^^^
+== tool-server-allow-root-not-bool
+error[POL-E0203] projects/p/tool-servers/s.yaml:10:13-10:16: `allow_root` must be true or false, not a string
+  10 | allow_root: yes
+     |             ^^^
+== tool-server-as-outside-credential
+error[POL-E0201] projects/p/tool-servers/s.yaml:7:30-7:32: unknown field `as` (POL-002)
+   7 |   - { host: k8s.example.com, as: x }
+     |                              ^^
+== tool-server-backend-host-and-cidr
+error[POL-E0204] projects/p/tool-servers/s.yaml:7:36-7:46: a backend takes exactly one of `host` and `cidr`
+   7 |   - { host: k8s.example.com, cidr: 10.0.0.0/8 }
+     |                                    ^^^^^^^^^^
+== tool-server-backends-missing
+error[POL-E0202] projects/p/tool-servers/s.yaml:3:1-8:1: missing required field `backends`
+   3 | kind: ToolServer
+     | ^^^^^^^^^^^^^^^^
+== tool-server-credential-env-in-env
+error[POL-E0204] projects/p/tool-servers/s.yaml:12:32-12:42: `KUBE_TOKEN` is set by a credential and must not also be in `env`
+  12 |   - { secret: kube-token, env: KUBE_TOKEN }
+     |                                ^^^^^^^^^^
+== tool-server-duplicate-tool-and-bad-env
+error[POL-E0208] projects/p/tool-servers/s.yaml:9:11-9:12: duplicate tool `t`
+   9 |   - name: t
+     |           ^
+error[POL-E0204] projects/p/tool-servers/s.yaml:11:3-11:7: invalid `env`: must match ^[A-Za-z_][A-Za-z0-9_]{0,127}$
+  11 |   1BAD: x
+     |   ^^^^
+== tool-server-listen-path
+error[POL-E0204] projects/p/tool-servers/s.yaml:9:17-9:27: invalid `path`: must match ^/[A-Za-z0-9._~/-]{0,255}$
+   9 | listen: { path: "mcp?x=1" }
+     |                 ^^^^^^^^^^
+== tool-server-mcp-version-unknown
+error[POL-E0204] projects/p/tool-servers/s.yaml:9:19-9:31: `versions` must be one of: 2025-03-26, 2025-06-18, 2025-11-25, 2026-07-28
+   9 | mcp: { versions: ["2024-11-05"] }
+     |                   ^^^^^^^^^^^^
+== tool-server-pids-valid
+== tool-server-run-as-root-allowed
+== tool-server-run-as-root
+error[POL-E0204] projects/p/tool-servers/s.yaml:9:9-9:14: `run_as` uses root (0); set `allow_root: true` to allow it
+   9 | run_as: "0:0"
+     |         ^^^^^
+== tool-server-tools-duplicate
+error[POL-E0208] projects/p/tool-servers/s.yaml:9:11-9:12: duplicate tool `t`
+   9 |   - name: t
+     |           ^
+== tool-server-transport-and-listen
+error[POL-E0204] projects/p/tool-servers/s.yaml:9:12-9:17: `transport` must be one of: streamable-http
+   9 | transport: stdio
+     |            ^^^^^
+error[POL-E0201] projects/p/tool-servers/s.yaml:10:11-10:15: unknown field `host` (POL-002)
+  10 | listen: { host: x }
+     |           ^^^^
+== tool-server-transport
+error[POL-E0204] projects/p/tool-servers/s.yaml:9:12-9:17: `transport` must be one of: streamable-http
+   9 | transport: stdio
+     |            ^^^^^
+== unknown-key-escaped
+error[POL-E0201] fort.yaml:5:1-5:14: unknown field `a\u{1b}[31m` (POL-002)
+   5 | "a\u001b[31m": 1
+     | ^^^^^^^^^^^^^
+== unknown-key-truncated
+error[POL-E0201] fort.yaml:5:1-5:103: unknown field `kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk…` (POL-002)
+   5 | "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk…
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

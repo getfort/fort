@@ -1,0 +1,10 @@
+# A forwarding feature under any other name is refused at its source, whoever depends on
+# the crate (TLH-014).
+expect = ["TLH-014: fort-reconciler's production build enables fort-toolhost's `test-support` feature (fort-reconciler -> fort-toolhost); only [dev-dependencies] may (TLH-014)"]
+
+[crates.fort-toolhost]
+manifest = "[features]\ntest-support = []"
+[crates.fort-reconciler]
+manifest = "[dependencies]\nfort-toolhost.workspace = true\n[features]\ntesting = [\"fort-toolhost/test-support\"]"
+[crates.fort-api]
+manifest = "[dependencies]\nfort-reconciler.workspace = true"

@@ -1,0 +1,5 @@
+expect = ["ARC-005: crates/fort-api/Cargo.toml: [dependencies] `fort-core` must be `{ workspace = true }` (versions are pinned once in [workspace.dependencies])"]
+
+[crates.fort-core]
+[crates.fort-api]
+manifest = "[dependencies]\nfort-core = { path = \"../fort-core\" }"

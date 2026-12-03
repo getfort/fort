@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE principals SET display = ?1, placeholder = 0 WHERE id = ?2 AND placeholder = 1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "547512ea6fbc41cb98e1e3e8727672c69a7b0f693b68297084f3d97b21c94047"
+}

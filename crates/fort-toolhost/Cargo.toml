@@ -1,0 +1,52 @@
+[package]
+name = "fort-toolhost"
+description = "Tool-server containers, the tool secret store and the relay that forwards gate-approved calls to tool servers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# Integration tests against a real Docker daemon (Linux, `fort-tools` reachable from the host):
+# `cargo nextest run -p fort-toolhost --features docker-it`.
+[features]
+docker-it = []
+# `FileKek::from_test_bytes` for other crates' tests (TLH-014): enabled only through
+# `[dev-dependencies]`, never by a normal dependency, so no production build has it.
+test-support = []
+
+[dependencies]
+fort-core.workspace = true
+fort-config.workspace = true
+fort-store.workspace = true
+aes-gcm = { workspace = true, features = ["zeroize"] }
+async-trait.workspace = true
+axum.workspace = true
+base64.workspace = true
+bollard.workspace = true
+futures-core.workspace = true
+hmac.workspace = true
+http-body-util.workspace = true
+hyper = { workspace = true, features = ["client", "http1", "server"] }
+hyper-util = { workspace = true, features = ["client-legacy", "http1", "tokio"] }
+nix = { workspace = true, features = ["net"] }
+serde.workspace = true
+serde_json.workspace = true
+serde_jcs.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tokio-util.workspace = true
+tracing.workspace = true
+zeroize = { workspace = true, features = ["serde"] }
+
+[dev-dependencies]
+fort-testkit.workspace = true
+insta.workspace = true
+proptest.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+ulid.workspace = true

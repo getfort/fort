@@ -1,0 +1,37 @@
+kind: Agent
+name: refunds
+description: Issues merchant and customer refunds within policy limits
+image: registry.sorami-pay.example/agents/refunds@sha256:8e1f5b278e1f5b278e1f5b278e1f5b278e1f5b278e1f5b278e1f5b278e1f5b27
+command: ["/usr/local/bin/python3.12", "-m", "agent"]
+binaries: ["/usr/local/bin/python3.12"]
+resources: { cpus: 0.5, memory_mb: 512 }
+restart: on_failure
+providers: [openai]
+egress: []
+tool_access:
+  - server: payments
+    rules:
+      - id: reads
+        tools: [get_payment]
+        outcome: allow
+      - id: under-limit
+        tools: [issue_refund]
+        when:
+          - { arg: $.amount, lte: 50000 }
+        outcome: allow
+      - id: over-limit
+        tools: [issue_refund]
+        when:
+          - { arg: $.amount, gt: 50000 }
+        outcome: ask
+        reason: over_limit
+        ask:
+          expiry: 15m
+          summary: Refund more than ¥50,000
+      - id: void-ask
+        tools: [void_authorization]
+        outcome: ask
+        reason: void
+        ask:
+          expiry: 15m
+          summary: Void a card authorization

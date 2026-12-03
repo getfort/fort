@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM api_requests WHERE org_id = ?1 AND request_id = ?2 AND created_at < ?3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "068d0646ce34eeea2abd63d09e4806488706ab48be5c5357aa6e7e5c81db4458"
+}

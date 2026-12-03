@@ -1,0 +1,18 @@
+# policy-badpin: a tool server whose digest is in no registry (TLH-004), so it never starts. The
+# repository is on an allowed registry, so the failed pull is not an egress violation.
+kind: ToolServer
+name: badpin
+description: M18b tool server pinned to a missing digest
+image: ghcr.io/spawningpool/fort-e2e-badpin@sha256:e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e0
+listen: { port: 8080, path: /mcp }
+transport: streamable-http
+run_as: "10001:10001"
+env: {}
+backends: []
+resources: { cpus: 0.25, memory_mb: 128, pids: 64 }
+health: { path: /healthz }
+mcp:
+  versions: ["2025-06-18"]
+  max_body_bytes: 65536
+tools:
+  - { name: echo }

@@ -1,0 +1,426 @@
+{
+  "ir_version": 2,
+  "source_schema_version": 1,
+  "compiler_version": "fort-warden-policy@0.0.0",
+  "bundle_hash": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0",
+  "ir_hash": "5e064a08b7ae9f05c6bd65645b34587447577e4916faa531e80e8b41b68b7060",
+  "projects": {
+    "support": {
+      "name": "support",
+      "description": "",
+      "labels": {},
+      "tool_servers": {
+        "tickets": {
+          "project": "support",
+          "name": "tickets",
+          "description": "",
+          "image": {
+            "reference": "ghcr.io/acme/zendesk-mcp",
+            "digest": "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          "registry_auth": null,
+          "listen_port": 8080,
+          "listen_path": "/mcp",
+          "command": [],
+          "args": [],
+          "run_as": null,
+          "allow_root": false,
+          "env": {},
+          "credentials": [
+            {
+              "secret": "zendesk-token",
+              "env": "ZENDESK_TOKEN"
+            }
+          ],
+          "backends": [
+            {
+              "target": {
+                "host": "acme.zendesk.com"
+              },
+              "ports": [
+                443
+              ]
+            }
+          ],
+          "resources": {
+            "cpus_milli": 500,
+            "memory_mb": 256,
+            "pids": 256
+          },
+          "health": "tcp",
+          "mcp": {
+            "versions": [
+              "2025-03-26",
+              "2025-06-18",
+              "2025-11-25"
+            ],
+            "max_body_bytes": 1048576
+          },
+          "response_headers_timeout": 120,
+          "tools": {
+            "add_comment": {
+              "name": "add_comment",
+              "description": "",
+              "destructive": false
+            },
+            "close_ticket": {
+              "name": "close_ticket",
+              "description": "",
+              "destructive": true
+            },
+            "delete_ticket": {
+              "name": "delete_ticket",
+              "description": "",
+              "destructive": true
+            },
+            "get_ticket": {
+              "name": "get_ticket",
+              "description": "",
+              "destructive": false
+            },
+            "search_tickets": {
+              "name": "search_tickets",
+              "description": "",
+              "destructive": false
+            },
+            "set_priority": {
+              "name": "set_priority",
+              "description": "",
+              "destructive": false
+            }
+          },
+          "source": {
+            "file": "projects/support/tool-servers/tickets.yaml",
+            "line": 1,
+            "column": 1
+          }
+        }
+      },
+      "agents": {
+        "support-triage": {
+          "key": {
+            "project": "support",
+            "agent": "support-triage"
+          },
+          "description": "",
+          "labels": {},
+          "runtime": {
+            "agent": {
+              "project": "support",
+              "agent": "support-triage"
+            },
+            "image": {
+              "reference": "ghcr.io/acme/support-triage",
+              "digest": "4444444444444444444444444444444444444444444444444444444444444444"
+            },
+            "argv": [
+              "/usr/local/bin/python3.12",
+              "-m",
+              "triage.main"
+            ],
+            "env": {
+              "FORT_AGENT": "support/support-triage",
+              "FORT_TOOL_TICKETS_URL": "http://host.openshell.internal:7450/tools/tickets/mcp"
+            },
+            "resources": {
+              "cpus_milli": 500,
+              "memory_mb": 512
+            },
+            "restart": "on_failure",
+            "binaries": [
+              "/usr/local/bin/python3.12"
+            ],
+            "providers": [
+              "openai"
+            ],
+            "egress": [],
+            "tool_endpoints": [
+              {
+                "server": "tickets",
+                "relay_path": "/tools/tickets/mcp",
+                "mcp_versions": [
+                  "2025-03-26",
+                  "2025-06-18",
+                  "2025-11-25"
+                ],
+                "max_body_bytes": 1048576,
+                "allowed_methods": [
+                  "initialize",
+                  "notifications/cancelled",
+                  "notifications/initialized",
+                  "ping",
+                  "tools/list"
+                ],
+                "prefilter_tools": [
+                  "add_comment",
+                  "get_ticket",
+                  "search_tickets",
+                  "set_priority"
+                ],
+                "denied_tools": [
+                  "close_ticket",
+                  "delete_ticket"
+                ]
+              }
+            ]
+          },
+          "tool_access": {
+            "tickets": {
+              "server": "tickets",
+              "methods": [
+                "initialize",
+                "notifications/cancelled",
+                "notifications/initialized",
+                "ping",
+                "tools/list"
+              ],
+              "rules": [
+                {
+                  "id": "support/agents/support-triage#internal-notes",
+                  "outcome": "allow",
+                  "tools": [
+                    "add_comment"
+                  ],
+                  "tool_patterns": [
+                    "add_comment"
+                  ],
+                  "predicates": [
+                    {
+                      "index": 0,
+                      "path": {
+                        "text": "$.visibility",
+                        "segments": [
+                          {
+                            "key": "visibility"
+                          }
+                        ]
+                      },
+                      "op": {
+                        "equals": {
+                          "str": "internal"
+                        }
+                      },
+                      "each": null,
+                      "source": {
+                        "file": "support/agents/support-triage.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "path": {
+                        "text": "$.body",
+                        "segments": [
+                          {
+                            "key": "body"
+                          }
+                        ]
+                      },
+                      "op": {
+                        "not_regex": "(?is).*(password|api[_-]?key|BEGIN [A-Z ]*PRIVATE KEY).*"
+                      },
+                      "each": null,
+                      "source": {
+                        "file": "support/agents/support-triage.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "reason": null,
+                  "ask": null,
+                  "description": "",
+                  "origin": "agent",
+                  "source": {
+                    "file": "support/agents/support-triage.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "support/agents/support-triage#lifecycle-is-human",
+                  "outcome": "deny",
+                  "tools": [
+                    "close_ticket",
+                    "delete_ticket"
+                  ],
+                  "tool_patterns": [
+                    "close_ticket",
+                    "delete_ticket"
+                  ],
+                  "predicates": [],
+                  "reason": "ticket_lifecycle_is_human_only",
+                  "ask": null,
+                  "description": "",
+                  "origin": "agent",
+                  "source": {
+                    "file": "support/agents/support-triage.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "support/agents/support-triage#public-replies-ask",
+                  "outcome": "ask",
+                  "tools": [
+                    "add_comment"
+                  ],
+                  "tool_patterns": [
+                    "add_comment"
+                  ],
+                  "predicates": [
+                    {
+                      "index": 0,
+                      "path": {
+                        "text": "$.visibility",
+                        "segments": [
+                          {
+                            "key": "visibility"
+                          }
+                        ]
+                      },
+                      "op": {
+                        "equals": {
+                          "str": "public"
+                        }
+                      },
+                      "each": null,
+                      "source": {
+                        "file": "support/agents/support-triage.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "reason": "public_reply_requires_review",
+                  "ask": {
+                    "expiry": 7200,
+                    "allow_run_grant": false,
+                    "summary": null,
+                    "step_up": "any",
+                    "required_approvals": 1
+                  },
+                  "description": "",
+                  "origin": "agent",
+                  "source": {
+                    "file": "support/agents/support-triage.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "support/agents/support-triage#read",
+                  "outcome": "allow",
+                  "tools": [
+                    "get_ticket",
+                    "search_tickets"
+                  ],
+                  "tool_patterns": [
+                    "search_tickets",
+                    "get_ticket"
+                  ],
+                  "predicates": [],
+                  "reason": null,
+                  "ask": null,
+                  "description": "",
+                  "origin": "agent",
+                  "source": {
+                    "file": "support/agents/support-triage.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                },
+                {
+                  "id": "support/agents/support-triage#triage-priority",
+                  "outcome": "allow",
+                  "tools": [
+                    "set_priority"
+                  ],
+                  "tool_patterns": [
+                    "set_priority"
+                  ],
+                  "predicates": [
+                    {
+                      "index": 0,
+                      "path": {
+                        "text": "$.priority",
+                        "segments": [
+                          {
+                            "key": "priority"
+                          }
+                        ]
+                      },
+                      "op": {
+                        "in": {
+                          "kind": "str",
+                          "items": [
+                            {
+                              "str": "high"
+                            },
+                            {
+                              "str": "low"
+                            },
+                            {
+                              "str": "normal"
+                            }
+                          ]
+                        }
+                      },
+                      "each": null,
+                      "source": {
+                        "file": "support/agents/support-triage.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "path": {
+                        "text": "$.tags[*]",
+                        "segments": [
+                          {
+                            "key": "tags"
+                          },
+                          "wildcard"
+                        ]
+                      },
+                      "op": {
+                        "glob": "triage-*"
+                      },
+                      "each": "all",
+                      "source": {
+                        "file": "support/agents/support-triage.yaml",
+                        "line": 1,
+                        "column": 1
+                      }
+                    }
+                  ],
+                  "reason": null,
+                  "ask": null,
+                  "description": "",
+                  "origin": "agent",
+                  "source": {
+                    "file": "support/agents/support-triage.yaml",
+                    "line": 1,
+                    "column": 1
+                  }
+                }
+              ]
+            }
+          },
+          "source": {
+            "file": "projects/support/agents/support-triage.yaml",
+            "line": 1,
+            "column": 1
+          }
+        }
+      },
+      "source": {
+        "file": "projects/support/project.yaml",
+        "line": 1,
+        "column": 1
+      }
+    }
+  }
+}

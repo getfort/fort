@@ -1,0 +1,107 @@
+# cargo-deny: permissive dependency licences, no advisories, crates.io only
+# (engineering-standards §8, ARC-005, ARC-006).
+
+[graph]
+# Release targets (architecture §H: x86_64 and arm64 Linux) and the macOS developer
+# path (design/11 §3.12, Apple Silicon only).
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "aarch64-apple-darwin",
+]
+all-features = true
+
+[advisories]
+# Every advisory, unmaintained or yanked crate fails the check; an ignore needs a
+# reason and a tracking issue.
+yanked = "deny"
+ignore = [
+    # Marvin timing attack on RSA private-key operations; no patched `rsa` exists.
+    # `rsa` comes only from `openidconnect`, which uses it to verify IdP signatures
+    # with public keys; Fort never holds an RSA private key. Approved by the owner
+    # (SPA-186); revisit when `rsa` ships a fix.
+    { id = "RUSTSEC-2023-0071", reason = "rsa used for public-key verification only (openidconnect)" },
+    # Timing variability in crypto-bigint's constant-time arithmetic; fixed only in
+    # 0.7.6, which the elliptic-curve 0.13 line cannot use. crypto-bigint 0.5 comes
+    # only from `openidconnect` -> p256/p384 (ES256/ES384), used to verify IdP
+    # signatures with public keys; Fort holds no EC private key. Approved by the
+    # owner (2026-10-24); tracked in the Linear Fort doc "Follow-ups waiting for
+    # issue slots" until an SPA issue can be filed. Remove when openidconnect ships
+    # a release on p256/p384 0.14 (crypto-bigint >= 0.7.6 is already published), or
+    # if Cargo.lock gains any other crypto-bigint < 0.7.6.
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint via p256/p384 for public-key verification only (openidconnect)" },
+    # SQLite < 3.54 can return uninitialised page-cache memory when it opens a database
+    # with a crafted `-wal` of a different page size. The bundled SQLite is 3.51.3
+    # (libsqlite3-sys 0.37, pinned by sqlx 0.9.0, the newest sqlx); no update fixes it.
+    # Fort opens a database from outside Fort only in `fort backup verify` (also run by
+    # restore and upgrade), through `fort_store::sqlite::files::check_file`. That path
+    # cannot receive a `-wal`: the manifest never lists one, unlisted files are refused,
+    # extraction is into a root-only 0700 directory, and `check_file` itself refuses a
+    # `-wal`/`-shm` beside the file. Every other open is of fortd's own files.
+    # Added 2026-11-09 (PR #215); owner decision `FU-advisories`. Remove when sqlx
+    # ships libsqlite3-sys >= 0.39.
+    { id = "RUSTSEC-2026-0459", reason = "no fixed sqlx; the one untrusted open refuses side files (PR #215)" },
+    # chrono is declared unmaintained (a notice, not a vulnerability; all versions).
+    # Fort's own crates do not depend on chrono; it comes only through
+    # cedar-policy-core, oauth2, openidconnect, rmcp and schemars. Added 2026-11-17
+    # (SPA-601) so CI can pass; needs the owner's `Decision:`. Remove when those crates
+    # drop chrono or a maintained fork replaces it.
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained notice; transitive only, no direct use (SPA-601)" },
+]
+
+[licenses]
+# Permissive dependency licences, compatible with distributing Fort under its own licence, with
+# their notices kept (RESOLUTIONS R120, SPA-655).
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+]
+confidence-threshold = 0.93
+exceptions = [
+    # Mozilla's root certificates as data; a permissive licence with no copyleft.
+    { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+]
+
+[licenses.private]
+# Fort's own crates (all `publish = false`) are PolyForm Noncommercial 1.0.0 or, for evaluation,
+# PolyForm Free Trial 1.0.0 (a LicenseRef, not on the SPDX list); neither is a dependency licence
+# and both stay off the allow-list above. cargo-deny skips them here, so a
+# workspace crate's licence comes only from the root `Cargo.toml`; `xtask/tests/workspace_licence.rs`
+# checks that every member opts in with `license.workspace = true` and none sets its own.
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Workspace path dependencies carry no version.
+allow-wildcard-paths = true
+# The two advisory ignores above hold only for openidconnect's public-key verification, so
+# each vulnerable crate may come in only along that path: a `wrappers` list names the only
+# crates allowed to depend on it directly (build-plan M01o).
+deny = [
+    # RUSTSEC-2023-0071.
+    { crate = "rsa", wrappers = ["openidconnect"] },
+    # RUSTSEC-2026-0387 (every crypto-bigint < 0.7.6): crypto-bigint <- elliptic-curve <-
+    # ecdsa, primeorder, p256, p384 <- openidconnect. Each range covers every release line
+    # that can bring in a vulnerable crypto-bigint. A range is written `name:<req`
+    # (cargo-deny 0.20 silently ignores `name@<req`).
+    { crate = "crypto-bigint:<0.7.6", wrappers = ["elliptic-curve"] },
+    { crate = "elliptic-curve:<0.14", wrappers = ["ecdsa", "primeorder", "p256", "p384"] },
+    { crate = "ecdsa:<0.17", wrappers = ["p256", "p384"] },
+    { crate = "primeorder:<0.14", wrappers = ["p256", "p384"] },
+    { crate = "p256:<0.14", wrappers = ["openidconnect"] },
+    { crate = "p384:<0.14", wrappers = ["openidconnect"] },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

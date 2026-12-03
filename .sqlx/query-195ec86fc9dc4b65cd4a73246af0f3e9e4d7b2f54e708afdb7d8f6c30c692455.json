@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE principals SET groups_observed_at = ?1 WHERE id = ?2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "195ec86fc9dc4b65cd4a73246af0f3e9e4d7b2f54e708afdb7d8f6c30c692455"
+}

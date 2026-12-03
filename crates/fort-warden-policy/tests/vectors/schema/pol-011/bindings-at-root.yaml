@@ -1,0 +1,5 @@
+# file: fort.yaml
+# expect: E0702
+kind: Bundle
+schema_version: 1
+bindings: []

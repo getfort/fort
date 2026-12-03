@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT org_id, apply_id FROM active_bundle",
+  "describe": {
+    "columns": [
+      {
+        "name": "org_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "active_bundle",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "apply_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "active_bundle",
+            "name": "apply_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "e09f3c3e1611b49f5400ff82d697aa1f844e79974c8ce118298513603ce4d24f"
+}

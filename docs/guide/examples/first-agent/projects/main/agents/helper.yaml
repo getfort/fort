@@ -1,0 +1,32 @@
+kind: Agent
+name: helper
+description: Answers questions from the wiki and tidies it up with a person's approval
+image: registry.example.com/wiki-helper@sha256:2222222222222222222222222222222222222222222222222222222222222222
+command: ["/usr/local/bin/python3.12", "-m", "wiki_helper"]
+binaries: ["/usr/local/bin/python3.12"]
+resources: { cpus: 1.0, memory_mb: 1024 }
+restart: always
+providers: [anthropic]
+egress: []
+tool_access:
+  - server: docs-tools
+    rules:
+      - id: read
+        tools: [search_pages, read_page]
+        outcome: allow
+      - id: tidy
+        tools: [delete_page]
+        when:
+          - { arg: $.space, in: [drafts, sandbox] }
+        outcome: ask
+        reason: deleting_needs_approval
+        ask:
+          expiry: 15m
+          allow_run_grant: true
+          summary: Delete a wiki page
+      - id: protected
+        tools: [delete_page]
+        when:
+          - { arg: $.space, in: [policies, legal] }
+        outcome: deny
+        reason: protected_space

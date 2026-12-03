@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM approval_decisions WHERE approval_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "e54f3ec03baf6fc8958049c2897dc9072b6379458f9c2b09649076e706c65586"
+}

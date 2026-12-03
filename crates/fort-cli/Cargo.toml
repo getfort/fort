@@ -1,0 +1,71 @@
+[package]
+name = "fort-cli"
+description = "CLI command logic for fort (design/06 D12), so the binary stays composition-only (ARC-004)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ulid.workspace = true
+fort-core.workspace = true
+fort-config.workspace = true
+fort-proto.workspace = true
+fort-authn.workspace = true
+fort-warden-policy.workspace = true
+fort-warden-cedar.workspace = true
+fort-ledger = { workspace = true, features = ["verify-only"] }
+fort-openshell = { workspace = true, features = ["render", "profiles"] }
+fort-store.workspace = true
+fort-toolhost.workspace = true
+fort-operator-mcp.workspace = true
+base64.workspace = true
+# `fort ledger verify --key` (design/04 §2.11).
+ed25519-dalek.workspace = true
+clap.workspace = true
+miette.workspace = true
+prost.workspace = true
+prost-reflect = { workspace = true, features = ["serde"] }
+prost-types.workspace = true
+rcgen.workspace = true
+rustls.workspace = true
+# Key and certificate generation for `fort up` (M15c, design/11 §3.5).
+getrandom.workspace = true
+sha2.workspace = true
+time.workspace = true
+x509-parser.workspace = true
+zeroize.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+# The hidden API-key prompt (`fort provider add`, SPA-501): terminal echo, safe API only.
+rustix = { workspace = true, features = ["std", "termios", "event"] }
+# `fort policy compile --emit ir` writes JCS (design/01 §2.12).
+serde_jcs.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tokio-rustls.workspace = true
+toml.workspace = true
+tonic = { workspace = true, features = ["tls-aws-lc"] }
+tonic-types.workspace = true
+
+[build-dependencies]
+prost-reflect.workspace = true
+protox.workspace = true
+
+[dev-dependencies]
+# The prompt's pseudoterminal tests: `pty`, `kill_process`.
+rustix = { workspace = true, features = ["pty", "process"] }
+fort-toolhost = { workspace = true, features = ["test-support"] }
+# `explain_converters_agree` only (owner decision M16a 1a); never a normal or build edge.
+fort-api.workspace = true
+fort-testkit.workspace = true
+insta.workspace = true
+proptest.workspace = true
+tracing.workspace = true
+tracing-subscriber = { workspace = true, features = ["fmt"] }

@@ -1,0 +1,110 @@
+// proto/fort/v1/local_admin_service.proto    (behaviour: design/18 §2, M25d)
+//
+// Root-only provisioning of local human accounts. Every call is refused unless the caller is
+// uid 0 on the admin socket (`require_root`): the permission below only places the call in the
+// RBAC table, it never admits a bearer. The service is not part of the console's generated
+// client, and the console's forwarder refuses its paths.
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/options.proto";
+import "google/protobuf/timestamp.proto";
+
+service LocalAdminService {
+  // Stages a local account in `delivery_pending` and returns its temporary password once. The
+  // CLI writes it to a private file, then calls FinalizeLocalDelivery.
+  rpc StageLocalAccount(StageLocalAccountRequest) returns (StageLocalAccountResponse) {
+    option (permission) = "identities:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  // Activates the account's delivery at the epoch StageLocalAccount returned.
+  rpc FinalizeLocalDelivery(FinalizeLocalDeliveryRequest) returns (FinalizeLocalDeliveryResponse) {
+    option (permission) = "identities:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  // Read-only: the delivery state and epoch of one local account. Writes nothing, records
+  // nothing, rebuilds nothing.
+  rpc GetLocalDeliveryState(GetLocalDeliveryStateRequest) returns (GetLocalDeliveryStateResponse) {
+    option (permission) = "identities:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  // Records the person of a local account made before Fort kept one (SPA-636). Refused when the
+  // account already names a person (a person is never changed) or another local account holds
+  // it. Until then the account confirms no approval and no apply with its password.
+  rpc AttestLocalPerson(AttestLocalPersonRequest) returns (AttestLocalPersonResponse) {
+    option (permission) = "identities:manage";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+}
+
+message StageLocalAccountRequest {
+  enum Mode {
+    MODE_UNSPECIFIED = 0;
+    MODE_BOOTSTRAP = 1;  // the first administrator
+    MODE_CREATE = 2;     // a new account with its bindings
+    MODE_REISSUE = 3;    // a new temporary password for an existing account
+  }
+  Mode mode = 1;
+  string username = 2;                 // BOOTSTRAP and CREATE; refused on REISSUE
+  string principal_id = 3;             // REISSUE only
+  repeated StageBinding bindings = 4;  // CREATE only, at least one; refused otherwise
+  // The person the account is for: an email address, lowercased by the CLI (`LocalPerson`).
+  // Required on CREATE; optional on BOOTSTRAP (record it later with AttestLocalPerson); refused
+  // on REISSUE. One person holds one local account (SPA-636).
+  string person = 5;
+}
+
+message StageBinding {
+  string role = 1;
+  string scope = 2;  // "global" or "project:<id>"
+}
+
+message StageLocalAccountResponse {
+  enum Outcome {
+    OUTCOME_UNSPECIFIED = 0;
+    OUTCOME_STAGED = 1;               // a password is returned
+    OUTCOME_ADMIN_EXISTS = 2;         // BOOTSTRAP: an administrator already exists; nothing was written
+    OUTCOME_NEEDS_REISSUE = 3;        // BOOTSTRAP: an earlier install is waiting for delivery (principal_id)
+    OUTCOME_CREDENTIALS_REVOKED = 4;  // REISSUE of a disabled account: its credentials were revoked
+  }
+  Outcome outcome = 1;
+  string principal_id = 2;  // also set for NEEDS_REISSUE
+  string username = 3;
+  int64 epoch = 4;
+  google.protobuf.Timestamp expires_time = 5;
+  string temporary_password = 6;  // STAGED only; shown once; redacted in Debug
+}
+
+message FinalizeLocalDeliveryRequest {
+  string principal_id = 1;
+  int64 epoch = 2;
+}
+
+message FinalizeLocalDeliveryResponse {
+  bool already_active = 1;
+}
+
+message GetLocalDeliveryStateRequest {
+  string principal_id = 1;
+}
+
+message GetLocalDeliveryStateResponse {
+  enum State {
+    STATE_UNSPECIFIED = 0;  // never returned
+    STATE_DELIVERY_PENDING = 1;
+    STATE_SETUP_REQUIRED = 2;
+    STATE_ACTIVE = 3;
+    STATE_DISABLED = 4;
+    STATE_NOT_FOUND = 5;
+    STATE_RESET_REQUIRED = 6;
+  }
+  State state = 1;
+  int64 epoch = 2;  // 0 for NOT_FOUND
+}
+
+message AttestLocalPersonRequest {
+  string principal_id = 1;
+  string person = 2;  // as StageLocalAccountRequest.person
+}
+
+message AttestLocalPersonResponse {}

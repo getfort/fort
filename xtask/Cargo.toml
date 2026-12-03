@@ -1,0 +1,27 @@
+[package]
+name = "xtask"
+description = "Repository automation: cargo xtask check, vectors, e2e, release"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# `sqlx` and `tokio` run the migrations on empty databases for `check-schema` (ARC-012),
+# exactly as fortd's embedded migrator does; xtask is tooling, outside the §B graph.
+# `sha2` and `base64` hash the release files and read minisign keys and signatures (M20a).
+[dependencies]
+base64.workspace = true
+clap.workspace = true
+fort-e2e.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "signal"] }
+toml.workspace = true

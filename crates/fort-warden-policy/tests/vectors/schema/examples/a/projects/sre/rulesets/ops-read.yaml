@@ -1,0 +1,17 @@
+kind: Ruleset
+name: ops-read
+server: ops
+rules:
+  - id: allow-reads
+    tools: [list_deployments, describe_deployment, query_metrics]
+    outcome: allow
+  - id: allow-bounded-logs
+    tools: [get_logs]
+    when:
+      - { arg: $.tail_lines, between: [1, 5000] }
+    outcome: allow
+  - id: allow-default-logs           # second rule = OR: tail_lines omitted uses the server default
+    tools: [get_logs]
+    when:
+      - { arg: $.tail_lines, absent: true }
+    outcome: allow

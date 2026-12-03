@@ -1,0 +1,8 @@
+expect = ["ARC-002: crate fort-api depends on cedar-policy (cedar-policy; only fort-warden-cedar may)"]
+
+[vendor.cedar-policy]
+[crates.fort-core]
+[crates.fort-warden-cedar]
+manifest = "[dependencies]\nfort-core.workspace = true\ncedar-policy.workspace = true"
+[crates.fort-api]
+manifest = "[dev-dependencies]\ncedar-policy.workspace = true"

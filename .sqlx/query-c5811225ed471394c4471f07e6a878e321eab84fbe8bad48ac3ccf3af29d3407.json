@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE agents SET image_digest = ?1, spec_json = ?2, spec_version = ?3,\n           intent_static_hash = ?4, intent_network_hash = ?5, bundle_hash = ?6,\n           policy_apply_id = ?7, desired = ?8, updated_at = ?9, widening_apply_id = ?11\n         WHERE id = ?10",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 11
+    },
+    "nullable": []
+  },
+  "hash": "c5811225ed471394c4471f07e6a878e321eab84fbe8bad48ac3ccf3af29d3407"
+}

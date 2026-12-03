@@ -1,0 +1,8 @@
+# Fixed DNS answers for this suite (M18a's stub; `name address`, exact names only): the provider
+# hosts the fake model server stands in for, so a sandbox's supervisor reaches the fake, never the
+# real host. Each must also be in `ctx::PROVIDER_HOSTS` (the fake's certificate names) and never on
+# an allowlist; `fixtures_tests` checks both.
+api.anthropic.com 198.19.0.10
+api.openai.com 198.19.0.10
+oauth2.googleapis.com 198.19.0.10
+us-east5-aiplatform.googleapis.com 198.19.0.10

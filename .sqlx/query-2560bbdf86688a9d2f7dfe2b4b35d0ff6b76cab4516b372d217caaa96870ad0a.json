@@ -1,0 +1,170 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, org_id, kind, agent_id, project_id, generation, target, payload_digest,\n               state, attempts, last_error, created_at, updated_at\n             FROM runtime_ops\n             WHERE state <> 'issued' AND updated_at >= ?1 AND attempts > 0\n               AND (state = 'abandoned'\n                 OR (state = 'failed' AND last_error IN ('unavailable', 'timeout', 'answer_lost'))\n                 OR (kind = 'stop_sandbox' AND state = 'failed' AND last_error NOT IN ('denied', 'not_found')))\n             ORDER BY updated_at, id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "agent_id",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "name": "project_id",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "project_id"
+          }
+        }
+      },
+      {
+        "name": "generation",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "generation"
+          }
+        }
+      },
+      {
+        "name": "target",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "target"
+          }
+        }
+      },
+      {
+        "name": "payload_digest",
+        "ordinal": 7,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "payload_digest"
+          }
+        }
+      },
+      {
+        "name": "state",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "name": "attempts",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "attempts"
+          }
+        }
+      },
+      {
+        "name": "last_error",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "last_error"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 11,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "updated_at",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2560bbdf86688a9d2f7dfe2b4b35d0ff6b76cab4516b372d217caaa96870ad0a"
+}

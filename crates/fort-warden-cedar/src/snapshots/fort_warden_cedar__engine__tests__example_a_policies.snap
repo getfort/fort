@@ -1,0 +1,80 @@
+---
+source: crates/fort-warden-cedar/src/engine_tests.rs
+expression: "a.files[\"policies.cedar\"]"
+---
+@id("sre/agents/sre-agent#change-needs-approval@sre/sre-agent")
+@fort_rule("sre/agents/sre-agent#change-needs-approval")
+@fort_outcome("ask")
+@fort_reason("change_requires_approval")
+forbid (
+  principal == Fort::Tools::Agent::"sre/sre-agent",
+  action in [Fort::Tools::Action::"call:sre/ops/restart_deployment", Fort::Tools::Action::"call:sre/ops/rollback_deployment"],
+  resource
+);
+
+@id("sre/agents/sre-agent#scale-needs-approval@sre/sre-agent")
+@fort_rule("sre/agents/sre-agent#scale-needs-approval")
+@fort_outcome("ask")
+@fort_reason("scale_requires_approval")
+forbid (
+  principal == Fort::Tools::Agent::"sre/sre-agent",
+  action in [Fort::Tools::Action::"call:sre/ops/scale_deployment"],
+  resource
+) when { (context.invalid.contains("a_replicas") || (context.args has a_replicas && (context.args.a_replicas >= 1 && context.args.a_replicas <= 20))) };
+
+@id("sre/rulesets/ops-guardrails#never-delete@sre/sre-agent")
+@fort_rule("sre/rulesets/ops-guardrails#never-delete")
+@fort_outcome("deny")
+@fort_reason("delete_forbidden")
+forbid (
+  principal == Fort::Tools::Agent::"sre/sre-agent",
+  action in [Fort::Tools::Action::"call:sre/ops/delete_deployment", Fort::Tools::Action::"call:sre/ops/delete_pod"],
+  resource
+);
+
+@id("sre/rulesets/ops-guardrails#no-scale-to-zero@sre/sre-agent")
+@fort_rule("sre/rulesets/ops-guardrails#no-scale-to-zero")
+@fort_outcome("deny")
+@fort_reason("scale_to_zero_forbidden")
+forbid (
+  principal == Fort::Tools::Agent::"sre/sre-agent",
+  action in [Fort::Tools::Action::"call:sre/ops/scale_deployment"],
+  resource
+) when { (context.invalid.contains("a_replicas") || (context.args has a_replicas && context.args.a_replicas <= 0)) };
+
+@id("sre/rulesets/ops-guardrails#no-system-namespaces@sre/sre-agent")
+@fort_rule("sre/rulesets/ops-guardrails#no-system-namespaces")
+@fort_outcome("deny")
+@fort_reason("system_namespace_forbidden")
+forbid (
+  principal == Fort::Tools::Agent::"sre/sre-agent",
+  action in [Fort::Tools::Action::"call:sre/ops/restart_deployment", Fort::Tools::Action::"call:sre/ops/rollback_deployment", Fort::Tools::Action::"call:sre/ops/scale_deployment"],
+  resource
+) when { (context.invalid.contains("a_namespace") || (context.args has a_namespace && ["kube-public", "kube-system"].contains(context.args.a_namespace))) };
+
+@id("sre/rulesets/ops-read#allow-bounded-logs@sre/sre-agent")
+@fort_rule("sre/rulesets/ops-read#allow-bounded-logs")
+@fort_outcome("allow")
+permit (
+  principal == Fort::Tools::Agent::"sre/sre-agent",
+  action in [Fort::Tools::Action::"call:sre/ops/get_logs"],
+  resource
+) when { (context.args has a_tail_lines && (context.args.a_tail_lines >= 1 && context.args.a_tail_lines <= 5000)) };
+
+@id("sre/rulesets/ops-read#allow-default-logs@sre/sre-agent")
+@fort_rule("sre/rulesets/ops-read#allow-default-logs")
+@fort_outcome("allow")
+permit (
+  principal == Fort::Tools::Agent::"sre/sre-agent",
+  action in [Fort::Tools::Action::"call:sre/ops/get_logs"],
+  resource
+) when { (!context.present.contains("a_tail_lines") && !context.invalid.contains("a_tail_lines")) };
+
+@id("sre/rulesets/ops-read#allow-reads@sre/sre-agent")
+@fort_rule("sre/rulesets/ops-read#allow-reads")
+@fort_outcome("allow")
+permit (
+  principal == Fort::Tools::Agent::"sre/sre-agent",
+  action in [Fort::Tools::Action::"call:sre/ops/describe_deployment", Fort::Tools::Action::"call:sre/ops/list_deployments", Fort::Tools::Action::"call:sre/ops/query_metrics"],
+  resource
+);

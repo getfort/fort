@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE providers SET rotated_at = ?1, rotated_by = ?2, status = 'ready',\n           recovery = NULL, updated_at = ?1 WHERE id = ?3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "39eca16733c03ed340ede25ec548a7246cd60b7a491760a25f369815bd9cc4cd"
+}

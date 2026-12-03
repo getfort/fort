@@ -1,0 +1,28 @@
+# The shared driver agent in the SRE project (M18c). `sre.rs` fills the placeholders: the name
+# (`drv`, `drv-stp`, `crash-<i>`), the driver image, its environment (`drv-stp` runs a start-up
+# script) and its egress (`DrvV2` adds one never-contacted entry, a network-only change).
+# Its `ops` access uses the example's own rulesets: `ops-read` allows reads, `ops-guardrails`
+# (applies to all) denies protected namespaces with a predicate, so Warden decides it, and the
+# `remediation` rule asks.
+kind: Agent
+name: ${NAME}
+description: M18c driver agent
+image: ${IMAGE_DRIVER}
+command: ["/usr/local/bin/python3.12", "-I", "/app/driver.py", "idle"]
+binaries: ["/usr/local/bin/python3.12"]
+env: ${ENV}
+resources: { cpus: 0.5, memory_mb: 256 }
+restart: always
+providers: []
+egress: ${EGRESS}
+tool_access:
+  - server: ops
+    rulesets: [ops-read]
+    rules:
+      - id: remediation
+        tools: [restart_deployment, rollback_deployment]
+        when:
+          - { arg: $.namespace, in: [checkout, payments, staging] }
+        outcome: ask
+        reason: change_requires_approval
+        ask: { expiry: 15m, summary: Restart a deployment }

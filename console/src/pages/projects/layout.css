@@ -1,0 +1,26 @@
+/* Shared layout of the Projects, Tools and Providers pages (card M22h): a list and a detail beside it. */
+.fort-ptp-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; }
+.fort-ptp-head h1 { margin-bottom: var(--space-4); }
+.fort-ptp-muted { color: var(--muted-fg); }
+.fort-ptp-nowrap { white-space: nowrap; }
+.fort-ptp-columns .fort-table .fort-pill { white-space: nowrap; }
+.fort-ptp-small { font-size: var(--text-sm); }
+.fort-ptp-mono { font-family: var(--mono); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.fort-ptp-eyebrow { font-family: var(--mono); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-fg); }
+.fort-ptp-columns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); gap: var(--space-5); align-items: start; }
+@media (max-width: 1100px) { .fort-ptp-columns { grid-template-columns: 1fr; } }
+.fort-ptp-stack { display: grid; gap: var(--space-5); min-width: 0; }
+.fort-ptp-toolbar { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); flex-wrap: wrap; }
+.fort-ptp-toolbar select { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--fg); padding: 6px 10px; font: inherit; }
+.fort-ptp-more { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-top: 1px solid var(--border); font-size: var(--text-sm); }
+.fort-ptp-empty { color: var(--muted-fg); margin: 0; }
+.fort-ptp-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; font-size: var(--text-sm); }
+.fort-ptp-facts dt { color: var(--muted-fg); }
+.fort-ptp-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.fort-ptp-section { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+.fort-ptp-section h3 { font-size: var(--text-md); margin: 0; }
+.fort-ptp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.fort-ptp-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-4); }
+.fort-ptp-links { display: flex; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-4); font-size: var(--text-sm); }
+.fort-ptp-links a { color: var(--brand-strong); font-weight: 600; }
+.fort-ptp-json { margin: 0; background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-family: var(--mono); font-size: var(--text-sm); white-space: pre-wrap; overflow-wrap: anywhere; }

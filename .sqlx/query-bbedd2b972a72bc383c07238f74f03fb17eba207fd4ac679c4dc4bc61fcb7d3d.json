@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE runtime_ops SET state='succeeded', last_error='', updated_at=?2,\n        stop_legacy_observation=?3 WHERE id=?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "bbedd2b972a72bc383c07238f74f03fb17eba207fd4ac679c4dc4bc61fcb7d3d"
+}

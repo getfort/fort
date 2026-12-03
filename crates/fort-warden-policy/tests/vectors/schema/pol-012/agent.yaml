@@ -1,0 +1,11 @@
+# file: projects/p/agents/a.yaml
+# expect: E0701 E0701 E0701 E0701
+kind: Agent
+name: a
+image: ghcr.io/acme/a@sha256:1111111111111111111111111111111111111111111111111111111111111111
+command: ["/bin/a"]
+binaries: ["/bin/a"]
+limits: {}
+signals: []
+models: []
+quorum: 2

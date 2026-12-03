@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO slack_links (principal_id, org_id, slack_team_id, slack_user_id, linked_at,\n           linked_by)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6)\n         ON CONFLICT (principal_id) DO UPDATE SET slack_team_id = ?3, slack_user_id = ?4,\n           linked_at = ?5, linked_by = ?6",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "c28a75939e35caf676b04ca2ade54730b6cd42cb628d41d00c9445b5a77304e7"
+}

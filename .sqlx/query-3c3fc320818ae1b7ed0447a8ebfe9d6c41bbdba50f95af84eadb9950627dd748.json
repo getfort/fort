@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO agents (id, org_id, project_id, name, image_digest, spec_json, spec_version,\n           intent_static_hash, intent_network_hash, bundle_hash, policy_apply_id,\n           widening_apply_id, desired, status, stopped, created_at, updated_at)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?13, 'present', 'pending',\n           CASE WHEN EXISTS (SELECT 1 FROM stops WHERE org_id = ?2 AND scope = 'all'\n             AND released_at IS NULL) THEN 1 ELSE 0 END, ?12, ?12)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 13
+    },
+    "nullable": []
+  },
+  "hash": "3c3fc320818ae1b7ed0447a8ebfe9d6c41bbdba50f95af84eadb9950627dd748"
+}

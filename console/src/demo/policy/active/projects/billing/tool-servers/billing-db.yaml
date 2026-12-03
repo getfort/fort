@@ -1,0 +1,13 @@
+kind: ToolServer
+name: billing-db
+description: SQL access to the billing database
+image: registry.acme.example/tools/sql-tools@sha256:8d0f2b4a6c1e39578d0f2b4a6c1e39578d0f2b4a6c1e39578d0f2b4a6c1e3957
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+credentials:
+  - { secret: billing-db-dsn, env: DATABASE_URL }
+backends:
+  - { host: billing-db.internal.acme.example, ports: [5432] }
+tools:
+  - { name: query, destructive: true }
+  - { name: describe_table }

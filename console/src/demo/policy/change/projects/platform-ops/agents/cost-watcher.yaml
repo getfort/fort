@@ -1,0 +1,16 @@
+kind: Agent
+name: cost-watcher
+description: Reports idle and over-provisioned workloads every morning
+image: registry.acme.example/agents/cost-watcher@sha256:d4f6a8c0e2b13579d4f6a8c0e2b13579d4f6a8c0e2b13579d4f6a8c0e2b13579
+command: ["/app/cost-watcher"]
+binaries: ["/app/cost-watcher"]
+resources: { cpus: 0.25, memory_mb: 256 }
+restart: on_failure
+providers: [anthropic]
+egress: []
+tool_access:
+  - server: k8s
+    rules:
+      - id: reads
+        tools: [get_nodes, get_pods]
+        outcome: allow

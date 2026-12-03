@@ -1,0 +1,93 @@
+/* The Approvals page (approvals.png, stepup.png). Layout only; colours come from the tokens. */
+.fort-apr-page__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; }
+.fort-apr-page__head h1 { margin-bottom: var(--space-4); }
+.fort-apr-columns { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+@media (max-width: 1100px) { .fort-apr-columns { grid-template-columns: 1fr; } }
+
+.fort-apr-muted { color: var(--muted-fg); }
+.fort-apr-small { font-size: var(--text-sm); }
+.fort-apr-strong { color: var(--fg); font-weight: 700; }
+.fort-apr-mono { font-family: var(--mono); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.fort-apr-ellipsis { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fort-apr-eyebrow { font-family: var(--mono); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-fg); }
+.fort-apr-label { font-weight: 600; margin-bottom: var(--space-2); }
+.fort-apr-empty { color: var(--muted-fg); padding: var(--space-6) var(--space-5); margin: 0; text-align: center; }
+.fort-apr-quote { color: var(--fg); }
+.fort-apr-list { list-style: none; margin: 0; padding: 0; }
+
+/* Queue */
+.fort-apr-queue { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
+.fort-apr-queue__head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-5) 0; }
+.fort-apr-queue__head .fort-tabs { border-bottom: 0; }
+.fort-apr-call { font-family: var(--mono); font-size: var(--text-md); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fort-apr-call__server { color: var(--muted-fg); }
+.fort-apr-call__tool { font-weight: 700; }
+.fort-apr-card { display: grid; gap: 6px; width: 100%; text-align: left; border: 0; border-left: 4px solid var(--ask); border-bottom: 1px solid var(--border); background: var(--card); padding: var(--space-3) var(--space-4); cursor: pointer; font: inherit; color: inherit; }
+.fort-apr-card:hover { background: var(--bg); }
+.fort-apr-card:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.fort-apr-card--urgent { border-left-color: var(--deny); }
+.fort-apr-card--selected { border-left-color: var(--brand); background: color-mix(in oklch, var(--brand-tint) 60%, var(--card)); }
+.fort-apr-card__row > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fort-apr-card__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 0; }
+.fort-apr-card__args { display: block; font-family: var(--mono); font-size: var(--text-sm); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fort-apr-card__foot { font-family: var(--mono); font-size: var(--text-xs); color: var(--muted-fg); }
+.fort-apr-card__foot .fort-mono { color: var(--fg); }
+.fort-apr-chip { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); color: var(--muted-fg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1px 6px; white-space: nowrap; background: var(--card); }
+.fort-apr-recent { padding: var(--space-3) var(--space-4) var(--space-2); }
+.fort-apr-decided { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-3); padding: var(--space-2) 0; font-size: var(--text-sm); border-bottom: 1px solid var(--border); }
+li:last-child > .fort-apr-decided { border-bottom: 0; }
+.fort-apr-decided { width: 100%; text-align: left; border-left: 0; border-right: 0; border-top: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
+.fort-apr-decided:hover, .fort-apr-decided--selected { background: var(--bg); }
+.fort-apr-decided:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+[aria-label="Decided"] .fort-apr-list { padding: 0 var(--space-4); }
+.fort-apr-decided__main { display: grid; gap: 2px; min-width: 0; }
+.fort-apr-decided__main > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fort-apr-decided__side { display: grid; justify-items: end; gap: 2px; font-size: var(--text-xs); }
+
+/* Detail */
+.fort-apr-detail { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: var(--space-5) var(--space-5) 0; display: grid; gap: var(--space-3); }
+.fort-apr-detail--empty { padding: var(--space-5); }
+.fort-apr-detail__head { display: flex; justify-content: space-between; gap: var(--space-5); }
+.fort-apr-detail__titles { display: grid; gap: var(--space-1); min-width: 0; }
+.fort-apr-detail__title { font-family: var(--mono); font-size: var(--text-xl); font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.fort-apr-detail__clock { display: grid; justify-items: end; gap: var(--space-1); text-align: right; flex: none; }
+.fort-apr-args { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.fort-apr-args > p { margin: 0; padding: var(--space-2) var(--space-4); }
+.fort-apr-facts { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+.fort-apr-fact { padding: var(--space-3) var(--space-4); display: grid; gap: var(--space-1); min-width: 0; }
+.fort-apr-fact__value { min-width: 0; }
+.fort-apr-fact__value .fort-apr-mono { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+.fort-apr-fact + .fort-apr-fact { border-left: 1px solid var(--border); }
+.fort-apr-history__row { display: flex; gap: var(--space-2); font-size: var(--text-sm); padding: var(--space-1) 0; flex-wrap: wrap; }
+.fort-apr-outcome { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) 0 var(--space-5); border-top: 1px solid var(--border); }
+.fort-apr-decide { display: grid; gap: var(--space-3); }
+.fort-apr-choices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.fort-apr-decide__foot { display: flex; align-items: center; gap: var(--space-3); margin: 0 calc(-1 * var(--space-5)); padding: var(--space-4) var(--space-5); border-top: 1px solid var(--border); background: var(--bg); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.fort-apr-lock { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius); background: var(--brand-tint); color: var(--brand); flex: none; }
+.fort-apr-decide__why { display: grid; gap: 2px; font-size: var(--text-sm); flex: 1; }
+.fort-apr-decide__buttons { display: flex; gap: var(--space-3); }
+
+/* Step-up dialog */
+.fort-apr-stepup__lead { margin: 0 0 var(--space-4); line-height: 1.5; }
+.fort-apr-stepup__call { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: var(--space-3); }
+.fort-apr-stepup__args { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-4); font-family: var(--mono); font-size: var(--text-sm); }
+.fort-apr-stepup__binding { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); padding: var(--space-3) var(--space-4); display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
+.fort-apr-stepup__code { display: flex; gap: var(--space-5); align-items: center; padding: var(--space-3) var(--space-4); border: 1px dashed var(--border); border-radius: var(--radius); margin-bottom: var(--space-3); }
+.fort-apr-stepup__user-code { font-family: var(--mono); font-size: 26px; font-weight: 700; letter-spacing: 0.12em; }
+.fort-apr-stepup__how { display: grid; gap: var(--space-1); font-size: var(--text-sm); min-width: 0; }
+.fort-apr-stepup__wait { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--allow-tint); border: 1px solid color-mix(in oklch, var(--allow) 30%, transparent); margin-bottom: var(--space-3); }
+.fort-apr-stepup__wait-text { display: grid; gap: 2px; flex: 1; font-size: var(--text-sm); }
+.fort-apr-stepup__left { font-size: var(--text-sm); color: var(--muted-fg); white-space: nowrap; }
+.fort-apr-stepup__result { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--bg-deep); line-height: 1.5; }
+.fort-apr-stepup__result > div { display: grid; gap: var(--space-1); justify-items: start; }
+.fort-apr-stepup__result--ok { background: var(--allow-tint); color: var(--allow-text); }
+.fort-apr-stepup__result--bad { background: var(--deny-tint); color: var(--deny-text); }
+
+/* Two-person progress (M22k) */
+.fort-apr-chips { display: inline-flex; gap: var(--space-1); align-items: center; }
+.fort-apr-progress__head { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; padding: var(--space-1) 0; }
+.fort-apr-steps { display: inline-flex; gap: 3px; }
+.fort-apr-step { width: 18px; height: 6px; border-radius: 3px; background: var(--border); }
+.fort-apr-step--on { background: var(--allow); }
+.fort-apr-void { text-decoration: line-through; color: var(--muted-fg); }
+.fort-apr-notice-line { margin: 0; font-weight: 600; }

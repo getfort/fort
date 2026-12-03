@@ -1,0 +1,5 @@
+---
+source: crates/fort-operator-mcp/src/quote_tests.rs
+expression: "format!(\"{lit} cut={cut}\")"
+---
+"say \"hi\"\u202e\n\\" cut=false

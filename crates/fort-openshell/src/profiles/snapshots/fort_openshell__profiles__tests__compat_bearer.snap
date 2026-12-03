@@ -1,0 +1,21 @@
+---
+source: crates/fort-openshell/src/profiles/tests.rs
+expression: p.yaml
+---
+id: "arc-acme-prod"
+display_name: "OpenAI-compatible (prod)"
+description: "OpenAI-compatible endpoint vllm.internal:8000 (Fort-managed)"
+category: inference
+inference_capable: true
+annotations: { fort.io/template: "openai-compatible@1", fort.io/provider-id: "00000000010000000000000007" }
+credentials:
+  - name: api_key
+    description: "API key for vllm.internal"
+    env_vars: [OPENAI_API_KEY]
+    required: true
+    auth_style: bearer
+    header_name: "authorization"
+    stable_placeholder: true
+endpoints:
+  - { host: "vllm.internal", port: 8000, path: "/v1/**", protocol: rest, access: read-write, enforcement: enforce, allowed_ips: ["10.0.4.0/24"] }
+binaries: []

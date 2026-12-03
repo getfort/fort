@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT apply_id FROM agent_legacy_wideners WHERE agent_id = ?1 ORDER BY apply_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "apply_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_legacy_wideners",
+            "name": "apply_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "53ff0f6782862813b3c2acac30e7a51dd7673fab2493d11ab66d7646fcb7d240"
+}

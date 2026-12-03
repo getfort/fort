@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT bundle_hash FROM active_bundle WHERE org_id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "bundle_hash",
+        "ordinal": 0,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "active_bundle",
+            "name": "bundle_hash"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "bae32a08721fea203aa201dfe89fe8ffc1c645e11bbee55255fc3807a91272c1"
+}

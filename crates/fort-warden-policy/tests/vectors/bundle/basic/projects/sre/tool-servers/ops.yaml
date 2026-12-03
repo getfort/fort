@@ -1,0 +1,26 @@
+kind: ToolServer
+name: ops
+description: Kubernetes and observability operations for the prod cluster
+image: ghcr.io/spawningpool/fort-examples/ops-tools@sha256:1111111111111111111111111111111111111111111111111111111111111111
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+env:
+  OPS_ALLOWED_NAMESPACES: checkout,payments,staging
+credentials:
+  - { secret: prod-kube-token, env: KUBE_TOKEN }
+  - { secret: grafana-token, env: GRAFANA_TOKEN }
+backends:
+  - { host: k8s-api.prod.internal.acme.com, ports: [6443] }
+  - { host: grafana.internal.acme.com, ports: [443] }
+  - { host: loki.internal.acme.com, ports: [443] }
+  - { cidr: 10.20.0.0/16 }
+tools:
+  - { name: get_logs }
+  - { name: query_metrics }
+  - { name: list_deployments }
+  - { name: describe_deployment }
+  - { name: restart_deployment, destructive: true }
+  - { name: rollback_deployment, destructive: true }
+  - { name: scale_deployment, destructive: true }
+  - { name: delete_pod, destructive: true }
+  - { name: delete_deployment, destructive: true }

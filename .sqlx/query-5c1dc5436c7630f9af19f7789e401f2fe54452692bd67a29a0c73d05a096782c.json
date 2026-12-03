@@ -1,0 +1,350 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT a.id, a.org_id, a.project_id, p.name AS project_name, a.name, a.image_digest,\n               a.spec_json, a.spec_version, a.intent_static_hash, a.intent_network_hash,\n               a.bundle_hash, a.policy_apply_id, a.widening_apply_id, a.generation, a.desired, a.status,\n               a.status_reason, a.stopped, a.restart_request_json, a.last_restart_count,\n               a.stable_restart_count, a.stable_since,\n               a.failure_count, a.failure_window_start, a.next_attempt_at, a.created_at,\n               a.updated_at, a.deleted_at\n             FROM agents a JOIN projects p ON p.id = a.project_id\n             WHERE a.deleted_at IS NULL AND p.name <> ?1 ORDER BY a.id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "project_id",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "project_id"
+          }
+        }
+      },
+      {
+        "name": "project_name",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "image_digest",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "image_digest"
+          }
+        }
+      },
+      {
+        "name": "spec_json",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "spec_json"
+          }
+        }
+      },
+      {
+        "name": "spec_version",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "spec_version"
+          }
+        }
+      },
+      {
+        "name": "intent_static_hash",
+        "ordinal": 8,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "intent_static_hash"
+          }
+        }
+      },
+      {
+        "name": "intent_network_hash",
+        "ordinal": 9,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "intent_network_hash"
+          }
+        }
+      },
+      {
+        "name": "bundle_hash",
+        "ordinal": 10,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "bundle_hash"
+          }
+        }
+      },
+      {
+        "name": "policy_apply_id",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "policy_apply_id"
+          }
+        }
+      },
+      {
+        "name": "widening_apply_id",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "widening_apply_id"
+          }
+        }
+      },
+      {
+        "name": "generation",
+        "ordinal": 13,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "generation"
+          }
+        }
+      },
+      {
+        "name": "desired",
+        "ordinal": 14,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "desired"
+          }
+        }
+      },
+      {
+        "name": "status",
+        "ordinal": 15,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "name": "status_reason",
+        "ordinal": 16,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "status_reason"
+          }
+        }
+      },
+      {
+        "name": "stopped",
+        "ordinal": 17,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "stopped"
+          }
+        }
+      },
+      {
+        "name": "restart_request_json",
+        "ordinal": 18,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "restart_request_json"
+          }
+        }
+      },
+      {
+        "name": "last_restart_count",
+        "ordinal": 19,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "last_restart_count"
+          }
+        }
+      },
+      {
+        "name": "stable_restart_count",
+        "ordinal": 20,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "stable_restart_count"
+          }
+        }
+      },
+      {
+        "name": "stable_since",
+        "ordinal": 21,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "stable_since"
+          }
+        }
+      },
+      {
+        "name": "failure_count",
+        "ordinal": 22,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "failure_count"
+          }
+        }
+      },
+      {
+        "name": "failure_window_start",
+        "ordinal": 23,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "failure_window_start"
+          }
+        }
+      },
+      {
+        "name": "next_attempt_at",
+        "ordinal": 24,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "next_attempt_at"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 25,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "updated_at",
+        "ordinal": 26,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "name": "deleted_at",
+        "ordinal": 27,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "deleted_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "5c1dc5436c7630f9af19f7789e401f2fe54452692bd67a29a0c73d05a096782c"
+}

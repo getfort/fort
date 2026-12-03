@@ -1,0 +1,3 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CommandLine > snapshot 1`] = `"<div class="fort-cmd"><span class="fort-cmd__prompt" aria-hidden="true">$</span><code class="fort-cmd__text">fort tool secret set ops/TOKEN --kind opaque --from-file TOKEN.txt</code><button type="button" class="fort-cmd__copy">Copy<span class="visually-hidden"> set TOKEN</span></button></div>"`;

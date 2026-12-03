@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT person IS NULL AS \"missing!: bool\" FROM local_accounts WHERE principal_id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "missing!: bool",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ccf2243c47248d9e08c1bfa5d35a2ce3447659b65a0f17d7daf072f0c282f9a4"
+}

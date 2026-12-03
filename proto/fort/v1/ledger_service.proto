@@ -1,0 +1,103 @@
+// proto/fort/v1/ledger_service.proto       (messages and semantics: design/04 §2.9–§2.10, §3.11)
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/options.proto";
+import "google/protobuf/timestamp.proto";
+
+service LedgerService {
+  // Explicit stream_ids are each authorised by the handler (PERMISSION_DENIED, never silently
+  // filtered); without them results are limited to readable streams (design/04 §3.11).
+  rpc QueryLedger(QueryLedgerRequest) returns (QueryLedgerResponse) {
+    option (permission) = "ledger:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project_id" };
+  }
+  rpc ListStreams(ListStreamsRequest) returns (ListStreamsResponse) {
+    option (permission) = "ledger:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project_id" };
+  }
+  rpc GetCheckpoint(GetCheckpointRequest) returns (GetCheckpointResponse) {
+    option (permission) = "ledger:read";
+    option (scope) = { source: SCOPE_SOURCE_LEDGER_STREAM, field: "stream_id" };
+  }
+  rpc VerifyRange(VerifyRangeRequest) returns (VerifyRangeResponse) {
+    option (permission) = "ledger:read";
+    option (scope) = { source: SCOPE_SOURCE_LEDGER_STREAM, field: "stream_id" };
+  }
+  rpc ExportLedger(ExportLedgerRequest) returns (stream ExportLedgerResponse) {
+    option (permission) = "ledger:export";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project_id" };
+  }
+  // `fort ledger accept-heads` (SEC-007, SPA-474): an operator accepts the current ledger after a
+  // suspected rollback. Admin socket only: the handler refuses any other caller first, on top of
+  // the `system:admin` the layer requires (as `RunProbe`).
+  rpc AcceptHeads(AcceptHeadsRequest) returns (AcceptHeadsResponse) {
+    option (permission) = "system:admin";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+}
+
+// Request messages and the inner types (LedgerEntry, StreamSummary, SignedCheckpoint whose
+// checkpoint_json carries head_hash, VerifyReport, Finding) are exactly design/04 §2.9. Responses
+// are wrapped so that every RPC has a <Rpc>Response message (buf lint STANDARD, API-003).
+
+message AcceptHeadsRequest {}
+message AcceptHeadsResponse {
+  uint64 entry_seq = 1;                    // `system` seq of the ledger_heads_accepted entry
+  uint32 epoch = 2;                        // the ledger's epoch
+  uint32 streams = 3;                      // how many stream heads were saved
+}
+
+enum Order {
+  ORDER_UNSPECIFIED = 0;                   // = ASC
+  ORDER_ASC = 1;
+  ORDER_DESC = 2;
+}
+
+message QueryLedgerRequest {
+  repeated string stream_ids = 1;          // empty = every stream the caller may read
+  repeated string kinds = 2;               // EntryKind names
+  google.protobuf.Timestamp from_ts = 3;   // inclusive
+  google.protobuf.Timestamp to_ts = 4;     // exclusive
+  string agent_id = 5;                     // shorthand for stream agent:<id>
+  string project_id = 6;                   // restrict to agent/tools streams of this project
+  string approval_id = 7;
+  string reason_code = 8;
+  string call_hash = 9;                    // hex
+  uint32 ocsf_class_uid = 10;
+  string provider = 11;                    // ocsf summary.provider
+  uint64 from_seq = 12;                    // only with exactly one stream_id
+  uint32 page_size = 13;                   // default 100, max 1000
+  string page_token = 14;
+  Order order = 15;                        // ASC (default) | DESC
+  bool include_body = 16;                  // include OCSF bodies (default false: bodies replaced by body_sha256)
+}
+message LedgerEntry {
+  string stream_id = 1; uint64 seq = 2; string ts = 3; string kind = 4;
+  string entry_json = 5;                   // JCS of EntryCore (bodies elided when include_body=false, design/04 §2.9)
+  string hash = 6;
+  bool body_elided = 7;
+}
+message QueryLedgerResponse { repeated LedgerEntry entries = 1; string next_page_token = 2; }
+
+message ListStreamsRequest { string project_id = 1; uint32 page_size = 2; string page_token = 3; }
+message StreamSummary { string stream_id = 1; uint64 first_seq = 2; uint64 last_seq = 3; string head_hash = 4;
+                        string last_ts = 5; uint64 last_checkpoint_seq = 6; uint64 loss_records = 7; }
+message ListStreamsResponse { repeated StreamSummary streams = 1; string next_page_token = 2; }
+
+message GetCheckpointRequest { string stream_id = 1; uint64 seq = 2; /* 0 = latest */ }
+message SignedCheckpoint { string checkpoint_json = 1; string signature = 2; string key_id = 3; }
+message GetCheckpointResponse { SignedCheckpoint checkpoint = 1; }
+
+message VerifyRangeRequest { string stream_id = 1; uint64 from_seq = 2; uint64 to_seq = 3; /* 0 = head */ }
+message VerifyReport { bool valid = 1; repeated Finding findings = 2; uint64 entries_checked = 3; uint64 checkpoints_checked = 4; }
+message Finding { string code = 1; string severity = 2; string stream_id = 3; uint64 seq = 4; string detail = 5; }
+message VerifyRangeResponse { VerifyReport report = 1; }
+
+message ExportLedgerRequest {
+  repeated string stream_ids = 1;          // empty = all streams caller may export
+  google.protobuf.Timestamp from_ts = 2;   // rounded down to a checkpoint boundary (design/04 §3.9)
+  google.protobuf.Timestamp to_ts = 3;     // rounded up to the forced head checkpoint
+  string project_id = 4;
+}
+message ExportLedgerResponse { bytes data = 1; }   // consecutive chunks of one deterministic ustar archive (design/04 §2.10), <= 64 KiB each

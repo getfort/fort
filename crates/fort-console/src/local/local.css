@@ -1,0 +1,163 @@
+/* The local sign-in, password and confirmation pages (SPA-659). Served after the console's own
+   tokens.css and base.css in one file, so every colour, font and size below is a console token.
+   Light only, like the console (owner, 2026-11-23). Nothing here loads anything. */
+
+.fort-local {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-4);
+  background: var(--bg-deep);
+}
+
+.fort-local__card {
+  width: min(440px, 100%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6) var(--space-8) var(--space-8);
+}
+
+.fort-local__card--wide { width: min(640px, 100%); }
+
+.fort-local__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+/* The mark, as in the console (components.css). */
+.fort-mark { flex: none; }
+.fort-mark__bg { fill: var(--brand); }
+.fort-mark__tower { fill: var(--on-brand); }
+
+.fort-local__name { font-family: var(--serif); font-size: 22px; line-height: 1; }
+
+.fort-local__tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-fg);
+  margin-top: 4px;
+}
+
+.fort-local__card h1 { font-size: 28px; margin-bottom: var(--space-3); }
+
+.fort-local__card h2 { font-size: var(--text-lg); margin: var(--space-5) 0 var(--space-2); }
+
+.fort-local__card p { color: var(--muted-fg); margin: 0 0 var(--space-5); }
+
+/* A label holds its text, then its input on the next line. */
+.fort-local__card form { margin: 0; }
+
+.fort-local__card label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: var(--space-4);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.fort-local__card input {
+  width: 100%;
+  border: 1px solid color-mix(in oklch, var(--fg) 22%, transparent);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 10px 12px;
+  font-size: var(--text-lg);
+  font-weight: 400;
+}
+
+.fort-local__card input:focus {
+  outline: 2px solid color-mix(in oklch, var(--brand) 40%, transparent);
+  border-color: var(--brand);
+}
+
+.fort-local__card button {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-6);
+  padding: 10px 14px;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.fort-local__card button:hover:not(:disabled) { background: var(--brand-strong); border-color: var(--brand-strong); }
+
+.fort-local__card button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* A paragraph that is only a link reads as a button: the "Sign in" and the sign-in choices. */
+.fort-local__card p > a:only-child {
+  display: block;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--fg);
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.fort-local__card p > a:only-child:hover { background: var(--bg-deep); text-decoration: none; }
+
+/* The script's answer. Empty, it stays rendered (a hidden live region may not be announced) but
+   shows nothing; with text it is a notice. */
+.fort-local__card [data-fort-note] {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--brand-tint);
+  color: var(--brand-strong);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.fort-local__card [data-fort-note]:empty { margin: 0; padding: 0; background: none; }
+
+.fort-local__card .fort-local__note--error { background: var(--deny-tint); color: var(--deny-text); }
+
+/* The confirmation pages: the call, its arguments and the quorum. */
+.fort-local__card dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.fort-local__card dt { color: var(--muted-fg); }
+
+.fort-local__card dd { margin: 0; font-family: var(--mono); overflow-wrap: anywhere; }
+
+.fort-local__card pre {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3);
+  max-height: 320px;
+  overflow: auto;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fort-local__card ul { margin: 0 0 var(--space-5); padding-left: var(--space-5); }
+
+@media (max-width: 520px) {
+  .fort-local { place-items: start stretch; padding: var(--space-4); }
+  .fort-local__card { padding: var(--space-5) var(--space-5) var(--space-6); }
+  .fort-local__card h1 { font-size: 24px; }
+}

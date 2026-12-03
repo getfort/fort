@@ -1,0 +1,21 @@
+---
+source: crates/fort-openshell/src/profiles/tests.rs
+expression: p.yaml
+---
+id: "arc-acme-prod"
+display_name: "OpenAI-compatible (prod)"
+description: "OpenAI-compatible endpoint llm.example.com:443 (Fort-managed)"
+category: inference
+inference_capable: true
+annotations: { fort.io/template: "openai-compatible@1", fort.io/provider-id: "00000000010000000000000007" }
+credentials:
+  - name: api_key
+    description: "API key for llm.example.com"
+    env_vars: [OPENAI_API_KEY]
+    required: true
+    auth_style: header
+    header_name: "x-api-key"
+    stable_placeholder: true
+endpoints:
+  - { host: "llm.example.com", port: 443, path: "/**", protocol: rest, access: read-write, enforcement: enforce }
+binaries: []

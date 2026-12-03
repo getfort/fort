@@ -1,0 +1,122 @@
+---
+source: crates/fort-store/tests/migrations.rs
+expression: ledger
+---
+-- table ledger_meta
+CREATE TABLE ledger_meta (
+  key    TEXT NOT NULL PRIMARY KEY,
+  value  TEXT NOT NULL
+) STRICT;
+
+-- table streams
+CREATE TABLE streams (
+  stream_id            TEXT    NOT NULL PRIMARY KEY,   -- system | gateway | agent:<ulid> | tools:<ulid>
+  org_id               TEXT    NOT NULL DEFAULT 'default',
+  kind                 TEXT    NOT NULL,               -- system | gateway | agent | tools
+  entity_id            TEXT,                           -- agent or tool server ULID
+  first_seq            INTEGER NOT NULL DEFAULT 1 CHECK (first_seq >= 1),  -- > 1 after a retention purge
+  head_seq             INTEGER NOT NULL CHECK (head_seq >= 0),
+  head_hash            BLOB    NOT NULL CHECK (length(head_hash) = 32),
+  head_ts_ms           INTEGER NOT NULL,
+  last_checkpoint_seq  INTEGER NOT NULL DEFAULT 0,
+  created_ts_ms        INTEGER NOT NULL
+) STRICT;
+
+-- index streams_org_kind
+CREATE INDEX streams_org_kind ON streams (org_id, kind);
+
+-- table entries
+CREATE TABLE entries (
+  stream_id        TEXT    NOT NULL,
+  seq              INTEGER NOT NULL CHECK (seq >= 1),
+  ts_ms            INTEGER NOT NULL,
+  kind             TEXT    NOT NULL,
+  payload_version  INTEGER NOT NULL DEFAULT 1,          -- denormalised from entry_jcs
+  entry_jcs        BLOB    NOT NULL,                    -- exact canonical bytes that were hashed (LED-009)
+  prev_hash        BLOB    NOT NULL CHECK (length(prev_hash) = 32),
+  hash             BLOB    NOT NULL CHECK (length(hash) = 32),
+  source_ref       TEXT,                                -- outbox:<ulid> (LED-017) | otlp:<uid> | NULL
+  -- denormalised query columns, derived from entry_jcs at insert, never updated
+  -- (approval_id = decision.approval_ids[0] or payload.approval_id; call_hash = decision.call_hash or the first
+  --  tools/call item's call_hash; a multi-call batch is found by its first call — design/04 §2.3, R59)
+  approval_id      TEXT,
+  reason_code      TEXT,
+  call_hash        BLOB    CHECK (call_hash IS NULL OR length(call_hash) = 32),
+  ocsf_class_uid   INTEGER,
+  provider         TEXT,
+  PRIMARY KEY (stream_id, seq)
+) STRICT;
+
+-- index entries_source_ref
+CREATE UNIQUE INDEX entries_source_ref ON entries (source_ref) WHERE source_ref IS NOT NULL;
+
+-- index entries_ts
+CREATE INDEX entries_ts ON entries (ts_ms, stream_id, seq);
+
+-- index entries_stream_ts
+CREATE INDEX entries_stream_ts ON entries (stream_id, ts_ms);
+
+-- index entries_kind_ts
+CREATE INDEX entries_kind_ts ON entries (kind, ts_ms);
+
+-- index entries_reason
+CREATE INDEX entries_reason ON entries (reason_code, ts_ms) WHERE reason_code IS NOT NULL;
+
+-- index entries_approval
+CREATE INDEX entries_approval ON entries (approval_id) WHERE approval_id IS NOT NULL;
+
+-- index entries_call
+CREATE INDEX entries_call ON entries (call_hash) WHERE call_hash IS NOT NULL;
+
+-- index entries_class
+CREATE INDEX entries_class ON entries (ocsf_class_uid, ts_ms) WHERE ocsf_class_uid IS NOT NULL;
+
+-- table checkpoints
+CREATE TABLE checkpoints (
+  stream_id       TEXT    NOT NULL,
+  seq             INTEGER NOT NULL CHECK (seq >= 1),
+  head_hash       BLOB    NOT NULL CHECK (length(head_hash) = 32),
+  checkpoint_jcs  BLOB    NOT NULL,
+  signature       BLOB    NOT NULL,                    -- 64 bytes for ed25519 (CHECK below)
+  key_id          TEXT    NOT NULL,
+  ts_ms           INTEGER NOT NULL,
+  PRIMARY KEY (stream_id, seq),
+  CHECK (substr(key_id, 1, 8) <> 'ed25519:' OR length(signature) = 64)   -- a new alg needs no rebuild (R107)
+) STRICT;
+
+-- table ocsf_seen
+CREATE TABLE ocsf_seen (
+  metadata_uid  TEXT    NOT NULL PRIMARY KEY,
+  seen_ms       INTEGER NOT NULL
+) STRICT, WITHOUT ROWID;
+
+-- index ocsf_seen_ts
+CREATE INDEX ocsf_seen_ts ON ocsf_seen (seen_ms);
+
+-- table ledger_keys
+CREATE TABLE ledger_keys (
+  key_id          TEXT    NOT NULL PRIMARY KEY,   -- ed25519:<32 hex>
+  alg             TEXT    NOT NULL,               -- ed25519
+  purpose         TEXT    NOT NULL DEFAULT 'checkpoint',
+  public_key      BLOB    NOT NULL,               -- 32 bytes for ed25519 (CHECK below)
+  introduced_seq  INTEGER NOT NULL,               -- system-stream seq of key_introduced
+  retired_seq     INTEGER,                        -- system-stream seq of key_retired
+  CHECK (alg <> 'ed25519' OR length(public_key) = 32)   -- a new alg needs no rebuild (R107)
+) STRICT;
+
+-- trigger entries_immutable
+CREATE TRIGGER entries_immutable BEFORE UPDATE ON entries
+BEGIN SELECT RAISE(ABORT, 'ledger entries are immutable'); END;
+
+-- trigger entries_delete_only_in_purge
+CREATE TRIGGER entries_delete_only_in_purge BEFORE DELETE ON entries
+WHEN (SELECT value FROM ledger_meta WHERE key = 'purge_in_progress') IS NOT '1'
+BEGIN SELECT RAISE(ABORT, 'ledger entries are deleted only by retention purge'); END;
+
+-- trigger checkpoints_immutable
+CREATE TRIGGER checkpoints_immutable BEFORE UPDATE ON checkpoints
+BEGIN SELECT RAISE(ABORT, 'checkpoints are immutable'); END;
+
+-- trigger checkpoints_no_delete
+CREATE TRIGGER checkpoints_no_delete BEFORE DELETE ON checkpoints
+BEGIN SELECT RAISE(ABORT, 'checkpoints are never deleted'); END;

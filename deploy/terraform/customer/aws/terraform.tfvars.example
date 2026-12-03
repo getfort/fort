@@ -1,0 +1,48 @@
+name          = "fort"
+region        = "us-east-1"
+vpc_id        = "vpc-REPLACE"
+subnet_id     = "subnet-REPLACE" # existing public subnet with an internet gateway route
+ami_id        = "ami-REPLACE"    # exact Canonical Ubuntu 24.04 amd64 AMI in this region
+console_cidrs = ["203.0.113.4/32"] # replace with your public egress IP or reachable network
+
+bootstrap_secret_arn     = "arn:aws:secretsmanager:us-east-1:123456789012:secret:fort-bootstrap-ABCDEF"
+bootstrap_secret_version = "REPLACE_WITH_IMMUTABLE_VERSION_ID"
+# secret_kms_key_arn = "arn:aws:kms:us-east-1:123456789012:key/UUID"
+# dns_zone_id = "Z..."  # existing public Route 53 zone; otherwise add the A record yourself
+
+# Select an existing maintenance key at INITIAL launch; SSH stays closed below.
+# Adding/changing key_name later replaces the VM and prevent_destroy blocks it.
+key_name = "existing-maintenance-key"
+# Enable only the CIDR temporarily when administration is needed:
+# ssh_cidrs = ["203.0.113.4/32"]
+
+# Supply binaries from the SAME qualified Linux x86_64 build, with console assets embedded.
+# Use direct HTTPS URLs, not redirecting GitHub links, signed URLs or latest.
+fort = {
+  hostname         = "fort.company.com"
+  environment_name = "Production"
+  fort_url         = "https://builds.company.com/fort/BUILD/fort"
+  fort_sha256      = "REPLACE_WITH_64_LOWERCASE_HEX_CHARACTERS"
+  fortd_url        = "https://builds.company.com/fort/BUILD/fortd"
+  fortd_sha256     = "REPLACE_WITH_64_LOWERCASE_HEX_CHARACTERS"
+
+  oidc_issuer       = "https://idp.company.com/REALM"
+  oidc_client_id    = "fort-device"
+  oidc_groups_claim = "groups"
+  # oidc_audience = "..."  # only if your issuer's expected ID-token audience differs
+
+  # Set only if the browser uses a different client. Its secret, if required, goes
+  # in the existing bootstrap secret, never in this file. Step-up uses the device client.
+  console_oidc_client_id = "fort-web"
+  # step_up_client_id = "..."  # defaults to oidc_client_id
+
+  admin_group = "fort-admins"  # must be emitted by the issuer in oidc_groups_claim
+  # Alternatively remove admin_group and set admin_subject = "immutable OIDC sub"
+}
+
+# Or sign in without an identity provider (local mode): delete the oidc_*, console/step-up
+# client and admin_* lines above, and set:
+# auth_mode              = "local"
+# credential_reader_arns = ["arn:aws:iam::123456789012:role/fort-operators"] # who may read the first password
+# local_admin_username   = "admin"
+# Then the bootstrap secret holds only tls_certificate and tls_private_key.

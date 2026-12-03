@@ -1,0 +1,22 @@
+# The suite's test tool server. Its one credential is the per-run marker TLH-003 scans for.
+kind: ToolServer
+name: echo
+description: M18b test tool server
+image: ${IMAGE_TOOL}
+listen: { port: 8080, path: /mcp }
+transport: streamable-http
+run_as: "10001:10001"
+env: {}
+credentials:
+  - { secret: e2e-tool-token, env: E2E_TOOL_TOKEN }
+backends: []
+resources: { cpus: 0.25, memory_mb: 128, pids: 64 }
+health: { path: /healthz }
+mcp:
+  versions: ["2025-03-26", "2025-06-18", "2025-11-25"]
+  max_body_bytes: 65536
+tools:
+  - { name: echo }
+  - { name: guarded }
+  - { name: danger, destructive: true }
+  - { name: report }

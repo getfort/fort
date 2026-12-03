@@ -1,0 +1,101 @@
+{
+ "event_name": "",
+ "attributes": {
+  "ocsf.activity_id": 99,
+  "ocsf.class_uid": 4002,
+  "ocsf.metadata.uid": "f1b74aa1-f5d5-47b2-931e-414194c0f3ea",
+  "ocsf.severity_id": 1,
+  "openshell.sandbox.id": "6a9ab074-0866-4798-8e4e-01ce10a79c77"
+ },
+ "attribute_types": {
+  "ocsf.activity_id": "int",
+  "ocsf.class_uid": "int",
+  "ocsf.metadata.uid": "string",
+  "ocsf.severity_id": "int",
+  "openshell.sandbox.id": "string"
+ },
+ "body_type": "string",
+ "resource": {
+  "openshell.gateway.name": "arcology",
+  "openshell.sandbox.id": "6a9ab074-0866-4798-8e4e-01ce10a79c77",
+  "service.name": "openshell-supervisor",
+  "service.version": "0.1.5",
+  "telemetry.sdk.language": "rust",
+  "telemetry.sdk.name": "opentelemetry",
+  "telemetry.sdk.version": "0.32.1"
+ },
+ "body": {
+  "action": "Allowed",
+  "action_id": 1,
+  "activity_id": 99,
+  "activity_name": "Other",
+  "category_name": "Network Activity",
+  "category_uid": 4,
+  "class_name": "HTTP Activity",
+  "class_uid": 4002,
+  "container": {
+   "name": "d1-with",
+   "uid": "6a9ab074-0866-4798-8e4e-01ce10a79c77"
+  },
+  "device": {
+   "hostname": "lima-arcology-m0",
+   "os": {
+    "name": "Linux",
+    "type": "Linux",
+    "type_id": 200
+   },
+   "type": "Sandbox",
+   "type_id": 99
+  },
+  "disposition": "Allowed",
+  "disposition_id": 1,
+  "dst_endpoint": {
+   "domain": "host.openshell.internal",
+   "port": 7450
+  },
+  "firewall_rule": {
+   "name": "relay",
+   "type": "middleware"
+  },
+  "http_request": {
+   "http_method": "POST",
+   "url": {
+    "hostname": "host.openshell.internal",
+    "path": "/tools/ops/mcp",
+    "port": 7450,
+    "scheme": "http"
+   }
+  },
+  "is_src_dst_assignment_known": true,
+  "message": "MIDDLEWARE arcology arcology-mcp decision=Allow",
+  "metadata": {
+   "product": {
+    "name": "OpenShell Sandbox Supervisor",
+    "vendor_name": "OpenShell",
+    "version": "0.1.5"
+   },
+   "profiles": [
+    "security_control",
+    "network_proxy",
+    "container",
+    "host"
+   ],
+   "uid": "f1b74aa1-f5d5-47b2-931e-414194c0f3ea",
+   "version": "1.8.0"
+  },
+  "observation_point_id": 2,
+  "proxy_endpoint": {
+   "ip": "127.0.0.1",
+   "port": 3128
+  },
+  "severity": "Informational",
+  "severity_id": 1,
+  "time": 1792699887934,
+  "type_name": "HTTP Activity: Other",
+  "type_uid": 400299,
+  "unmapped": {
+   "failed": false,
+   "transformed": true
+  }
+ }
+}

@@ -1,0 +1,10 @@
+# file: projects/p/tool-servers/s.yaml
+# expect: 
+kind: ToolServer
+name: s
+image: ghcr.io/acme/s@sha256:1111111111111111111111111111111111111111111111111111111111111111
+backends: []
+tools:
+  - name: t
+run_as: "0:0"
+allow_root: true

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE grants SET state = 'expired' WHERE id = ?1 AND state = 'active'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "41189d8e8581ffca0e5a7a9f053ead878bed4b88daa9fc49a1b4ce1ece78f4ff"
+}

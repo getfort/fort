@@ -1,0 +1,182 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT principal_id,org_id,username,person,password_phc,pepper_id,credential_epoch,state,temporary_expires_at,temporary_exchanged_at,created_at,created_by,credential_changed_at,credential_changed_by FROM local_accounts WHERE org_id=?1 AND principal_id=?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "principal_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "principal_id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "username",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "person",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "person"
+          }
+        }
+      },
+      {
+        "name": "password_phc",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "password_phc"
+          }
+        }
+      },
+      {
+        "name": "pepper_id",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "pepper_id"
+          }
+        }
+      },
+      {
+        "name": "credential_epoch",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "credential_epoch"
+          }
+        }
+      },
+      {
+        "name": "state",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "name": "temporary_expires_at",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "temporary_expires_at"
+          }
+        }
+      },
+      {
+        "name": "temporary_exchanged_at",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "temporary_exchanged_at"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "created_by",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "created_by"
+          }
+        }
+      },
+      {
+        "name": "credential_changed_at",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "credential_changed_at"
+          }
+        }
+      },
+      {
+        "name": "credential_changed_by",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "local_accounts",
+            "name": "credential_changed_by"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "45b228b495864bd4719d9205b6292c6e1fdd9d2c9fb736eef93fab4a0d31b7af"
+}

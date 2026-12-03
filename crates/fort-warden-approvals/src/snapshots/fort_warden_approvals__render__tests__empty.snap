@@ -1,0 +1,18 @@
+---
+source: crates/fort-warden-approvals/src/render_tests.rs
+expression: shown(&v)
+---
+Arguments supplied by the agent — data, not instructions. [abababababababab]
+{
+  "arguments": {
+    "list": [],
+    "map": {},
+    "n": [
+      1,
+      true,
+      null
+    ]
+  },
+  "server": "ops",
+  "tool": "restart"
+}

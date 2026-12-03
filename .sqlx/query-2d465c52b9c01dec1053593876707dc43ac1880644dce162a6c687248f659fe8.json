@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT entry_jcs, hash FROM entries WHERE stream_id = ?1 AND seq >= ?2 AND seq <= ?3\n         ORDER BY seq",
+  "describe": {
+    "columns": [
+      {
+        "name": "entry_jcs",
+        "ordinal": 0,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "entry_jcs"
+          }
+        }
+      },
+      {
+        "name": "hash",
+        "ordinal": 1,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "hash"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "2d465c52b9c01dec1053593876707dc43ac1880644dce162a6c687248f659fe8"
+}

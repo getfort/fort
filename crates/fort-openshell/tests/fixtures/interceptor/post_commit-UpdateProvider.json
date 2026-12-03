@@ -1,0 +1,24 @@
+{
+  "method": "UpdateProvider",
+  "principal": {
+    "certificate_sha256": "e05b5125ff3ec2c702ed0b01e873494dc731a10a2c68838ba2798eea3dcdff93",
+    "kind": "operator",
+    "provider": "mtls",
+    "subject": "arcologyd"
+  },
+  "committed_response": {
+    "mutationId": "1cbfff0b-937d-4126-a2e5-450bc0e3e5aa",
+    "provider": {
+      "config": {
+        "note": "updated"
+      },
+      "metadata": {
+        "id": "eecb764e-ff13-41e8-abd4-9be56867048f",
+        "name": "anth",
+        "resourceVersion": "2",
+        "workspace": "default"
+      },
+      "type": "arc-anthropic"
+    }
+  }
+}

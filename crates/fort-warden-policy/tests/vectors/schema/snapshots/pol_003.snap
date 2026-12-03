@@ -1,0 +1,32 @@
+---
+source: crates/fort-warden-policy/src/schema/schema_tests.rs
+expression: report
+---
+== binaries-empty
+error[POL-E0202] projects/p/agents/a.yaml:7:11-7:13: `binaries` must not be empty
+   7 | binaries: []
+     |           ^^
+== binaries-missing
+error[POL-E0202] projects/p/agents/a.yaml:3:1-7:1: missing required field `binaries`
+   3 | kind: Agent
+     | ^^^^^^^^^^^
+== command-empty
+error[POL-E0202] projects/p/agents/a.yaml:6:10-6:12: `command` must not be empty
+   6 | command: []
+     |          ^^
+== command-missing
+error[POL-E0202] projects/p/agents/a.yaml:3:1-7:1: missing required field `command`
+   3 | kind: Agent
+     | ^^^^^^^^^^^
+== image-by-tag-only
+error[POL-E0204] projects/p/agents/a.yaml:5:8-5:28: invalid `image`: must end in @sha256:<64 lowercase hex>
+   5 | image: ghcr.io/acme/a:1.2.3
+     |        ^^^^^^^^^^^^^^^^^^^^
+== image-missing
+error[POL-E0202] projects/p/agents/a.yaml:3:1-7:1: missing required field `image`
+   3 | kind: Agent
+     | ^^^^^^^^^^^
+== image-unqualified-registry
+error[POL-E0204] projects/p/agents/a.yaml:5:8-5:86: invalid `image`: must be <registry-host>[:port]/<path>[:tag]@sha256:<64 lowercase hex>
+   5 | image: acme/a@sha256:1111111111111111111111111111111111111111111111111111111111111111
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

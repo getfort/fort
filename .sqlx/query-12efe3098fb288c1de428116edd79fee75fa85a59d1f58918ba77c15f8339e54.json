@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT b.id AS binding, b.group_issuer AS \"issuer!\", b.group_name AS \"name!\",\n           g.principal_id AS member\n         FROM role_bindings b\n         LEFT JOIN principal_groups g ON g.issuer = b.group_issuer AND g.group_name = b.group_name\n           AND g.observed_at > ?2\n           AND g.principal_id IN (SELECT id FROM principals WHERE disabled_at IS NULL)\n         WHERE b.org_id = ?1 AND b.role = 'admin' AND b.scope = 'global' AND b.group_issuer IS NOT NULL\n         ORDER BY b.id, g.principal_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "binding",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "role_bindings",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "issuer!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "role_bindings",
+            "name": "group_issuer"
+          }
+        }
+      },
+      {
+        "name": "name!",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "role_bindings",
+            "name": "group_name"
+          }
+        }
+      },
+      {
+        "name": "member",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principal_groups",
+            "name": "principal_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "12efe3098fb288c1de428116edd79fee75fa85a59d1f58918ba77c15f8339e54"
+}

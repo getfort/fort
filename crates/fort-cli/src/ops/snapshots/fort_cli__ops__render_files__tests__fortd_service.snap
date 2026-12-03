@@ -1,0 +1,60 @@
+---
+source: crates/fort-cli/src/ops/render_files_tests.rs
+expression: fortd_service(&cfg)
+---
+[Unit]
+Description=Fort control plane (fortd)
+Documentation=https://github.com/getfort/fort
+Requires=docker.service fort-firewall.service
+After=network-online.target docker.service fort-firewall.service
+Wants=network-online.target
+Before=openshell-gateway.service
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=fort
+Group=fort
+SupplementaryGroups=docker fort-icp
+ExecStart=/opt/fort/current/bin/fortd --config /etc/fort/fortd.toml
+WatchdogSec=30
+TimeoutStartSec=300
+TimeoutStopSec=30
+Restart=always
+RestartSec=2s
+RestartPreventExitStatus=78
+RuntimeDirectory=fort
+RuntimeDirectoryMode=0751
+StateDirectory=fort
+StateDirectoryMode=0750
+UMask=0077
+LimitNOFILE=65536
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ReadWritePaths=/var/lib/fort /run/fort
+ReadOnlyPaths=/etc/fort /etc/openshell/jwt/public.pem /etc/openshell/jwt/kid /etc/openshell/tls/ca.pem
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

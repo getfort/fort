@@ -1,0 +1,119 @@
+name: e2e
+
+# Runs every suite of the fort-e2e crate (each `[[test]]` target of tests/e2e/harness/Cargo.toml)
+# on x86_64 and arm64 GitHub-hosted runners: on pushes to main, nightly, on demand, and on
+# pull requests labelled `e2e`. Not a required check; that is the owner's ruleset change.
+# The runners are disposable (GITHUB_ACTIONS=true, RUNNER_ENVIRONMENT=github-hosted), which is
+# what lets `cargo xtask e2e` run in place (xtask/src/e2e/host.rs).
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  pull_request:
+    types: [labeled, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  suites:
+    name: suites
+    if: github.event_name != 'pull_request' || (contains(github.event.pull_request.labels.*.name, 'e2e') && !github.event.pull_request.draft)
+    runs-on: ubuntu-24.04
+    outputs:
+      suites: ${{ steps.list.outputs.suites }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The suites are the [[test]] targets; reading the manifest needs no build.
+      - id: list
+        run: |
+          suites=$(awk '/^\[\[test\]\]/{t=1; next} t && /^name *=/{gsub(/[" ]/,"",$3); print $3; t=0}' tests/e2e/harness/Cargo.toml | jq -R . | jq -sc .)
+          echo "suites=$suites" >> "$GITHUB_OUTPUT"
+
+  e2e:
+    name: e2e ${{ matrix.suite }} (${{ matrix.runner }})
+    needs: suites
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.suites.outputs.suites) }}
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    # ops builds seven synthetic releases (75–95 min on a runner) before its suite (SPA-681).
+    timeout-minutes: ${{ matrix.suite == 'ops' && 210 || 90 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          if ! command -v rustup; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
+            export PATH="$HOME/.cargo/bin:$PATH"
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+          rustup toolchain install
+      # GitHub's runner differs from a stock Ubuntu host in two ways the suites trip on (SPA-642):
+      # - At boot it writes XDG_CONFIG_HOME=/home/runner/.config into /etc/environment, and sudo's
+      #   pam_env hands that to every `sudo -u <user>` session (`-H` does not stop it), so another
+      #   user's `fort` writes to the runner's home and is refused.
+      # - /etc/hosts lacks the machine's own name, so every sudo looks it up in DNS, which the
+      #   egress check reports as names outside the allowlist.
+      - name: Make the runner a stock Ubuntu host
+        run: |
+          sudo sed -i '/^XDG_CONFIG_HOME=/d' /etc/environment
+          h=$(hostname)
+          # What the host resolves its own names with (SPA-681: the AWS-hosted runners).
+          echo "hostname: $h; hostname -f: $(hostname -f 2>/dev/null || echo '?')"
+          grep '^hosts:' /etc/nsswitch.conf || true
+          cat /etc/hosts
+          if ! awk -v h="$h" '{sub(/#.*/, ""); for (i = 2; i <= NF; i++) if ($i == h) f = 1} END {exit !f}' /etc/hosts; then
+            echo "127.0.1.1 $h" | sudo tee -a /etc/hosts
+          fi
+      # GitHub's runners start with too little free disk for the suites: ops needs 20 GiB for its
+      # loop filesystem after seven synthetic release builds, and below 1 GiB fortd's ledger
+      # rightly refuses OCSF (LED-019), as it did on x86 (SPA-681, coordinator decisions on
+      # #432). Only these four SDKs of the runner image go, which no suite uses (not Docker, not
+      # the toolchain); the step fails if it frees nothing.
+      - name: Free the runner's disk
+        run: |
+          before=$(df -B1 --output=avail / | tail -n 1 | tr -d ' ')
+          df -h /
+          removed=0
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; do
+            if [ -e "$d" ]; then
+              sudo rm -rf "$d"
+              removed=$((removed + 1))
+            fi
+          done
+          df -h /
+          after=$(df -B1 --output=avail / | tail -n 1 | tr -d ' ')
+          # An empty or garbled reading fails the step instead of skipping the comparison.
+          case "$before$after" in
+            *[!0-9]*) echo "::error::df gave no free-space reading (before '$before', after '$after')"; exit 1 ;;
+          esac
+          if [ -z "$before" ] || [ -z "$after" ] || [ "$removed" -eq 0 ] || [ "$after" -le "$before" ]; then
+            echo "::error::the disk cleanup freed nothing (removed $removed folders)"
+            exit 1
+          fi
+      # The guard and the install need root; the runner is disposable.
+      - name: cargo xtask e2e --suite ${{ matrix.suite }}
+        run: sudo -E env "PATH=$PATH" cargo xtask e2e --suite "${{ matrix.suite }}"
+      - name: Collect the artefacts
+        if: always()
+        run: sudo chown -R "$USER" target/e2e || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: e2e-${{ matrix.suite }}-${{ matrix.runner }}
+          path: target/e2e/
+          if-no-files-found: warn

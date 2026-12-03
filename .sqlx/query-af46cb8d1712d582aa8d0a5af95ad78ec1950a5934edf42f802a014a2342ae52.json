@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO ledger_checkpoint_heads (org_id, stream_id, head_seq, head_hash, updated_at)\n                 VALUES (?1, ?2, ?3, ?4, ?5)\n                 ON CONFLICT (org_id, stream_id) DO UPDATE SET\n                   head_seq = excluded.head_seq,\n                   head_hash = excluded.head_hash,\n                   updated_at = excluded.updated_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "af46cb8d1712d582aa8d0a5af95ad78ec1950a5934edf42f802a014a2342ae52"
+}

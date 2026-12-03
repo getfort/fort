@@ -1,0 +1,36 @@
+kind: Agent
+name: support-triage
+image: ghcr.io/acme/support-triage@sha256:4444444444444444444444444444444444444444444444444444444444444444
+command: ["/usr/local/bin/python3.12", "-m", "triage.main"]
+binaries: ["/usr/local/bin/python3.12"]      # real path of the interpreter, not the `python` symlink
+resources: { cpus: 0.5, memory_mb: 512 }
+providers: [openai]
+tool_access:
+  - server: tickets
+    rules:
+      - id: read
+        tools: [search_tickets, get_ticket]
+        outcome: allow
+      - id: internal-notes
+        tools: [add_comment]
+        when:
+          - { arg: $.visibility, equals: internal }
+          - { arg: $.body, not_regex: '(?is).*(password|api[_-]?key|BEGIN [A-Z ]*PRIVATE KEY).*' }
+        outcome: allow
+      - id: public-replies-ask
+        tools: [add_comment]
+        when:
+          - { arg: $.visibility, equals: public }
+        outcome: ask
+        reason: public_reply_requires_review
+        ask: { expiry: 2h }
+      - id: triage-priority
+        tools: [set_priority]
+        when:
+          - { arg: $.priority, in: [low, normal, high] }
+          - { arg: "$.tags[*]", glob: "triage-*" }     # allow rule ⇒ each: all
+        outcome: allow
+      - id: lifecycle-is-human
+        tools: [close_ticket, delete_ticket]
+        outcome: deny
+        reason: ticket_lifecycle_is_human_only

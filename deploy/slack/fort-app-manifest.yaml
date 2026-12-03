@@ -1,0 +1,44 @@
+# Slack app manifest for Fort's Warden approvals (design/03 §3.7). Socket Mode only: no request
+# URL, no webhooks, nothing inbound to the VM (design/11 §3.9). README.md in this directory says
+# how to create the app from this file and get its two tokens.
+#
+# Every scope and setting below serves a call or event in crates/fort-notify-slack, named in its
+# comment. A manifest can't make the app-level token (connections:write, for
+# apps.connections.open in web.rs): make it by hand, as README.md says.
+display_information:
+  name: Fort
+  description: Approval cards, the Stop agent button and account linking for Fort
+  background_color: "#1f2933"
+features:
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: true            # people DM the app `link <code>` (socket.rs, message.im)
+    messages_tab_read_only_enabled: false # ... so the messages tab must accept their messages
+  bot_user:
+    display_name: Fort
+    always_online: true
+  slash_commands:
+    # No url: in Socket Mode the command arrives over the socket (socket.rs, slash_commands).
+    - command: /fort
+      description: Link your Slack account to Fort
+      usage_hint: link <code>
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      # chat.postMessage (cards, link replies, the step-up echo DM), chat.update, chat.postEphemeral
+      - chat:write
+      # users.info on whoever pressed a button: refuse a bot, a deactivated account, a guest
+      # or another workspace
+      - users:read
+      - im:history  # the message.im event: `link <code>` sent to the app by DM
+      - commands    # the /fort slash command: `/fort link <code>`
+settings:
+  event_subscriptions:
+    bot_events:
+      - message.im  # `link <code>` by DM; events arrive over the socket
+  interactivity:
+    is_enabled: true  # block_actions: Approve once, Approve for this run, Deny, Stop agent
+  socket_mode_enabled: true
+  org_deploy_enabled: false
+  token_rotation_enabled: false  # fortd reads one static bot token at start-up

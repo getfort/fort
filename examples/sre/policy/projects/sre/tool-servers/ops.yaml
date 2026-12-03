@@ -1,0 +1,41 @@
+# The `ops` tool server of the SRE reference agent (design/14 §2.3, §2.5).
+# The image digest is a placeholder: the release pipeline (M20a) publishes the example images
+# and pins their digests here. Until then the policy validates and compiles, but `fort apply`
+# of the unedited example cannot pull the image.
+kind: ToolServer
+name: ops
+description: Kubernetes and observability operations (no delete or scale tools, SRE-003)
+image: ghcr.io/spawningpool/fort-examples/ops-tools@sha256:0000000000000000000000000000000000000000000000000000000000000000
+listen: { port: 8080, path: /mcp }
+transport: streamable-http
+run_as: "10001:10001"
+env:
+  OPS_BACKEND: kubernetes
+  OPS_ALLOWED_NAMESPACES: checkout,payments,staging
+  KUBE_API_URL: https://k8s-api.internal.example.com:443
+  KUBE_CA_PEM: |
+    -----BEGIN CERTIFICATE-----
+    <customer cluster CA>
+    -----END CERTIFICATE-----
+  PROM_URL: http://prometheus.monitoring.internal:9090
+  LOKI_URL: http://loki.monitoring.internal:3100
+credentials:
+  - { secret: ops-kube-token, env: KUBE_TOKEN }
+backends:                                   # POL-007 input (doc 10 §3.10)
+  - { host: k8s-api.internal.example.com, ports: [443] }
+  - { host: prometheus.monitoring.internal, ports: [9090] }
+  - { host: loki.monitoring.internal, ports: [3100] }
+  - { cidr: 10.20.0.0/16, ports: [443, 6443, 9090, 3100] }   # the cluster/monitoring network, by address too
+resources: { cpus: 0.5, memory_mb: 256, pids: 128 }
+health: { path: /healthz }
+mcp:
+  versions: ["2025-03-26", "2025-06-18", "2025-11-25"]
+  max_body_bytes: 65536
+timeouts: { response_headers_secs: 120 }
+tools:                                      # exactly six (SRE-003)
+  - { name: get_logs }
+  - { name: query_metrics }
+  - { name: list_deployments }
+  - { name: describe_deployment }
+  - { name: restart_deployment, destructive: true }
+  - { name: rollback_deployment, destructive: true }

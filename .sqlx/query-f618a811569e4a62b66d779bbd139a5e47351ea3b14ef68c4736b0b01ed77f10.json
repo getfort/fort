@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM apply_step_ups\n             WHERE state = 'completed' AND consumed_at IS NULL AND valid_until > ?1\n               AND purpose = ?2 AND bundle_hash = ?3 AND base_hash IS ?4 AND widening_digest = ?5\n             ORDER BY completed_at DESC, id DESC",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "apply_step_ups",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f618a811569e4a62b66d779bbd139a5e47351ea3b14ef68c4736b0b01ed77f10"
+}

@@ -1,0 +1,40 @@
+// proto/fort/v1/options.proto
+syntax = "proto3";
+package fort.v1;
+
+import "google/protobuf/descriptor.proto";
+
+// Where the authz layer finds the scope in which the permission is checked.
+enum ScopeSource {
+  SCOPE_SOURCE_UNSPECIFIED = 0;        // invalid: the build fails (RBAC-003)
+  SCOPE_SOURCE_NONE = 1;               // only with permission "none" or "authenticated"
+  SCOPE_SOURCE_GLOBAL = 2;             // permission must be bound at global scope
+  SCOPE_SOURCE_PROJECT = 3;            // field = project id or name
+  SCOPE_SOURCE_AGENT = 4;              // field = agent id -> agent's project
+  SCOPE_SOURCE_TOOL_SERVER = 5;        // field = tool server id -> its project
+  SCOPE_SOURCE_APPROVAL = 6;           // field = approval id -> agent -> project
+  SCOPE_SOURCE_STEP_UP_CHALLENGE = 7;  // field = challenge id -> approval -> project
+  SCOPE_SOURCE_LEDGER_STREAM = 8;      // field = stream id ("agent:<id>" | "tools:<id>" | "system")
+  SCOPE_SOURCE_LIST = 9;               // field = optional project filter; results filtered (API-004)
+  SCOPE_SOURCE_BINDING = 10;           // field = binding scope string ("global" | "project:<id>")
+  SCOPE_SOURCE_ROLE_BINDING_ID = 11;   // field = binding id -> that binding's scope
+  SCOPE_SOURCE_DEFERRED = 12;          // handler authorises per diff before any effect (ApplyBundle and the apply step-up RPCs)
+  SCOPE_SOURCE_PROJECT_OR_GLOBAL = 13; // field = optional project id or name: "" checks at global scope, else at that project
+}
+
+message ScopeRule {
+  ScopeSource source = 1;
+  // Dotted path of a string field in the request message, e.g. "agent_id",
+  // "binding.scope". Empty for NONE, GLOBAL and DEFERRED.
+  string field = 2;
+}
+
+extend google.protobuf.MethodOptions {
+  // A permission from the v0 catalogue (architecture §D), or one of the
+  // special values (RBAC-003):
+  //   "none"          no authentication; SystemService.Health and GetAuthConfig only
+  //   "authenticated" any authenticated principal
+  //   "step_up"       reserved: an RPC whose effect needs a completed step-up; no v0 RPC declares it
+  string permission = 51001;
+  ScopeRule scope = 51002;
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE runtime_ops SET state = 'succeeded', updated_at = ?2\n         WHERE id = ?1 AND state = 'issued'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "3cdc22571bb3c5b04b9f7c74fe76505147684eadf089c4dc455fff47bd808a01"
+}

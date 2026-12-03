@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM apply_step_ups WHERE id IN (SELECT id FROM apply_step_ups\n               WHERE state <> 'waiting' AND created_at < ?1\n                 AND coalesce(valid_until, expires_at) < ?1 ORDER BY created_at LIMIT ?2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "be64a587a8db1679c9abda467172580b530d375604e281804fb0c82cd600eb4e"
+}

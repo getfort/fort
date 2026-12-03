@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS n FROM principals WHERE org_id = ?1 AND oidc_iss = ?2 AND oidc_sub = ?3 AND kind = 'user'",
+  "describe": {
+    "columns": [
+      {
+        "name": "n",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "01d57385236d2a274e39fbaec2ca87da88e2c53f913febdfd23e6a28203728e1"
+}

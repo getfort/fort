@@ -1,0 +1,100 @@
+# RBAC for the real ops-tools backend (design/14 §2.3, SRE-003). One Role per allowed namespace:
+# read workloads, pods, logs and events; `patch` deployments (restart, rollback). No delete, create,
+# update, deletecollection, deployments/scale or cluster-wide rights. Add a Role and RoleBinding
+# per namespace in OPS_ALLOWED_NAMESPACES. Note: `patch` on deployments could in principle change
+# replicas or images; only the server's two fixed patches (restartedAt, rollback template) are sent.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: fort-ops
+  namespace: fort-ops
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: fort-ops
+  namespace: checkout
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["patch"]
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: fort-ops
+  namespace: checkout
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: fort-ops
+subjects:
+  - kind: ServiceAccount
+    name: fort-ops
+    namespace: fort-ops
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: fort-ops
+  namespace: payments
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["patch"]
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: fort-ops
+  namespace: payments
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: fort-ops
+subjects:
+  - kind: ServiceAccount
+    name: fort-ops
+    namespace: fort-ops
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: fort-ops
+  namespace: staging
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["patch"]
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: fort-ops
+  namespace: staging
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: fort-ops
+subjects:
+  - kind: ServiceAccount
+    name: fort-ops
+    namespace: fort-ops

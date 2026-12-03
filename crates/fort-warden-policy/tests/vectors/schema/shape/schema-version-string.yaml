@@ -1,0 +1,4 @@
+# file: fort.yaml
+# expect: E0203
+kind: Bundle
+schema_version: "1"

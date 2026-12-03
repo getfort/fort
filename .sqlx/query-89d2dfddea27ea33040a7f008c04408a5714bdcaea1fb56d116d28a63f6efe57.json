@@ -1,0 +1,42 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT\n           EXISTS (SELECT 1 FROM sandboxes WHERE sandbox_id = ?1) AS \"pkey!: bool\",\n           EXISTS (SELECT 1 FROM sandboxes WHERE agent_id = ?2 AND ended_at IS NULL)\n             AS \"one_live!: bool\",\n           EXISTS (SELECT 1 FROM sandboxes WHERE agent_id = ?2 AND generation = ?3)\n             AS \"agent_generation!: bool\",\n           EXISTS (SELECT 1 FROM sandboxes WHERE workspace = ?4 AND sandbox_name = ?5)\n             AS \"name!: bool\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "pkey!: bool",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "one_live!: bool",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "agent_generation!: bool",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "name!: bool",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "89d2dfddea27ea33040a7f008c04408a5714bdcaea1fb56d116d28a63f6efe57"
+}

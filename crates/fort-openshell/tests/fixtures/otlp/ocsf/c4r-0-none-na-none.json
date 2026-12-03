@@ -1,0 +1,70 @@
+{
+ "event_name": "",
+ "attributes": {
+  "ocsf.activity_id": 99,
+  "ocsf.class_uid": 0,
+  "ocsf.metadata.uid": "983084a6-0e12-45ab-8457-2a22030aa9bb",
+  "ocsf.severity_id": 1,
+  "openshell.sandbox.id": "6a9ab074-0866-4798-8e4e-01ce10a79c77"
+ },
+ "attribute_types": {
+  "ocsf.activity_id": "int",
+  "ocsf.class_uid": "int",
+  "ocsf.metadata.uid": "string",
+  "ocsf.severity_id": "int",
+  "openshell.sandbox.id": "string"
+ },
+ "body_type": "string",
+ "resource": {
+  "openshell.gateway.name": "arcology",
+  "openshell.sandbox.id": "6a9ab074-0866-4798-8e4e-01ce10a79c77",
+  "service.name": "openshell-supervisor",
+  "service.version": "0.1.5",
+  "telemetry.sdk.language": "rust",
+  "telemetry.sdk.name": "opentelemetry",
+  "telemetry.sdk.version": "0.32.1"
+ },
+ "body": {
+  "activity_id": 99,
+  "activity_name": "Relay open",
+  "category_name": "Uncategorized",
+  "category_uid": 0,
+  "class_name": "Base Event",
+  "class_uid": 0,
+  "container": {
+   "name": "d1-with",
+   "uid": "6a9ab074-0866-4798-8e4e-01ce10a79c77"
+  },
+  "device": {
+   "hostname": "lima-arcology-m0",
+   "os": {
+    "name": "Linux",
+    "type": "Linux",
+    "type_id": 200
+   },
+   "type": "Sandbox",
+   "type_id": 99
+  },
+  "message": "ssh relay open (channel_id=447c39bd-b57c-4b0a-b548-cbfd48478db0, target=unix:/run/openshell/ssh.sock)",
+  "metadata": {
+   "product": {
+    "name": "OpenShell Sandbox Supervisor",
+    "vendor_name": "OpenShell",
+    "version": "0.1.5"
+   },
+   "profiles": [
+    "container",
+    "host"
+   ],
+   "uid": "983084a6-0e12-45ab-8457-2a22030aa9bb",
+   "version": "1.8.0"
+  },
+  "severity": "Informational",
+  "severity_id": 1,
+  "status": "Success",
+  "status_id": 1,
+  "time": 1792699887683,
+  "type_name": "Base Event: Relay open",
+  "type_uid": 99
+ }
+}

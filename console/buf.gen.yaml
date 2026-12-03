@@ -1,0 +1,16 @@
+# Typed clients for every fort.v1 service (design/17 §2.5). Run `pnpm gen`; the output in
+# src/gen/ is committed, and `cargo xtask console check` fails when it is out of date.
+version: v2
+inputs:
+  - directory: ../proto
+    # Root-only provisioning (M25d) has no browser client: nothing in the SPA can name it, and its
+    # password field is never generated into the bundle (CON-001).
+    exclude_paths:
+      - ../proto/fort/v1/local_admin_service.proto
+plugins:
+  - local: protoc-gen-es
+    out: src/gen
+    opt:
+      - target=ts
+      - import_extension=js
+clean: true

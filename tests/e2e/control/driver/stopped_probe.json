@@ -1,0 +1,2 @@
+{ "version": 1, "run_id": "${run_id}", "server": "ops",
+  "steps": [ { "label": "probe", "call": "list_deployments", "args": { "namespace": "checkout" }, "repeat": 600, "interval_ms": 100 } ] }

@@ -1,0 +1,24 @@
+kind: Agent
+name: merchant-kyc
+description: Checks merchant KYC documents and flags mismatches
+image: registry.sorami-pay.example/agents/merchant-kyc@sha256:0a7e4d960a7e4d960a7e4d960a7e4d960a7e4d960a7e4d960a7e4d960a7e4d96
+command: ["/usr/local/bin/python3.12", "-m", "agent"]
+binaries: ["/usr/local/bin/python3.12"]
+resources: { cpus: 0.5, memory_mb: 512 }
+restart: on_failure
+providers: [anthropic]
+egress: []
+tool_access:
+  - server: merchants
+    rules:
+      - id: reads
+        tools: [get_merchant, get_kyc_documents]
+        outcome: allow
+      - id: freeze-ask
+        tools: [freeze_merchant]
+        outcome: ask
+        reason: freeze
+        ask:
+          expiry: 10m
+          step_up: oidc
+          summary: Freeze a merchant and hold its payouts

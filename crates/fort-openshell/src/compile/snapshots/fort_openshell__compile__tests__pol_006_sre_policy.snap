@@ -1,0 +1,324 @@
+---
+source: crates/fort-openshell/src/compile/tests.rs
+expression: sorted(p)
+---
+version: 1
+Some(
+    FilesystemPolicy {
+        include_workdir: false,
+        read_only: [
+            "/app",
+            "/dev/urandom",
+            "/etc",
+            "/lib",
+            "/proc",
+            "/usr",
+            "/var/log",
+        ],
+        read_write: [
+            "/dev/null",
+            "/tmp",
+        ],
+    },
+)
+Some(
+    LandlockPolicy {
+        compatibility: "hard_requirement",
+    },
+)
+Some(
+    ProcessPolicy {
+        run_as_user: "",
+        run_as_group: "",
+    },
+)
+{
+    "arc_llm_anthropic": NetworkPolicyRule {
+        name: "arc_llm_anthropic",
+        endpoints: [
+            NetworkEndpoint {
+                host: "api.anthropic.com",
+                port: 0,
+                protocol: "rest",
+                tls: Unspecified,
+                enforcement: Enforce,
+                access: Unspecified,
+                rules: [
+                    L7Rule {
+                        allow: Some(
+                            L7Allow {
+                                method: "POST",
+                                path: "/v1/messages",
+                                command: "",
+                                query: {},
+                                operation_type: "",
+                                operation_name: "",
+                                fields: [],
+                                params: {},
+                            },
+                        ),
+                    },
+                    L7Rule {
+                        allow: Some(
+                            L7Allow {
+                                method: "GET",
+                                path: "/api/claude_code/settings",
+                                command: "",
+                                query: {},
+                                operation_type: "",
+                                operation_name: "",
+                                fields: [],
+                                params: {},
+                            },
+                        ),
+                    },
+                    L7Rule {
+                        allow: Some(
+                            L7Allow {
+                                method: "GET",
+                                path: "/api/claude_code/policy_limits",
+                                command: "",
+                                query: {},
+                                operation_type: "",
+                                operation_name: "",
+                                fields: [],
+                                params: {},
+                            },
+                        ),
+                    },
+                ],
+                allowed_ips: [],
+                ports: [
+                    443,
+                ],
+                deny_rules: [],
+                allow_encoded_slash: false,
+                persisted_queries: "",
+                graphql_persisted_queries: {},
+                graphql_max_body_bytes: 0,
+                path: "",
+                websocket_credential_rewrite: false,
+                request_body_credential_rewrite: false,
+                advisor_proposed: false,
+                credential_signing: "",
+                signing_service: "",
+                signing_region: "",
+                json_rpc_max_body_bytes: 0,
+                mcp: None,
+                credential_binding: None,
+                allow_uninspected_credentials: false,
+                provider_credentialed: false,
+                token_grant_owner: "",
+            },
+        ],
+        binaries: [
+            NetworkBinary {
+                path: "/usr/local/bin/python3.12",
+            },
+        ],
+    },
+    "arc_tools": NetworkPolicyRule {
+        name: "arc_tools",
+        endpoints: [
+            NetworkEndpoint {
+                host: "host.openshell.internal",
+                port: 0,
+                protocol: "mcp",
+                tls: Unspecified,
+                enforcement: Enforce,
+                access: Unspecified,
+                rules: [
+                    L7Rule {
+                        allow: Some(
+                            L7Allow {
+                                method: "initialize",
+                                path: "",
+                                command: "",
+                                query: {},
+                                operation_type: "",
+                                operation_name: "",
+                                fields: [],
+                                params: {},
+                            },
+                        ),
+                    },
+                    L7Rule {
+                        allow: Some(
+                            L7Allow {
+                                method: "notifications/cancelled",
+                                path: "",
+                                command: "",
+                                query: {},
+                                operation_type: "",
+                                operation_name: "",
+                                fields: [],
+                                params: {},
+                            },
+                        ),
+                    },
+                    L7Rule {
+                        allow: Some(
+                            L7Allow {
+                                method: "notifications/initialized",
+                                path: "",
+                                command: "",
+                                query: {},
+                                operation_type: "",
+                                operation_name: "",
+                                fields: [],
+                                params: {},
+                            },
+                        ),
+                    },
+                    L7Rule {
+                        allow: Some(
+                            L7Allow {
+                                method: "ping",
+                                path: "",
+                                command: "",
+                                query: {},
+                                operation_type: "",
+                                operation_name: "",
+                                fields: [],
+                                params: {},
+                            },
+                        ),
+                    },
+                    L7Rule {
+                        allow: Some(
+                            L7Allow {
+                                method: "tools/list",
+                                path: "",
+                                command: "",
+                                query: {},
+                                operation_type: "",
+                                operation_name: "",
+                                fields: [],
+                                params: {},
+                            },
+                        ),
+                    },
+                    L7Rule {
+                        allow: Some(
+                            L7Allow {
+                                method: "tools/call",
+                                path: "",
+                                command: "",
+                                query: {},
+                                operation_type: "",
+                                operation_name: "",
+                                fields: [],
+                                params: {
+                                    "name": L7QueryMatcher {
+                                        glob: "",
+                                        any: [
+                                            "describe_deployment",
+                                            "get_logs",
+                                            "list_deployments",
+                                            "query_metrics",
+                                            "restart_deployment",
+                                            "rollback_deployment",
+                                        ],
+                                    },
+                                },
+                            },
+                        ),
+                    },
+                ],
+                allowed_ips: [
+                    "172.17.0.1/32",
+                ],
+                ports: [
+                    7450,
+                ],
+                deny_rules: [],
+                allow_encoded_slash: false,
+                persisted_queries: "",
+                graphql_persisted_queries: {},
+                graphql_max_body_bytes: 0,
+                path: "/tools/ops/mcp",
+                websocket_credential_rewrite: false,
+                request_body_credential_rewrite: false,
+                advisor_proposed: false,
+                credential_signing: "",
+                signing_service: "",
+                signing_region: "",
+                json_rpc_max_body_bytes: 65536,
+                mcp: Some(
+                    McpOptions {
+                        strict_tool_names: Some(
+                            true,
+                        ),
+                        allow_all_known_mcp_methods: Some(
+                            false,
+                        ),
+                        versions: [
+                            "2025-03-26",
+                            "2025-06-18",
+                            "2025-11-25",
+                        ],
+                    },
+                ),
+                credential_binding: None,
+                allow_uninspected_credentials: false,
+                provider_credentialed: false,
+                token_grant_owner: "",
+            },
+        ],
+        binaries: [
+            NetworkBinary {
+                path: "/usr/local/bin/python3.12",
+            },
+        ],
+    },
+}
+{
+    "fort": NetworkMiddlewareConfig {
+        name: "fort",
+        middleware: "fort-mcp",
+        config: Some(
+            Struct {
+                fields: {
+                    "agent_id": Value {
+                        kind: Some(
+                            StringValue(
+                                "00000000010000000000000007",
+                            ),
+                        ),
+                    },
+                    "bundle_hash": Value {
+                        kind: Some(
+                            StringValue(
+                                "abababababababababababababababababababababababababababababababab",
+                            ),
+                        ),
+                    },
+                    "generation": Value {
+                        kind: Some(
+                            NumberValue(
+                                3.0,
+                            ),
+                        ),
+                    },
+                    "kind": Value {
+                        kind: Some(
+                            StringValue(
+                                "mcp",
+                            ),
+                        ),
+                    },
+                },
+            },
+        ),
+        on_error: "fail_closed",
+        endpoints: Some(
+            MiddlewareEndpointSelector {
+                include: [
+                    "host.openshell.internal",
+                ],
+                exclude: [],
+            },
+        ),
+        order: 0,
+    },
+}

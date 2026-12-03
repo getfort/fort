@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS n FROM tokens\n         WHERE principal_id = ?1 AND revoked_at IS NULL AND expires_at > ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "n",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "73f2ab263d428d1dac94cecc29509422d7018b92de54c256e7cc1cc05112619d"
+}

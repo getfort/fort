@@ -1,0 +1,364 @@
+---
+source: crates/fort-cli/src/ops/render_files_tests.rs
+expression: fortd_toml(&cfg).unwrap()
+---
+# Managed by `fort up`. Key names are owned by the doc that owns each section (R37; doc 06 §5).
+[daemon]
+data_dir = "/var/lib/fort"
+run_dir = "/run/fort"
+keys_dir = "/var/lib/fort/keys"
+tls_dir = "/var/lib/fort/tls"
+worker_threads = 0
+shutdown_timeout = "25s"
+api_drain_timeout = "5s"
+clock_skew_tolerance = "1m"
+
+[log]
+level = "info"
+format = "json"
+
+[store]
+backend = "sqlite"
+state_db = "${data_dir}/state.db"
+ledger_db = "${data_dir}/ledger.db"
+busy_timeout = "5s"
+read_pool_size = 8
+synchronous = "full"
+backups_dir = "${data_dir}/backups"
+backups_keep = 5
+
+[store.maintenance]
+optimize_every_secs = 21600
+vacuum_every_secs = 86400
+vacuum_freelist_ratio = 0.1
+
+[store.retention]
+runtime_ops_days = 30
+challenges_days = 30
+approvals_days = 0
+
+[api]
+listen = "10.0.0.5:7443"
+admin_socket = "${run_dir}/admin.sock"
+tls_cert = "${tls_dir}/api.pem"
+tls_key = "${tls_dir}/api.key"
+ca_cert = "/etc/fort/ca.pem"
+max_request_bytes = 4194304
+max_bundle_bytes = 16777216
+request_timeout = "30s"
+max_concurrent_streams = 256
+watch_heartbeat = "15s"
+watch_buffer = 256
+access_denied_ledger_per_minute = 10
+
+[openshell]
+endpoint = "https://127.0.0.1:17670"
+tls_server_name = "localhost"
+ca_cert = "/etc/openshell/tls/ca.pem"
+client_cert = "${keys_dir}/openshell-operator.pem"
+client_key = "${keys_dir}/openshell-operator.key"
+connect_timeout = "5s"
+rpc_timeout = "10s"
+create_timeout = "30s"
+retry_max_attempts = 5
+retry_initial_backoff = "200ms"
+retry_max_backoff = "5s"
+keepalive_interval = "20s"
+keepalive_timeout = "10s"
+watch_reconnect_max_backoff = "30s"
+expected_gateway_version = "0.1.9"
+allow_version_mismatch = false
+require_extensions = ["fort", "fort-audit", "fort-mcp"]
+relay_host = "host.openshell.internal"
+relay_port = 7450
+docker0_ip = "172.17.0.1"
+middleware_name = "fort-mcp"
+landlock_compatibility = "hard_requirement"
+
+[reconciler]
+workers = 4
+resync_interval = "30s"
+drift_interval = "1m"
+drift_action = "correct"
+crash_loop_limit = 10
+recreate_limit = 5
+recreate_window = "1h"
+backoff_initial = "5s"
+backoff_max = "5m"
+backoff_jitter = 0.2
+ready_timeout = "5m"
+tool_ready_timeout = "2m"
+delete_wait_timeout = "2m"
+op_resume_window = "23h"
+provider_cache_ttl = "30s"
+
+[metrics]
+enabled = true
+listen = "127.0.0.1:7449"
+
+[gate]
+listen = "127.0.0.1:7444"
+tls_cert_path = "${tls_dir}/mcp-gate.pem"
+tls_key_path = "${tls_dir}/mcp-gate.key"
+registration_name = "fort-mcp"
+max_payload_bytes = 1048576
+deadline = "400ms"
+store_timeout = "250ms"
+signal_budget = "50ms"
+max_inflight_per_sandbox = 32
+max_inflight_total = 1024
+drain_timeout = "5s"
+
+[gate.grpc]
+max_concurrent_streams = 256
+
+[gate.jwt]
+required = true
+issuer = "openshell-gateway:fort"
+audience = "urn:openshell:extension:middleware:fort-mcp"
+public_key_path = "/etc/openshell/jwt/public.pem"
+kid_path = "/etc/openshell/jwt/kid"
+leeway = "30s"
+rotation_overlap = "1h"
+jwks_check_interval = "10m"
+jwks_check_timeout_ms = 10000
+
+[gate.limits]
+max_body_bytes = 1048576
+max_depth = 64
+max_members = 100000
+max_string_bytes = 1048576
+
+[attest]
+key_path = "${keys_dir}/attest.key"
+max_skew_past = "30s"
+max_skew_future = "5s"
+replay_cache_capacity = 100000
+high_water_file = "${data_dir}/relay-high-water"
+
+[interceptor]
+socket = "${run_dir}/icp/validate.sock"
+audit_socket = "${run_dir}/icp/audit.sock"
+socket_group = "fort-icp"
+socket_mode = "0660"
+gateway_user = "openshell"
+instance_name = "fort"
+audit_instance_name = "fort-audit"
+audience = ""
+audit_audience = ""
+require_jwt = true
+gateway_id = "fort"
+gateway_jwt_public_key = "/etc/openshell/jwt/public.pem"
+gateway_jwt_kid_path = "/etc/openshell/jwt/kid"
+jwt_leeway = "30s"
+jwt_max_lifetime = "1h"
+handler_budget = "100ms"
+intent_ttl = "30s"
+intent_capacity = 4096
+middleware_name = "fort-mcp"
+extra_operator_fingerprints = []
+denial_ledger_rate_per_second = 10
+denial_summary_interval = "10s"
+committed_lookup_budget = "50ms"
+require_bundle_signature = false
+
+[ledger]
+path = "${data_dir}/ledger.db"
+key_path = "${keys_dir}/ledger.ed25519"
+decision_queue_capacity = 8192
+ingest_queue_requests = 128
+ingest_queue_max_bytes = 67108864
+batch_max_entries = 512
+batch_max_bytes = 4194304
+batch_linger_ms = 2
+gate_wait_durable = false
+gate_durable_timeout_ms = 15
+checkpoint_every_entries = 1000
+checkpoint_every_secs = 60
+store_tool_arguments = true
+max_call_bytes = 16384
+ocsf_max_body_bytes = 1048576
+dedupe_ttl_secs = 86400
+dedupe_cache_entries = 100000
+min_free_bytes = 1073741824
+critical_free_bytes = 268435456
+startup_verify_entries = 1000
+
+[ledger.retention]
+max_age_days = 0
+run_every_secs = 86400
+max_delete_per_run = 1000000
+
+[ledger.otlp]
+listen = "127.0.0.1:7417"
+token_path = "${keys_dir}/otlp.token"
+max_message_bytes = 8388608
+max_concurrent_requests = 64
+max_records_per_request = 4096
+durable_ack_timeout_ms = 4000
+
+[auth]
+clock_skew = "1m"
+max_token_lifetime = "24h"
+failed_auth_limit = 30
+slack_group_max_age = "168h"
+last_admin_group_seen_within = "720h"
+
+[auth.local]
+enabled = false
+account_attempts_per_minute = 5
+source_attempts_per_minute = 30
+cooldown = "1m"
+max_concurrent_hashes = 4
+hash_queue_timeout = "2s"
+
+[auth.oidc]
+issuers = []
+
+[approvals]
+default_ttl = "15m"
+max_ttl = "24h"
+grant_ttl_once = "10m"
+run_grant_ttl = "8h"
+run_grant_max_uses = 100
+declined_cooldown = "15m"
+max_pending_per_agent = 20
+max_pending_total = 500
+open_rate_per_agent_per_min = 10
+max_open_challenges_per_principal = 3
+begin_rate_per_principal_per_min = 10
+max_watchers = 64
+sweep_interval = "5s"
+echo_step_up_to_slack = true
+required_approvals = 1
+
+[approvals.render]
+api_max_bytes = 16384
+
+[step_up.oidc]
+auth_max_age = "2m"
+send_nonce = true
+require_nonce = false
+acr_values = ""
+required_acr = []
+challenge_max_ttl = "10m"
+min_poll_interval = "5s"
+http_timeout = "10s"
+
+[step_up.oidc.extra_params]
+
+[step_up.apply]
+proof_ttl = "5m"
+preapproval_ttl = "24h"
+
+[slack]
+enabled = false
+app_token_path = "/etc/fort/secrets/slack.app_token"
+bot_token_path = "/etc/fort/secrets/slack.bot_token"
+action_key_path = "${keys_dir}/slack-action.key"
+confirm_dialog = true
+allow_guests = false
+render_max_chars = 2500
+rate_per_channel_per_sec = 1
+queue_capacity = 1000
+api_timeout = "5s"
+
+[slack.channels]
+
+[providers]
+catalog_source = "interceptor"
+register_timeout_secs = 30
+refresh_ready_timeout_secs = 90
+rotation_wait_secs = 60
+status_poll_secs = 60
+max_secret_bytes = 65536
+allow_static_aws_keys = true
+allow_insecure_http = false
+extra_azure_suffixes = []
+
+[toolhost]
+docker_socket = "/var/run/docker.sock"
+docker_timeout_secs = 30
+pull_timeout_secs = 600
+network_name = "fort-tools"
+bridge_name = "arc-tools0"
+subnet = "172.30.0.0/24"
+default_cpus = 0.5
+default_memory_mb = 256
+default_pids = 256
+max_cpus = 4.0
+max_memory_mb = 8192
+start_timeout_secs = 120
+health_interval_secs = 10
+health_timeout_ms = 2000
+health_failures = 3
+unhealthy_restart_secs = 300
+restart_backoff_initial_ms = 1000
+restart_backoff_max_secs = 60
+crashloop_restarts = 5
+crashloop_window_secs = 600
+crashloop_retry_secs = 300
+drain_secs = 30
+stop_grace_secs = 10
+log_max_size_mb = 10
+log_max_files = 3
+
+[relay]
+bind = "docker0:7450"
+max_body_bytes = 1048576
+body_read_timeout_secs = 10
+connect_timeout_ms = 2000
+default_response_headers_secs = 120
+max_request_secs = 600
+sse_idle_timeout_secs = 300
+max_sse_stream_secs = 3600
+max_response_bytes = 16777216
+max_in_flight_per_agent = 16
+max_in_flight_total = 256
+session_binding_max = 10000
+session_binding_idle_secs = 86400
+rejection_ledger_interval_ms = 1000
+
+[secrets]
+kek_path = "${keys_dir}/toolsecrets.kek"
+max_value_bytes = 65536
+max_per_project = 256
+
+[disk]
+warn_free_bytes = 5368709120
+check_interval_secs = 10
+
+[policy]
+dns_timeout = "2s"
+
+[a2a]
+enabled = false
+base_domain = "openshell.localhost"
+service_name = "a2a"
+key_path = "${keys_dir}/a2a.key"
+max_depth = 3
+max_total_inflight = 256
+max_calls_per_minute = 120
+connect_timeout = "5s"
+header_timeout = "30s"
+sse_idle_timeout = "2m"
+link_cache_ttl = "5m"
+
+[console]
+enabled = false
+listen = "127.0.0.1:7451"
+public_url = "http://127.0.0.1:7451"
+session_idle = "30m"
+session_max = "12h"
+max_sessions = 1000
+max_sessions_per_principal = 5
+max_pending_logins = 1000
+login_rate_limit = 60
+
+[console.oidc]
+http_timeout = "10s"
+
+[probe]
+ready_timeout_secs = 120
+run_timeout_secs = 240
+max_targets = 8

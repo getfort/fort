@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE apply_step_ups SET state = 'abandoned', failure = 'abandoned'\n             WHERE state = 'waiting'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "9047725a1885e98e41dcf123e8687764f951d5185b38d3942228fb74a89ef9df"
+}

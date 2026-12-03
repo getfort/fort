@@ -1,0 +1,42 @@
+# A slice of the real graph that follows architecture §B: no findings.
+expect = []
+
+# fort-core takes tokio's `sync` only (R105, with M01c); the inspector sees that and nothing more.
+[vendor.tokio]
+manifest = "[features]\nrt = []\nsync = []"
+[crates.fort-core]
+manifest = "[dependencies]\ntokio = { workspace = true, features = [\"sync\"] }"
+[crates.fort-warden-inspect]
+manifest = "[dependencies]\nfort-core.workspace = true"
+[crates.fort-config]
+manifest = "[dependencies]\nfort-core.workspace = true"
+[crates.fort-store]
+manifest = "[dependencies]\nfort-core.workspace = true\n[dev-dependencies]\nfort-testkit.workspace = true"
+[crates.fort-ledger]
+workspace_dep = '{ path = "crates/fort-ledger", default-features = false }'
+manifest = '''
+[dependencies]
+fort-core.workspace = true
+fort-config = { workspace = true, optional = true }
+fort-store = { workspace = true, optional = true }
+[features]
+default = ["store"]
+store = ["dep:fort-config", "dep:fort-store"]
+verify-only = []
+'''
+[crates.fort-openshell]
+workspace_dep = '{ path = "crates/fort-openshell", default-features = false }'
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-config.workspace = true\n[features]\ndefault = []\nrender = []\nprofiles = []\ngateway = []"
+[crates.fort-operator-mcp]
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-ledger = { workspace = true, features = [\"verify-only\"] }"
+[crates.fort-cli]
+manifest = '''
+[dependencies]
+fort-core.workspace = true
+fort-store.workspace = true
+fort-operator-mcp.workspace = true
+fort-ledger = { workspace = true, features = ["verify-only"] }
+fort-openshell = { workspace = true, features = ["render", "profiles"] }
+'''
+[crates.fort-testkit]
+manifest = "[dependencies]\nfort-core.workspace = true\nfort-store.workspace = true\nfort-ledger = { workspace = true, features = [\"store\"] }"

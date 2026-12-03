@@ -1,0 +1,48 @@
+[package]
+name = "fort-operator-mcp"
+description = "The operator MCP server (stdio); it talks to the Fort API with the user's credential"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fort-core.workspace = true
+fort-config.workspace = true
+fort-proto.workspace = true
+fort-authn.workspace = true
+fort-warden-policy.workspace = true
+fort-ledger = { workspace = true, features = ["verify-only"] }
+async-trait.workspace = true
+base64.workspace = true
+prost.workspace = true
+prost-reflect = { workspace = true, features = ["serde"] }
+prost-types.workspace = true
+rmcp = { workspace = true, features = ["transport-io", "elicitation"] }
+rustls.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tokio-rustls.workspace = true
+tonic = { workspace = true, features = ["tls-aws-lc"] }
+tonic-types.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zeroize.workspace = true
+
+[build-dependencies]
+prost-reflect.workspace = true
+protox.workspace = true
+
+[dev-dependencies]
+fort-testkit.workspace = true
+insta.workspace = true
+ulid.workspace = true

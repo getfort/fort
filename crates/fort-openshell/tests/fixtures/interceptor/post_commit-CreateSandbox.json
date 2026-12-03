@@ -1,0 +1,92 @@
+{
+  "method": "CreateSandbox",
+  "principal": {
+    "certificate_sha256": "e05b5125ff3ec2c702ed0b01e873494dc731a10a2c68838ba2798eea3dcdff93",
+    "kind": "operator",
+    "provider": "mtls",
+    "subject": "arcologyd"
+  },
+  "committed_response": {
+    "sandbox": {
+      "hostKeyFingerprint": "SHA256:uKbCV62jp+sQreMa5SYd4UR+R1vbuypkBn3w6skLKss",
+      "metadata": {
+        "annotations": {
+          "internal.openshell.ai/auth-epoch": "1",
+          "internal.openshell.ai/gateway-token-id": "11ae8e79-9559-41b5-9d23-341fc149e8f7",
+          "internal.openshell.ai/isolation-backend": "openshell-sandbox",
+          "internal.openshell.ai/runtime-generation": "91ed9baa-ccbb-40b9-ac52-dfcccd649eea"
+        },
+        "createdTime": "2026-10-22T18:47:37.758Z",
+        "id": "649c9875-99d8-451e-9f3f-fc9357312843",
+        "labels": {
+          "arcology.io/agent": "canary"
+        },
+        "name": "f3",
+        "resourceVersion": "4",
+        "workspace": "default"
+      },
+      "spec": {
+        "command": [
+          "sleep",
+          "infinity"
+        ],
+        "policy": {
+          "filesystem": {
+            "includeWorkdir": true,
+            "readOnly": [
+              "/bin",
+              "/usr",
+              "/lib",
+              "/proc",
+              "/dev/urandom",
+              "/etc",
+              "/var/log"
+            ],
+            "readWrite": [
+              "/tmp",
+              "/dev/null"
+            ]
+          },
+          "landlock": {
+            "compatibility": "hard_requirement"
+          },
+          "version": 1.0
+        },
+        "providerAttachmentEpoch": "19b6a512-f91d-49d7-9100-4bbbfca823a3",
+        "restartPolicy": "SANDBOX_RESTART_POLICY_NEVER",
+        "template": {
+          "image": "nvcr.io/nvidia/base/ubuntu@sha256:7e0f726d635d440d28a7f18e6498d3bdb76c7038bd4c90a090c21eb7c9f40686"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "message": "Waiting for effective configuration validation before workload activation",
+            "reason": "ConfigurationPending",
+            "status": "False",
+            "type": "ConfigurationReady"
+          },
+          {
+            "message": "Waiting for effective configuration validation before workload activation",
+            "reason": "ConfigurationPending",
+            "status": "False",
+            "type": "Ready"
+          }
+        ],
+        "configurationActivated": false,
+        "configurationAdmission": {
+          "state": "CONFIGURATION_ADMISSION_STATE_PENDING"
+        },
+        "phase": "SANDBOX_PHASE_PROVISIONING",
+        "provisioning": {
+          "attemptId": "cf01b6d1-a506-48f4-a587-11af54b9c843",
+          "configurationChangeId": "c5bce21982390d8942e90250f00a8e30364100725a7d660e138f3543940bb26d",
+          "configurationChangeTime": "2026-10-22T18:47:37.758Z",
+          "deadline": "2026-10-22T19:17:37.758Z",
+          "driverOperationId": "197bdbed-88bc-4595-94f3-5c112d88bd72",
+          "preparationDeadline": "2026-10-22T19:17:37.758Z"
+        }
+      }
+    }
+  }
+}

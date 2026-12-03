@@ -1,0 +1,66 @@
+name: buf
+
+# API-003: `buf lint` (STANDARD) on every proto change; `buf breaking` (FILE) against the last
+# release tag once one exists (build-plan M01h). Its own workflow so the `paths` filter keeps it
+# off PRs that do not touch the protos (Actions minutes).
+on:
+  pull_request:
+    # Draft PRs don't run CI; marking a PR ready for review starts it (AGENTS.md step 6).
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ["proto/**", "buf.yaml", ".github/workflows/buf.yml"]
+  push:
+    branches: [main]
+    paths: ["proto/**", "buf.yaml", ".github/workflows/buf.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: buf-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  BUF_VERSION: "1.73.0"
+  BUF_SHA256: 8f2986298ad08f0cc1bf999b9797b7c383adf32d7edf0f73d6f1e1a701baeac1
+
+jobs:
+  buf:
+    name: buf (API-003)
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    runs-on: fort-ci
+    steps:
+      # The self-hosted runner image is minimal; the GitHub-hosted one ships these (SPA-575,
+      # deploy/ci-arc/RUNBOOK.md).
+      - name: Install tools (self-hosted runner)
+        if: runner.environment == 'self-hosted'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends git curl jq unzip ca-certificates
+          if ! command -v gh > /dev/null; then
+            curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends gh
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # `buf breaking` reads the last release tag from the local history.
+          fetch-depth: 0
+      - name: Install buf (pinned, checksum-verified)
+        run: |
+          sudo curl -sSfL -o /usr/local/bin/buf \
+            "https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/buf-Linux-x86_64"
+          echo "${BUF_SHA256}  /usr/local/bin/buf" | sha256sum --check --strict
+          sudo chmod +x /usr/local/bin/buf
+          buf --version
+      - name: buf lint
+        run: buf lint
+      - name: buf breaking (against the last release tag)
+        run: |
+          # Releases only (vX.Y.Z), newest first; pre-releases and other v* tags are ignored.
+          last="$(git tag --list 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
+          if [ -z "$last" ]; then
+            echo "No release tag yet: buf breaking skipped until the first release (API-003)."
+            exit 0
+          fi
+          buf breaking --against ".git#tag=${last}"

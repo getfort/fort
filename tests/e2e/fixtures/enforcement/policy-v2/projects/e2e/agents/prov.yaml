@@ -1,0 +1,18 @@
+# policy-v2: `prov` gains one egress entry (never contacted). A network-section change, outside
+# intent_static_hash (design/06 §3.12), so it is applied in place by UpdateConfig.
+kind: Agent
+name: prov
+description: "M18b provider probes (v2: one egress entry)"
+image: ${IMAGE_AGENT}
+command: ["/usr/local/bin/python3.12", "-I", "/app/probe.py", "idle"]
+binaries: ["/usr/local/bin/python3.12"]
+env: {}
+resources: { cpus: 0.5, memory_mb: 256 }
+restart: always
+providers: [claude]
+egress:
+  - { name: e2e-egress, host: e2e-egress.invalid, ports: [443], access: read-only }
+tool_access:
+  - server: echo
+    rules:
+      - { id: echo, tools: [echo], outcome: allow }

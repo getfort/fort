@@ -1,0 +1,12 @@
+{
+  "method": "DeleteProvider",
+  "principal": {
+    "certificate_sha256": "e05b5125ff3ec2c702ed0b01e873494dc731a10a2c68838ba2798eea3dcdff93",
+    "kind": "operator",
+    "provider": "mtls",
+    "subject": "arcologyd"
+  },
+  "committed_response": {
+    "outcome": "DELETION_OUTCOME_COMPLETED"
+  }
+}

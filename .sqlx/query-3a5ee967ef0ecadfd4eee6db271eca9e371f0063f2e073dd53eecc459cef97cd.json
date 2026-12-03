@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM step_up_challenges WHERE state = 'waiting' AND approval_id IN (\n           SELECT id FROM approvals WHERE agent_id = ?1 AND (?2 IS NULL OR generation < ?2))\n         ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "step_up_challenges",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3a5ee967ef0ecadfd4eee6db271eca9e371f0063f2e073dd53eecc459cef97cd"
+}

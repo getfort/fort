@@ -1,0 +1,8 @@
+# A feature under another name that forwards `test-support` is caught by the all-features
+# build (TLH-014).
+expect = ["TLH-014: fort-api's production build enables fort-toolhost's `test-support` feature (fort-api -> fort-toolhost); only [dev-dependencies] may (TLH-014)"]
+
+[crates.fort-toolhost]
+manifest = "[features]\ntest-support = []"
+[crates.fort-api]
+manifest = "[dependencies]\nfort-toolhost.workspace = true\n[features]\ntesting = [\"fort-toolhost/test-support\"]"

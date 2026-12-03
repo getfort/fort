@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT key_id, alg, purpose, public_key, introduced_seq, retired_seq FROM ledger_keys\n         ORDER BY introduced_seq, key_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "key_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "ledger_keys",
+            "name": "key_id"
+          }
+        }
+      },
+      {
+        "name": "alg",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "ledger_keys",
+            "name": "alg"
+          }
+        }
+      },
+      {
+        "name": "purpose",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "ledger_keys",
+            "name": "purpose"
+          }
+        }
+      },
+      {
+        "name": "public_key",
+        "ordinal": 3,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "ledger_keys",
+            "name": "public_key"
+          }
+        }
+      },
+      {
+        "name": "introduced_seq",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "ledger_keys",
+            "name": "introduced_seq"
+          }
+        }
+      },
+      {
+        "name": "retired_seq",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "ledger_keys",
+            "name": "retired_seq"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "c10c187b7ceab03df3e064e4bbce6d3c231dd7f93726a8d792b825cf6ac33b0b"
+}

@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT count(*) AS n FROM role_bindings WHERE org_id=?1 AND role='admin' AND scope='global' AND group_issuer IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "n",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "4d9adbf4e45a7e407e12311ed3b71b0a615fffd215b5eee49a417c57b6d01df5"
+}

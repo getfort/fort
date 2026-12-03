@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT builtin FROM roles WHERE org_id = ?1 AND name = ?2",
+  "describe": {
+    "columns": [
+      {
+        "name": "builtin",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "roles",
+            "name": "builtin"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f433d4a64c57614771dba7b5515d335798e3d6c455e57964b7d5fe9fc60abfc3"
+}

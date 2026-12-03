@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO principal_groups (org_id, principal_id, issuer, group_name, observed_at)\n             SELECT org_id, id, ?2, ?3, ?4 FROM principals WHERE id = ?1\n             ON CONFLICT (principal_id, issuer, group_name) DO UPDATE SET observed_at = ?4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "d40fa2e7c6967c3eb76161dab7452e859d50985fffb6c9b87ef48c1250485d27"
+}

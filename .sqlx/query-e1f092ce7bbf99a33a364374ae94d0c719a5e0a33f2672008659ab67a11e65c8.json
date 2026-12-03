@@ -1,0 +1,28 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT\n             (SELECT count(*) FROM approval_decisions WHERE step_up_ref = ?1) AS \"replayed!: i64\",\n             (SELECT count(*) FROM principals WHERE id = ?2) AS \"principal!: i64\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "replayed!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "principal!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "e1f092ce7bbf99a33a364374ae94d0c719a5e0a33f2672008659ab67a11e65c8"
+}

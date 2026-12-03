@@ -1,0 +1,5 @@
+# file: projects/p/project.yaml
+# expect: E0201
+kind: Project
+name: p
+owner: team-a

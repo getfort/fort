@@ -1,0 +1,6 @@
+---
+source: crates/fort-cli/src/output_tests.rs
+expression: text(&buf)
+---
+{"status":"SERVING_STATUS_SERVING","version":"0.1.0"}
+{"status":"SERVING_STATUS_SERVING","version":"0.1.0"}

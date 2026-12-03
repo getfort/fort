@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT b.principal_id AS \"id!\" FROM role_bindings b JOIN principals p ON p.id = b.principal_id\n         WHERE b.org_id = ?1 AND b.role = 'admin' AND b.scope = 'global' AND p.disabled_at IS NULL\n         ORDER BY b.id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "role_bindings",
+            "name": "principal_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "2c86c8f40a8388c9bad511cd0863abbc7f1e67e032685b1ea8bd1ca9b59798cf"
+}

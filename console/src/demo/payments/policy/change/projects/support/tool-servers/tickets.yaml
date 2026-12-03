@@ -1,0 +1,15 @@
+kind: ToolServer
+name: tickets
+description: Merchant support tickets
+image: registry.sorami-pay.example/tools/tickets@sha256:1d8a4c621d8a4c621d8a4c621d8a4c621d8a4c621d8a4c621d8a4c621d8a4c62
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+credentials:
+  - { secret: tickets-api-token, env: API_TOKEN }
+backends:
+  - { host: tickets.internal.sorami-pay.example, ports: [443] }
+tools:
+  - { name: list_tickets }
+  - { name: add_tag }
+  - { name: reply_to_merchant }
+  - { name: delete_ticket, destructive: true }

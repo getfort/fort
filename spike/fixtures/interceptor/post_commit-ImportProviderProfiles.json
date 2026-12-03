@@ -1,0 +1,20 @@
+{
+  "method": "ImportProviderProfiles",
+  "principal": {
+    "certificate_sha256": "e05b5125ff3ec2c702ed0b01e873494dc731a10a2c68838ba2798eea3dcdff93",
+    "kind": "operator",
+    "provider": "mtls",
+    "subject": "arcologyd"
+  },
+  "committed_response": {
+    "imported": true,
+    "profiles": [
+      {
+        "category": "PROVIDER_PROFILE_CATEGORY_OTHER",
+        "displayName": "x",
+        "id": "user-x",
+        "resourceVersion": "1"
+      }
+    ]
+  }
+}

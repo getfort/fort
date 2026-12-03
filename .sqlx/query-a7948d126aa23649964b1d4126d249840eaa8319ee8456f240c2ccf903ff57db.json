@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO labels (org_id, entity_kind, entity_id, key, value, source, updated_at)\n             VALUES (?1, ?2, ?3, ?4, ?5, 'bundle', ?6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "a7948d126aa23649964b1d4126d249840eaa8319ee8456f240c2ccf903ff57db"
+}

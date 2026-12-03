@@ -1,0 +1,67 @@
+---
+source: crates/fort-warden-policy/src/schema/schema_tests.rs
+expression: report
+---
+== agent
+error[POL-E0701] projects/p/agents/a.yaml:8:1-8:7: `limits` is not yet supported in schema_version 1 (roadmap: limits, v0.x) (POL-012)
+   8 | limits: {}
+     | ^^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:9:1-9:8: `signals` is not yet supported in schema_version 1 (roadmap: signals, v0.x) (POL-012)
+   9 | signals: []
+     | ^^^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:10:1-10:7: `models` is not yet supported in schema_version 1 (roadmap: model-name allowlists, v0.x) (POL-012)
+  10 | models: []
+     | ^^^^^^
+error[POL-E0701] projects/p/agents/a.yaml:11:1-11:7: `quorum` is valid only inside `ask:`, e.g. `ask: { quorum: 2 }` (POL-012)
+  11 | quorum: 2
+     | ^^^^^^
+== ask
+error[POL-E0701] projects/p/rulesets/r.yaml:12:7-12:13: `limits` is not yet supported in schema_version 1 (roadmap: limits, v0.x) (POL-012)
+  12 |       limits: {}
+     |       ^^^^^^
+error[POL-E0701] projects/p/rulesets/r.yaml:13:7-13:14: `signals` is not yet supported in schema_version 1 (roadmap: signals, v0.x) (POL-012)
+  13 |       signals: []
+     |       ^^^^^^^
+error[POL-E0701] projects/p/rulesets/r.yaml:14:7-14:13: `models` is not yet supported in schema_version 1 (roadmap: model-name allowlists, v0.x) (POL-012)
+  14 |       models: []
+     |       ^^^^^^
+== project
+error[POL-E0701] projects/p/project.yaml:5:1-5:7: `limits` is not yet supported in schema_version 1 (roadmap: limits, v0.x) (POL-012)
+   5 | limits: {}
+     | ^^^^^^
+error[POL-E0701] projects/p/project.yaml:6:1-6:8: `signals` is not yet supported in schema_version 1 (roadmap: signals, v0.x) (POL-012)
+   6 | signals: []
+     | ^^^^^^^
+error[POL-E0701] projects/p/project.yaml:7:1-7:7: `models` is not yet supported in schema_version 1 (roadmap: model-name allowlists, v0.x) (POL-012)
+   7 | models: []
+     | ^^^^^^
+error[POL-E0701] projects/p/project.yaml:8:1-8:7: `quorum` is valid only inside `ask:`, e.g. `ask: { quorum: 2 }` (POL-012)
+   8 | quorum: 2
+     | ^^^^^^
+== quorum-in-ask
+== root
+error[POL-E0701] fort.yaml:5:1-5:7: `limits` is not yet supported in schema_version 1 (roadmap: limits, v0.x) (POL-012)
+   5 | limits: {}
+     | ^^^^^^
+error[POL-E0701] fort.yaml:6:1-6:8: `signals` is not yet supported in schema_version 1 (roadmap: signals, v0.x) (POL-012)
+   6 | signals: []
+     | ^^^^^^^
+error[POL-E0701] fort.yaml:7:1-7:7: `models` is not yet supported in schema_version 1 (roadmap: model-name allowlists, v0.x) (POL-012)
+   7 | models: []
+     | ^^^^^^
+error[POL-E0701] fort.yaml:8:1-8:7: `quorum` is valid only inside `ask:`, e.g. `ask: { quorum: 2 }` (POL-012)
+   8 | quorum: 2
+     | ^^^^^^
+== rule
+error[POL-E0701] projects/p/rulesets/r.yaml:10:5-10:11: `limits` is not yet supported in schema_version 1 (roadmap: limits, v0.x) (POL-012)
+  10 |     limits: {}
+     |     ^^^^^^
+error[POL-E0701] projects/p/rulesets/r.yaml:11:5-11:12: `signals` is not yet supported in schema_version 1 (roadmap: signals, v0.x) (POL-012)
+  11 |     signals: []
+     |     ^^^^^^^
+error[POL-E0701] projects/p/rulesets/r.yaml:12:5-12:11: `models` is not yet supported in schema_version 1 (roadmap: model-name allowlists, v0.x) (POL-012)
+  12 |     models: []
+     |     ^^^^^^
+error[POL-E0701] projects/p/rulesets/r.yaml:13:5-13:11: `quorum` is valid only inside `ask:`, e.g. `ask: { quorum: 2 }` (POL-012)
+  13 |     quorum: 2
+     |     ^^^^^^

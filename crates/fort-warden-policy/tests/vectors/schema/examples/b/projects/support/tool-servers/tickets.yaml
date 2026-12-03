@@ -1,0 +1,14 @@
+kind: ToolServer
+name: tickets
+image: ghcr.io/acme/zendesk-mcp@sha256:3333333333333333333333333333333333333333333333333333333333333333
+credentials:
+  - { secret: zendesk-token, env: ZENDESK_TOKEN }
+backends:
+  - { host: acme.zendesk.com, ports: [443] }
+tools:
+  - { name: search_tickets }
+  - { name: get_ticket }
+  - { name: add_comment }
+  - { name: set_priority }
+  - { name: close_ticket, destructive: true }
+  - { name: delete_ticket, destructive: true }

@@ -1,0 +1,1 @@
+{"error":"middleware_denied","detail":"Request rejected by configured middleware","policy":"relay","middleware":"arcology","reason_code":"arc_ask_01jbb3x7k2m9q4r8s6t0v1w2y3","layer":"l7","method":"POST","path":"/tools/ops/mcp","host":"host.openshell.internal","port":7450,"binary":"/usr/bin/curl"}

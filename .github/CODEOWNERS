@@ -1,0 +1,24 @@
+# Tier A paths (AGENTS.md "Review model"): a PR that changes any of these
+# needs the owner's approval before it can merge. GitHub reads this file
+# from the base branch, so a PR cannot change its own required reviewers.
+
+# This file and the rules agents work under
+/.github/                        @thenashef
+/AGENTS.md                       @thenashef
+/CLAUDE.md                       @thenashef
+
+# Toolchain, CI and the rule checks
+/.cargo/                         @thenashef
+/Cargo.toml                      @thenashef
+/deny.toml                       @thenashef
+/rust-toolchain.toml             @thenashef
+/clippy.toml                     @thenashef
+/rustfmt.toml                    @thenashef
+/xtask/                          @thenashef
+
+# Warden, migrations, the release signing key, contracts and resolutions
+/crates/fort-warden-*/           @thenashef
+/crates/fort-store/migrations/   @thenashef
+/crates/fort-config/src/manifest.rs @thenashef
+/docs/CONTRACTS.md               @thenashef
+/docs/design/RESOLUTIONS.md      @thenashef

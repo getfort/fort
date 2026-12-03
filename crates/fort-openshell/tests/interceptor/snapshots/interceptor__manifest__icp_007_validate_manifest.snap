@@ -1,0 +1,255 @@
+---
+source: crates/fort-openshell/tests/interceptor/manifest.rs
+expression: validate
+---
+Manifest {
+    name: "fort",
+    failure_policy: "fail_closed",
+    provider_profiles: true,
+    expected_audience: "urn:openshell:extension:interceptor:fort",
+    protocol: (
+        1,
+        0,
+    ),
+    implementation_name: "fort/interceptor",
+    supported: [
+        "openshell.gateway-interceptor.contract",
+    ],
+    required: [
+        "openshell.gateway-interceptor.contract",
+    ],
+    bindings: [
+        Binding {
+            id: "arc-v-create-sandbox",
+            rpc: "openshell.v1.OpenShell/CreateSandbox",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-attach-sandbox-provider",
+            rpc: "openshell.v1.OpenShell/AttachSandboxProvider",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-detach-sandbox-provider",
+            rpc: "openshell.v1.OpenShell/DetachSandboxProvider",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-delete-sandbox",
+            rpc: "openshell.v1.OpenShell/DeleteSandbox",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-start-sandbox",
+            rpc: "openshell.v1.OpenShell/StartSandbox",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-suspend-sandbox",
+            rpc: "openshell.v1.OpenShell/SuspendSandbox",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-resume-sandbox",
+            rpc: "openshell.v1.OpenShell/ResumeSandbox",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-create-ssh-session",
+            rpc: "openshell.v1.OpenShell/CreateSshSession",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-expose-service",
+            rpc: "openshell.v1.OpenShell/ExposeService",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-delete-service",
+            rpc: "openshell.v1.OpenShell/DeleteService",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-revoke-ssh-session",
+            rpc: "openshell.v1.OpenShell/RevokeSshSession",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-create-provider",
+            rpc: "openshell.v1.OpenShell/CreateProvider",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-import-provider-profiles",
+            rpc: "openshell.v1.OpenShell/ImportProviderProfiles",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-update-provider-profiles",
+            rpc: "openshell.v1.OpenShell/UpdateProviderProfiles",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-update-provider",
+            rpc: "openshell.v1.OpenShell/UpdateProvider",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-configure-provider-refresh",
+            rpc: "openshell.v1.OpenShell/ConfigureProviderRefresh",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-rotate-provider-credential",
+            rpc: "openshell.v1.OpenShell/RotateProviderCredential",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-delete-provider-refresh",
+            rpc: "openshell.v1.OpenShell/DeleteProviderRefresh",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-delete-provider",
+            rpc: "openshell.v1.OpenShell/DeleteProvider",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-delete-provider-profile",
+            rpc: "openshell.v1.OpenShell/DeleteProviderProfile",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-update-config",
+            rpc: "openshell.v1.OpenShell/UpdateConfig",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-submit-policy-analysis",
+            rpc: "openshell.v1.OpenShell/SubmitPolicyAnalysis",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-approve-draft-chunk",
+            rpc: "openshell.v1.OpenShell/ApproveDraftChunk",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-reject-draft-chunk",
+            rpc: "openshell.v1.OpenShell/RejectDraftChunk",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-approve-all-draft-chunks",
+            rpc: "openshell.v1.OpenShell/ApproveAllDraftChunks",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-edit-draft-chunk",
+            rpc: "openshell.v1.OpenShell/EditDraftChunk",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-undo-draft-chunk",
+            rpc: "openshell.v1.OpenShell/UndoDraftChunk",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-clear-draft-chunks",
+            rpc: "openshell.v1.OpenShell/ClearDraftChunks",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+        Binding {
+            id: "arc-v-update-sandbox",
+            rpc: "openshell.v1.SandboxUpdates/UpdateSandbox",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_VALIDATE",
+            ],
+            failure_policy: "fail_closed",
+        },
+    ],
+}

@@ -1,0 +1,20 @@
+kind: ToolServer
+name: ops
+description: Deployments, logs and metrics for the prod cluster
+image: registry.acme.example/tools/ops-tools@sha256:7f3b9e1d5a2c80467f3b9e1d5a2c80467f3b9e1d5a2c80467f3b9e1d5a2c8046
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+env:
+  OPS_ALLOWED_NAMESPACES: checkout,payments,staging
+credentials:
+  - { secret: prod-kube-token, env: KUBE_TOKEN }
+backends:
+  - { host: k8s-api.prod.internal.acme.example, ports: [6443] }
+  - { host: loki.internal.acme.example, ports: [443] }
+tools:
+  - { name: get_logs }
+  - { name: query_metrics }
+  - { name: list_deployments }
+  - { name: restart_deployment, destructive: true }
+  - { name: delete_pod, destructive: true }
+  - { name: delete_deployment, destructive: true }

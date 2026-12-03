@@ -1,0 +1,5 @@
+expect = ["ARC-017: fort-core may not depend on fort-proto (architecture §B: core depends on no workspace crate, R69)"]
+
+[crates.fort-proto]
+[crates.fort-core]
+manifest = "[dependencies]\nfort-proto.workspace = true"

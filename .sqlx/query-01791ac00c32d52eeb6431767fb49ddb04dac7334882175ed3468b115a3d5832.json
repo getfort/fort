@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT seen_ms FROM ocsf_seen WHERE metadata_uid = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "seen_ms",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "ocsf_seen",
+            "name": "seen_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "01791ac00c32d52eeb6431767fb49ddb04dac7334882175ed3468b115a3d5832"
+}

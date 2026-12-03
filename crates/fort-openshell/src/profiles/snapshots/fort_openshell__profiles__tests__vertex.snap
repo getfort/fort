@@ -1,0 +1,35 @@
+---
+source: crates/fort-openshell/src/profiles/tests.rs
+expression: p.yaml
+---
+id: "arc-acme-prod"
+display_name: "Vertex AI (prod)"
+description: "Vertex AI project acme-prod-123 in us-east5, global, eu (Fort-managed)"
+category: inference
+inference_capable: true
+annotations: { fort.io/template: "vertex@1", fort.io/provider-id: "00000000010000000000000007" }
+credentials:
+  - name: service_account_token
+    description: "Google Cloud access token minted from service-account JWT material"
+    env_vars: [GOOGLE_VERTEX_AI_SERVICE_ACCOUNT_TOKEN]
+    required: false
+    auth_style: bearer
+    header_name: authorization
+    refresh:
+      strategy: google_service_account_jwt
+      token_url: https://oauth2.googleapis.com/token
+      scopes: [https://www.googleapis.com/auth/cloud-platform]
+      refresh_before_seconds: 300
+      max_lifetime_seconds: 3600
+      material:
+        - { name: client_email, required: true }
+        - { name: private_key, required: true, secret: true }
+        - { name: subject }
+endpoints:
+  - { host: "us-east5-aiplatform.googleapis.com", port: 443, path: "/v1/projects/acme-prod-123/locations/us-east5/**", protocol: rest, access: read-write, enforcement: enforce }
+  - { host: "us-east5-aiplatform.googleapis.com", port: 443, path: "/v1beta1/projects/acme-prod-123/locations/us-east5/**", protocol: rest, access: read-write, enforcement: enforce }
+  - { host: "aiplatform.googleapis.com", port: 443, path: "/v1/projects/acme-prod-123/locations/global/**", protocol: rest, access: read-write, enforcement: enforce }
+  - { host: "aiplatform.googleapis.com", port: 443, path: "/v1beta1/projects/acme-prod-123/locations/global/**", protocol: rest, access: read-write, enforcement: enforce }
+  - { host: "aiplatform.eu.rep.googleapis.com", port: 443, path: "/v1/projects/acme-prod-123/locations/eu/**", protocol: rest, access: read-write, enforcement: enforce }
+  - { host: "aiplatform.eu.rep.googleapis.com", port: 443, path: "/v1beta1/projects/acme-prod-123/locations/eu/**", protocol: rest, access: read-write, enforcement: enforce }
+binaries: []

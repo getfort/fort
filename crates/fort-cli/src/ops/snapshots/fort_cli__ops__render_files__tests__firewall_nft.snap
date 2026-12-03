@@ -1,0 +1,29 @@
+---
+source: crates/fort-cli/src/ops/render_files_tests.rs
+expression: firewall_nft(&cfg.toolhost).unwrap()
+---
+#!/usr/sbin/nft -f
+# Managed by `fort up` (design/11 §3.9): Fort's own table only; nothing else on the host changes.
+table inet fort
+delete table inet fort
+table inet fort {
+  chain input {
+    type filter hook input priority filter - 10; policy accept;
+    # replies to connections the host opened (fortd -> tool containers): must come first
+    ct state established,related accept
+    # Fort-internal ports: loopback only
+    iifname != "lo" tcp dport { 7444, 7417, 7449, 7450, 17670, 17671, 17672 } drop
+    # tool containers may not reach any host service
+    iifname "arc-tools0" drop
+  }
+  chain forward {
+    type filter hook forward priority filter - 10; policy accept;
+    # tool containers may not reach cloud instance metadata / link-local
+    iifname "arc-tools0" ip daddr 169.254.0.0/16 drop
+  }
+  chain output {
+    type filter hook output priority filter - 10; policy accept;
+    # only fortd (uid fort) may open connections to tool containers
+    ip daddr 172.30.0.0/24 ct state new meta skuid != "fort" drop
+  }
+}

@@ -1,0 +1,8 @@
+---
+source: crates/fort-openshell/src/render/tests.rs
+expression: gateway_env(&inputs()).unwrap()
+---
+# Managed by `fort up`. Mode 0600 root:root (read by systemd only).
+OPENSHELL_TELEMETRY_ENABLED=false
+OTEL_EXPORTER_OTLP_LOGS_HEADERS=authorization=Bearer%20tok-123_ABC.x~y
+OTEL_EXPORTER_OTLP_LOGS_TIMEOUT=5000

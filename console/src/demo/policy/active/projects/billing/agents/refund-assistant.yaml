@@ -1,0 +1,13 @@
+kind: Agent
+name: refund-assistant
+description: Drafts refunds for support tickets, an operator approves each one
+image: registry.acme.example/agents/refund-assistant@sha256:2f4a6c8e0b1d39572f4a6c8e0b1d39572f4a6c8e0b1d39572f4a6c8e0b1d3957
+command: ["/usr/local/bin/node", "/app/main.js"]
+binaries: ["/usr/local/bin/node"]
+resources: { cpus: 0.5, memory_mb: 512 }
+restart: on_failure
+providers: [anthropic]
+egress: []
+tool_access:
+  - server: billing-db
+    rulesets: [db]

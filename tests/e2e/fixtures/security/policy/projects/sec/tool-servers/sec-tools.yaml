@@ -1,0 +1,28 @@
+# The suite's tool server (M18d): M18b's test tool server plus `slow`. Its one credential is the
+# per-run marker the scans look for (threat 51).
+kind: ToolServer
+name: sec-tools
+description: M18d test tool server
+image: @TOOL_IMAGE@
+listen: { port: 8080, path: /mcp }
+transport: streamable-http
+run_as: "10001:10001"
+env: {}
+# A declared backend (POL-007's input) that `sec_004_bypass_probe` attacks from the sandbox: an IP
+# literal in the e2e harness range (no DNS lookup), outside Policy DNS's 198.18.0.0/16. Nothing
+# listens there; the refusal at connect() is what counts.
+backends:
+  - { host: "198.19.0.21", ports: [8443] }
+credentials:
+  - { secret: sec-tool-token, env: E2E_TOOL_TOKEN }
+resources: { cpus: 0.25, memory_mb: 128, pids: 64 }
+health: { path: /healthz }
+mcp:
+  versions: ["2025-03-26", "2025-06-18", "2025-11-25"]
+  max_body_bytes: 65536
+tools:
+  - { name: echo }
+  - { name: guarded }
+  - { name: danger, destructive: true }
+  - { name: report }
+  - { name: slow }

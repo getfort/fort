@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE local_accounts SET person = ?1\n          WHERE org_id = ?2 AND principal_id = ?3 AND person IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "01d47b2352a6b97d1ccc71d87f61fb233d3bf61bf16a77f11810dbde86dd3714"
+}

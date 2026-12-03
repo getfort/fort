@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE agents SET desired = 'absent', deleted_at = ?1, updated_at = ?1\n             WHERE id = ?2 AND deleted_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "2653b7e09a29ec733ddc29c3ad2e18424864f58b663219f9dfb1ba3b5e6b7d95"
+}

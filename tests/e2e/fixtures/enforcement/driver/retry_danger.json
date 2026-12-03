@@ -1,0 +1,2 @@
+{ "version": 1, "run_id": "${run_id}", "server": "echo",
+  "steps": [ { "label": "danger-retry", "call": "danger", "args": { "n": 1 } } ] }

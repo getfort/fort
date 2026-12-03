@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT spec_json FROM tool_servers\n             WHERE project_id = ?1 AND desired = 'present' AND deleted_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "spec_json",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tool_servers",
+            "name": "spec_json"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "1ddcc3831842e3c43ab213b793f0dcf563cfd2fd7ffb22a3855a8d8f2eddf491"
+}

@@ -1,0 +1,92 @@
+// proto/fort/v1/tool_service.proto
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/common.proto";
+import "fort/v1/options.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+service ToolService {
+  rpc ListToolServers(ListToolServersRequest) returns (ListToolServersResponse) {
+    option (permission) = "tools:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project" };
+  }
+  rpc GetToolServer(GetToolServerRequest) returns (GetToolServerResponse) {
+    option (permission) = "tools:read";
+    option (scope) = { source: SCOPE_SOURCE_TOOL_SERVER, field: "tool_server_id" };
+  }
+  rpc ListToolSecrets(ListToolSecretsRequest) returns (ListToolSecretsResponse) {
+    option (permission) = "tools:read";                  // metadata only, never values
+    option (scope) = { source: SCOPE_SOURCE_PROJECT, field: "project" };
+  }
+  // First message MUST be `header`; then value chunks (<= 64 KiB total); then half-close.
+  // A second `header` is INVALID_ARGUMENT (the scope is checked on the first only).
+  rpc PutToolSecret(stream PutToolSecretRequest) returns (PutToolSecretResponse) {
+    option (permission) = "tools:manage";
+    option (scope) = { source: SCOPE_SOURCE_PROJECT, field: "header.project" };
+  }
+  rpc DeleteToolSecret(DeleteToolSecretRequest) returns (DeleteToolSecretResponse) {
+    option (permission) = "tools:manage";                // FAILED_PRECONDITION if referenced by the active bundle
+    option (scope) = { source: SCOPE_SOURCE_PROJECT, field: "project" };
+  }
+  rpc GetToolLogs(GetToolLogsRequest) returns (stream GetToolLogsResponse) {
+    option (permission) = "tools:manage";                // logs may contain sensitive data
+    option (scope) = { source: SCOPE_SOURCE_TOOL_SERVER, field: "tool_server_id" };
+  }
+  rpc RestartTool(RestartToolRequest) returns (RestartToolResponse) {
+    option (permission) = "tools:manage";                // forced rolling replace, same spec
+    option (scope) = { source: SCOPE_SOURCE_TOOL_SERVER, field: "tool_server_id" };
+  }
+}
+
+enum ToolServerState {               // semantics: doc 10
+  TOOL_SERVER_STATE_UNSPECIFIED = 0;
+  TOOL_SERVER_STATE_PENDING = 1;
+  TOOL_SERVER_STATE_STARTING = 2;
+  TOOL_SERVER_STATE_READY = 3;
+  TOOL_SERVER_STATE_FAILED = 4;
+  TOOL_SERVER_STATE_STOPPING = 5;
+  TOOL_SERVER_STATE_REMOVED = 6;
+}
+
+message ToolDescriptor {
+  string name = 1;
+  string fingerprint = 2;             // sha256 of the tool's JCS description (doc 10)
+}
+
+message ToolServer {
+  string id = 1;
+  string project_id = 2;
+  string name = 3;
+  string image_digest = 4;
+  ToolServerState state = 5;
+  string state_reason = 6;
+  string relay_path = 7;              // "/tools/<name>/mcp"
+  repeated ToolDescriptor tools = 8;
+  repeated string used_by_agents = 9; // agent names
+  google.protobuf.Timestamp state_time = 10;
+}
+
+message ListToolServersRequest { string project = 1; int32 page_size = 2; string page_token = 3; }
+message ListToolServersResponse { repeated ToolServer tool_servers = 1; string next_page_token = 2; }
+message GetToolServerRequest { string tool_server_id = 1; }
+message GetToolServerResponse { ToolServer tool_server = 1; }
+
+// Tool secrets (semantics, limits and sealing: design/10 §2.3–§2.4)
+enum ToolSecretKind { TOOL_SECRET_KIND_UNSPECIFIED = 0; TOOL_SECRET_KIND_OPAQUE = 1; TOOL_SECRET_KIND_REGISTRY = 2; }
+message ToolSecretMeta {
+  string project_id = 1; string name = 2; ToolSecretKind kind = 3; uint32 version = 4;
+  PrincipalRef created_by = 5; google.protobuf.Timestamp updated_time = 6;
+}
+message ListToolSecretsRequest { string project = 1; }
+message ListToolSecretsResponse { repeated ToolSecretMeta secrets = 1; }
+message ToolSecretHeader { string project = 1; string name = 2; ToolSecretKind kind = 3; string request_id = 4; }
+message PutToolSecretRequest { oneof part { ToolSecretHeader header = 1; bytes chunk = 2; } }
+message PutToolSecretResponse { ToolSecretMeta secret = 1; }          // value never echoed (API-002)
+message DeleteToolSecretRequest { string project = 1; string name = 2; }
+message DeleteToolSecretResponse {}
+message GetToolLogsRequest { string tool_server_id = 1; bool follow = 2; google.protobuf.Duration since = 3; uint32 tail_lines = 4; bool failed_startup = 5; }
+message GetToolLogsResponse { oneof part { bytes chunk = 1; Heartbeat heartbeat = 2; } bool failed_startup = 3; }   // confirmed on every selected data chunk
+message RestartToolRequest { string tool_server_id = 1; string request_id = 2; }
+message RestartToolResponse { ToolServer tool_server = 1; }

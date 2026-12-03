@@ -1,0 +1,3 @@
+# Asks `cargo xtask e2e` for the run's model CA and a supervisor image derived from the pinned one
+# with it (xtask/src/e2e/modelca.rs, SPA-612). The suite switches to it only around threats 42,
+# 48 and 49 (model_ca.rs). The file only has to exist.

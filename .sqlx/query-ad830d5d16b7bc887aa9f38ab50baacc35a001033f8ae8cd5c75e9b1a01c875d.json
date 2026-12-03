@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE sandboxes SET policy_version = ?1, policy_hash = ?2, bundle_hash = ?3,\n               intent_static_hash = ?4, intent_network_hash = ?5, last_op_id = ?6\n             WHERE sandbox_id = ?7 AND ended_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "ad830d5d16b7bc887aa9f38ab50baacc35a001033f8ae8cd5c75e9b1a01c875d"
+}

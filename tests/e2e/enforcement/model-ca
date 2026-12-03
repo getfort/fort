@@ -1,0 +1,3 @@
+# This suite starts a fake model server. `cargo xtask e2e` makes a CA for each run and a supervisor
+# image derived from the pinned one with that CA in its trust bundle (xtask/src/e2e/modelca.rs).
+# The file only has to exist.

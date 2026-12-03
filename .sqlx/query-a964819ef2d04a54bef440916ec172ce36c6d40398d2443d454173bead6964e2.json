@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO role_bindings(id,org_id,role,scope,scope_project_id,subject_kind,principal_id,subject_key,created_at,created_by) VALUES(?1,?2,?3,?4,?5,'local_user',?6,?6,?7,?8)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "a964819ef2d04a54bef440916ec172ce36c6d40398d2443d454173bead6964e2"
+}

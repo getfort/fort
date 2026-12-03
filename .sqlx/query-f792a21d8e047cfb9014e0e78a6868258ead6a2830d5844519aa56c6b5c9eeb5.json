@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM ocsf_seen WHERE metadata_uid IN (SELECT metadata_uid FROM ocsf_seen\n               WHERE seen_ms < ?1 ORDER BY seen_ms LIMIT ?2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "f792a21d8e047cfb9014e0e78a6868258ead6a2830d5844519aa56c6b5c9eeb5"
+}

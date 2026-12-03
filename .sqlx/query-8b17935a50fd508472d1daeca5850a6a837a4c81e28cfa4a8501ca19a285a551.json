@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE tool_servers SET status = ?1, status_reason = ?2, container_id = ?3,\n               restarts = ?4, updated_at = ?5,\n               deleted_at = CASE WHEN ?6 AND desired = 'absent' THEN coalesce(deleted_at, ?5)\n                 ELSE deleted_at END\n             WHERE id = ?7",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "8b17935a50fd508472d1daeca5850a6a837a4c81e28cfa4a8501ca19a285a551"
+}

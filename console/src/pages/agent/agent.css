@@ -1,0 +1,69 @@
+/* The Agent page (agent.png). */
+.fort-eyebrow { font-family: var(--mono); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-fg); }
+.fort-agent-head { align-items: flex-end; }
+.fort-agent-head__main { min-width: 0; }
+.fort-agent-head__title { display: flex; align-items: center; gap: var(--space-4); margin: var(--space-2) 0 var(--space-1); }
+.fort-agent-head__meta { margin: 0; color: var(--muted-fg); font-size: var(--text-lg); }
+.fort-agent-head__meta strong, .fort-agent-head__meta .fort-mono { color: var(--fg); }
+.fort-agent__grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--space-4); align-items: start; margin-bottom: var(--space-4); }
+.fort-agent .fort-card__head { align-items: center; }
+
+.fort-split { position: relative; display: inline-flex; }
+.fort-split > .fort-btn:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.fort-split > .fort-btn:nth-child(2) { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 0; padding-left: 9px; padding-right: 9px; }
+.fort-split__menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: var(--z-topbar); display: grid; min-width: 200px; padding: var(--space-1); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.fort-split__menu .fort-btn { justify-content: flex-start; }
+.fort-restart__lead { margin: 0 0 var(--space-4); color: var(--muted-fg); }
+
+.fort-cando { display: grid; grid-template-columns: 1fr 1fr; }
+.fort-cando__section { padding: var(--space-5); min-width: 0; }
+.fort-cando__section:nth-child(odd) { border-right: 1px solid var(--border); }
+.fort-cando__section:nth-child(n + 3) { border-top: 1px solid var(--border); }
+.fort-cando__title { display: flex; align-items: center; gap: var(--space-2); font-family: var(--mono); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: var(--space-3); }
+.fort-cando__dot { width: 8px; height: 8px; border-radius: 50%; }
+.fort-cando__section--allow .fort-cando__title { color: var(--allow-text); }
+.fort-cando__section--allow .fort-cando__dot { background: var(--allow); }
+.fort-cando__section--ask .fort-cando__title { color: var(--ask-text); }
+.fort-cando__section--ask .fort-cando__dot { background: var(--ask); }
+.fort-cando__section--deny .fort-cando__title { color: var(--deny-text); }
+.fort-cando__section--deny .fort-cando__dot { background: var(--deny); }
+.fort-cando__section--connect .fort-cando__title { color: var(--brand-strong); }
+.fort-cando__section--connect .fort-cando__dot { border: 1.5px solid var(--brand); }
+.fort-cando__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); font-family: var(--serif); font-size: 17px; }
+.fort-cando__list > li { position: relative; padding-left: 18px; }
+.fort-cando__list > li::before { content: "–"; position: absolute; left: 0; color: var(--muted-fg); }
+.fort-cando__list .fort-chip { font-size: 12px; vertical-align: 1px; }
+.fort-cando__sub { font-family: var(--sans); font-size: var(--text-sm); color: var(--muted-fg); }
+.fort-cando__rules { list-style: none; margin: 4px 0 0; padding: 0; font-size: var(--text-sm); color: var(--muted-fg); }
+.fort-cando__expiry { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-4); padding: 3px 10px; border-radius: var(--radius-sm); background: var(--ask-tint); color: var(--ask-text); font-size: var(--text-sm); font-weight: 600; }
+.fort-cando__warn { margin: var(--space-3) 0 var(--space-2); font-size: var(--text-sm); font-weight: 600; color: var(--ask-text); }
+.fort-cando__nothing { margin: var(--space-2) 0 0; padding-left: 18px; font-family: var(--serif); font-size: 17px; font-weight: 700; }
+.fort-cando__none { margin: 0; color: var(--muted-fg); font-size: var(--text-sm); }
+.fort-cando__loading { padding: var(--space-5); }
+.fort-cando__bundle { font-family: var(--mono); font-size: var(--text-sm); color: var(--muted-fg); white-space: nowrap; }
+
+.fort-facts { margin: 0; display: grid; }
+.fort-facts__row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-3); padding: 7px 0; border-bottom: 1px solid var(--border); align-items: center; }
+.fort-facts__row:last-child { border-bottom: 0; }
+.fort-facts dt { color: var(--muted-fg); }
+.fort-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.fort-facts__from { color: var(--muted-fg); font-size: var(--text-sm); }
+.fort-facts__none { color: var(--muted-fg); }
+.fort-facts__state { display: inline-flex; align-items: center; gap: 6px; }
+.fort-facts__state strong { font-family: var(--mono); font-size: var(--text-sm); letter-spacing: 0.06em; }
+.fort-facts__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted-fg); }
+.fort-facts__state--allow strong { color: var(--allow-text); }
+.fort-facts__state--allow .fort-facts__dot { background: var(--allow); }
+.fort-facts__state--deny strong { color: var(--deny-text); }
+.fort-facts__state--deny .fort-facts__dot { background: var(--deny); }
+.fort-facts__state--ask strong { color: var(--ask-text); }
+.fort-facts__state--ask .fort-facts__dot { background: var(--ask); }
+
+.fort-activity__none { color: var(--muted-fg); }
+.fort-activity__outcome .fort-mono { margin-left: 4px; }
+.fort-activity__items { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: var(--text-sm); }
+.fort-activity__items li { display: flex; align-items: center; gap: var(--space-2); min-height: 22px; }
+
+@media (max-width: 1200px) {
+  .fort-agent__grid { grid-template-columns: minmax(0, 1fr); }
+}

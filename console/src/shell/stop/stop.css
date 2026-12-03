@@ -1,0 +1,15 @@
+/* The stop and release dialogs (stop.png). */
+.fort-effects { list-style: none; margin: 0 0 var(--space-5); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; }
+.fort-effects__item { display: flex; align-items: flex-start; gap: var(--space-4); padding: var(--space-3) var(--space-4); }
+.fort-effects__item + .fort-effects__item { border-top: 1px solid var(--border); }
+.fort-effects__icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin-top: 2px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); color: var(--deny); }
+.fort-effects__title { font-weight: 600; font-size: var(--text-lg); }
+.fort-effects__text { color: var(--muted-fg); font-size: var(--text-sm); }
+.fort-stop__spacer { flex: 1; }
+.fort-stop__lead { margin: 0 0 var(--space-4); color: var(--muted-fg); }
+.fort-stop__done { display: grid; gap: var(--space-3); }
+.fort-stop__done .fort-notice { border-radius: var(--radius); }
+.fort-stop__note { margin: 0; color: var(--muted-fg); font-size: var(--text-sm); }
+.fort-dialog .fort-notice { border-radius: var(--radius); margin-bottom: var(--space-4); }
+.fort-effects__admin { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.fort-effects__admin .fort-btn { color: var(--brand); padding: 0 6px; }

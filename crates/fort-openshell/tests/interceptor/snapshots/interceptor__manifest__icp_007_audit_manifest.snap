@@ -1,0 +1,119 @@
+---
+source: crates/fort-openshell/tests/interceptor/manifest.rs
+expression: audit
+---
+Manifest {
+    name: "fort-audit",
+    failure_policy: "fail_open",
+    provider_profiles: false,
+    expected_audience: "urn:openshell:extension:interceptor:fort-audit",
+    protocol: (
+        1,
+        0,
+    ),
+    implementation_name: "fort/interceptor",
+    supported: [
+        "openshell.gateway-interceptor.contract",
+    ],
+    required: [
+        "openshell.gateway-interceptor.contract",
+    ],
+    bindings: [
+        Binding {
+            id: "arc-pc-create-sandbox",
+            rpc: "openshell.v1.OpenShell/CreateSandbox",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-delete-sandbox",
+            rpc: "openshell.v1.OpenShell/DeleteSandbox",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-update-config",
+            rpc: "openshell.v1.OpenShell/UpdateConfig",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-create-provider",
+            rpc: "openshell.v1.OpenShell/CreateProvider",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-update-provider",
+            rpc: "openshell.v1.OpenShell/UpdateProvider",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-delete-provider",
+            rpc: "openshell.v1.OpenShell/DeleteProvider",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-import-provider-profiles",
+            rpc: "openshell.v1.OpenShell/ImportProviderProfiles",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-update-provider-profiles",
+            rpc: "openshell.v1.OpenShell/UpdateProviderProfiles",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-delete-provider-profile",
+            rpc: "openshell.v1.OpenShell/DeleteProviderProfile",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-configure-provider-refresh",
+            rpc: "openshell.v1.OpenShell/ConfigureProviderRefresh",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-rotate-provider-credential",
+            rpc: "openshell.v1.OpenShell/RotateProviderCredential",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+        Binding {
+            id: "arc-pc-delete-provider-refresh",
+            rpc: "openshell.v1.OpenShell/DeleteProviderRefresh",
+            phases: [
+                "GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT",
+            ],
+            failure_policy: "fail_open",
+        },
+    ],
+}

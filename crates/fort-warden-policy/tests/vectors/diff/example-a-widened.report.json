@@ -1,0 +1,36 @@
+{
+  "changes": [
+    {
+      "after": [
+        "describe_deployment",
+        "list_deployments",
+        "query_metrics",
+        "restart_deployment"
+      ],
+      "agent": "sre-agent",
+      "before": [
+        "describe_deployment",
+        "list_deployments",
+        "query_metrics"
+      ],
+      "class": "widening",
+      "code": "D154",
+      "column": 1,
+      "file": "sre/rulesets/ops-read.yaml",
+      "line": 1,
+      "message": "rule sre/rulesets/ops-read#allow-reads: tool set changed",
+      "project": "sre",
+      "rule": "sre/rulesets/ops-read#allow-reads"
+    }
+  ],
+  "from": {
+    "bundle_hash": "sha256:a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0",
+    "ir_hash": "sha256:aa3a446899a9d5833f8ca5967c44ab1eaf4521dbd18c59e7c3c2ef1f7aaf21ac"
+  },
+  "semantic_change": true,
+  "to": {
+    "bundle_hash": "sha256:a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0",
+    "ir_hash": "sha256:9a55d415157d401188d985cfef58466d0e1d6e6fd1e733be9a318afd96cc8f73"
+  },
+  "widenings": 1
+}

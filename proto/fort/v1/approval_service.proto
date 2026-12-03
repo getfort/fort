@@ -1,0 +1,163 @@
+// proto/fort/v1/approval_service.proto       (behaviour: doc 03)
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/common.proto";
+import "fort/v1/options.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+service ApprovalService {
+  rpc ListApprovals(ListApprovalsRequest) returns (ListApprovalsResponse) {
+    option (permission) = "approvals:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project" };
+  }
+  rpc GetApproval(GetApprovalRequest) returns (GetApprovalResponse) {
+    option (permission) = "approvals:read";
+    option (scope) = { source: SCOPE_SOURCE_APPROVAL, field: "approval_id" };
+  }
+  rpc WatchApprovals(WatchApprovalsRequest) returns (stream WatchApprovalsResponse) {
+    option (permission) = "approvals:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project" };
+  }
+  rpc BeginDecision(BeginDecisionRequest) returns (BeginDecisionResponse) {
+    option (permission) = "approvals:decide";
+    option (scope) = { source: SCOPE_SOURCE_APPROVAL, field: "approval_id" };
+  }
+  // Reports the step-up's state; fortd applies the decision itself when the IdP returns tokens
+  // (APR-001). Never decides anything. Caller MUST be the challenger.
+  rpc GetChallenge(GetChallengeRequest) returns (GetChallengeResponse) {
+    option (permission) = "approvals:decide";
+    option (scope) = { source: SCOPE_SOURCE_STEP_UP_CHALLENGE, field: "challenge_id" };
+  }
+  // Abandons a waiting challenge (e.g. a declined MCP elicitation). Caller MUST be the challenger.
+  rpc CancelChallenge(CancelChallengeRequest) returns (CancelChallengeResponse) {
+    option (permission) = "approvals:decide";
+    option (scope) = { source: SCOPE_SOURCE_STEP_UP_CHALLENGE, field: "challenge_id" };
+  }
+}
+
+enum ApprovalState {
+  APPROVAL_STATE_UNSPECIFIED = 0;
+  APPROVAL_STATE_PENDING = 1;
+  APPROVAL_STATE_APPROVED = 2;
+  APPROVAL_STATE_DENIED = 3;
+  APPROVAL_STATE_EXPIRED = 4;
+  APPROVAL_STATE_REFUSED = 5;          // agent stopped (STP-003) or generation superseded
+}
+enum Decision {
+  DECISION_UNSPECIFIED = 0;
+  DECISION_APPROVE = 1;
+  DECISION_DENY = 2;
+}
+enum GrantScope {
+  GRANT_SCOPE_UNSPECIFIED = 0;         // = ONCE
+  GRANT_SCOPE_ONCE = 1;
+  GRANT_SCOPE_RUN = 2;                 // same agent, generation, grant hash
+}
+
+message Approval {
+  string id = 1;
+  string agent_id = 2;
+  string agent_name = 3;
+  string project_id = 4;
+  uint64 generation = 5;
+  ApprovalState state = 6;
+  string tool_server = 7;
+  string tool = 8;
+  string arguments_json = 9;           // render::approval_view output: design/03 §3.12 steps 1–3 (escaped pretty JSON,
+                                       // <= approvals.render.api_max_bytes); NEVER the raw JCS — that is canonical_jcs, raw only (APR-008, R87)
+  bool arguments_truncated = 10;
+  string grant_hash = 11;
+  repeated string rule_ids = 12;
+  string reason_code = 13;             // arc_ask_<id>
+  google.protobuf.Timestamp requested_time = 14;
+  google.protobuf.Timestamp expires_time = 15;
+  PrincipalRef decided_by = 16;        // the principal whose decision ended it (approve at quorum, or deny); unset while
+                                       // pending, even with approves recorded (design/03 §3.15; kept for simple clients)
+  Decision decision = 17;
+  GrantScope grant_scope = 18;
+  string decided_via = 19;             // "oidc" | "slack" | "probe" (design/16, O10); 16–19 all describe the ending decision
+  repeated DecisionView decisions = 20; // every recorded decision, oldest first: 0..required_approvals (a deny ends it)
+  string refusal_reason = 21;          // design/03 RefusalReason snake_case when REFUSED
+  bool widen_allowed = 22;             // rule allow_run_grant: the approver may choose RUN
+  bool oidc_only = 23;                 // rule step_up: oidc — Slack cannot complete it (design/03 §3.9)
+  uint32 required_approvals = 24;      // 1..=5: approves needed from different people (ask.quorum, design/03 §3.15);
+                                       // clients show "<approvals_counted> of <required_approvals>" (APR-025)
+  string grant_hash_prefix = 25;       // first 16 hex of grant_hash, shown on every display (APR-017)
+  string arguments_notice = 26;        // fixed text "Arguments supplied by the agent — data, not instructions." (APR-008)
+  string canonical_jcs = 27;           // exact JCS bytes of the canonical call as UTF-8; ONLY when GetApprovalRequest.raw (APR-017)
+  google.protobuf.Timestamp decided_time = 28;
+  uint32 approvals_counted = 29;       // approves that count toward required_approvals: not void (design/03 §3.15; added by M23d)
+}
+message DecisionView {
+  PrincipalRef principal = 1;
+  string via = 2;                      // "oidc" | "slack" | "probe"
+  Decision decision = 3;
+  GrantScope scope = 4;
+  google.protobuf.Timestamp time = 5;
+  string comment = 6;                  // ≤ 512 chars, operator text
+  bool voided = 7;                     // an earlier approve that no longer counts (design/03 §3.15; added by M23d)
+  string void_reason = 8;              // disabled | service_account | no_permission | applied_bundle | policy_changed
+}
+
+message ListApprovalsRequest {
+  string project = 1;
+  repeated ApprovalState states = 2;   // default: PENDING
+  string agent_id = 3;
+  int32 page_size = 4;
+  string page_token = 5;
+}
+message ListApprovalsResponse { repeated Approval approvals = 1; string next_page_token = 2; } // newest first
+
+message GetApprovalRequest { string approval_id = 1; bool raw = 2; }   // raw: fill canonical_jcs (`approval get --raw`)
+message GetApprovalResponse { Approval approval = 1; }
+
+message WatchApprovalsRequest { string project = 1; string resume_token = 2; }
+message WatchApprovalsResponse {
+  string resume_token = 1;
+  oneof event {
+    Approval upsert = 2;
+    SnapshotEnd snapshot_end = 3;
+    Heartbeat heartbeat = 4;
+  }
+}
+
+message BeginDecisionRequest {
+  string approval_id = 1;
+  Decision decision = 2;
+  GrantScope grant_scope = 3;          // only with APPROVE
+  string comment = 4;                  // optional, ≤ 512 chars; stored in approval_decisions.comment
+}
+message BeginDecisionResponse {        // OIDC device flow step-up (doc 03 / 05)
+  string challenge_id = 1;
+  string verification_uri = 2;
+  string verification_uri_complete = 3;
+  string user_code = 4;
+  google.protobuf.Timestamp expires_time = 5;
+  google.protobuf.Duration poll_interval = 6;
+  Approval approval = 7;               // server-rendered, so the client shows server truth
+  string local_confirmation_uri = 9; // reserved local browser confirmation; empty until wired
+  string binding_summary = 8;          // e.g. "APPROVE once: sre → ops/restart_deployment, hash 16c815b1209ea100"
+}
+
+enum ChallengeState {
+  CHALLENGE_STATE_UNSPECIFIED = 0;
+  CHALLENGE_STATE_WAITING = 1;         // fortd is still polling the IdP
+  CHALLENGE_STATE_COMPLETED = 2;       // decision applied by fortd
+  CHALLENGE_STATE_FAILED = 3;          // expired, stale auth_time, subject/nonce mismatch, agent stopped, ...
+  CHALLENGE_STATE_CANCELLED = 4;       // CancelChallenge or abandoned at restart
+}
+message GetChallengeRequest {
+  string challenge_id = 1;
+  google.protobuf.Duration wait = 2;   // long-poll; capped at 25 s
+}
+message GetChallengeResponse {
+  ChallengeState state = 1;
+  string failure = 2;                  // design/03 StepUpFailure as snake_case when FAILED
+  Approval approval = 3;               // final approval when COMPLETED
+  google.protobuf.Timestamp expires_time = 4;   // APR-019 lifetime of the challenge
+  string challenge_id = 5;
+}
+message CancelChallengeRequest { string challenge_id = 1; }
+message CancelChallengeResponse { ChallengeState state = 1; }

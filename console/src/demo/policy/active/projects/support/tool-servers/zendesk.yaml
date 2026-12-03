@@ -1,0 +1,14 @@
+kind: ToolServer
+name: zendesk
+description: Read and route Zendesk tickets
+image: registry.acme.example/tools/zendesk-tools@sha256:0c2e4a6b8d1f35790c2e4a6b8d1f35790c2e4a6b8d1f35790c2e4a6b8d1f3579
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+credentials:
+  - { secret: zendesk-token, env: ZENDESK_TOKEN }
+backends:
+  - { host: acme.zendesk.example, ports: [443] }
+tools:
+  - { name: get_ticket }
+  - { name: tag_ticket }
+  - { name: assign_ticket }

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO tool_servers (id, org_id, project_id, name, image_digest, spec_json,\n           spec_version, spec_hash, desired, status, created_at, updated_at)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'present', 'pulling', ?9, ?9)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "1d48ebb30a02531e3d414e01f20fd9cf38ff2163d6462b54b150fe85815e4c8f"
+}

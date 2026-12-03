@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM principals WHERE org_id = ?1 AND oidc_iss = ?2 AND oidc_sub = ?3 AND kind = 'user'",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8f63e4e318312acec70d3cd16c4ef10b64b681a7aabe256ac64637972bd94ba5"
+}

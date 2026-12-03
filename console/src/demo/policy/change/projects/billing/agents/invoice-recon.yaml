@@ -1,0 +1,21 @@
+kind: Agent
+name: invoice-recon
+description: Reconciles invoices against the payment provider every night
+image: registry.acme.example/agents/invoice-recon@sha256:c5a7e9b1d3f20864c5a7e9b1d3f20864c5a7e9b1d3f20864c5a7e9b1d3f20864
+command: ["/usr/local/bin/python3.12", "-m", "recon"]
+binaries: ["/usr/local/bin/python3.12"]
+resources: { cpus: 1.0, memory_mb: 1024 }
+restart: on_failure
+providers: [bedrock]
+egress:
+  - name: payments-api
+    host: api.payments.acme.example
+    ports: [443]
+    access: read-only
+  - name: fx-rates
+    host: api.fxrates.acme.example
+    ports: [443]
+    access: read-only
+tool_access:
+  - server: billing-db
+    rulesets: [db]

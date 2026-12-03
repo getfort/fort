@@ -1,0 +1,10 @@
+# A driver behind a target-specific dependency still counts (cargo tree --target all).
+expect = [
+  "ARC-003: crate fort-warden-inspect depends on sqlx (no I/O, no async runtime)",
+  "ARC-009: crate fort-warden-inspect depends on a database driver (sqlx; only fort-store may)",
+]
+
+[vendor.sqlx]
+[crates.fort-core]
+[crates.fort-warden-inspect]
+manifest = "[dependencies]\nfort-core.workspace = true\n[target.'cfg(unix)'.dependencies]\nsqlx.workspace = true"

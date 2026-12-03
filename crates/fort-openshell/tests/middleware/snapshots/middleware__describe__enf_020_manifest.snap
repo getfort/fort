@@ -1,0 +1,26 @@
+---
+source: crates/fort-openshell/tests/middleware/describe.rs
+expression: m
+---
+Manifest {
+    name: "fort-mcp",
+    bindings: [
+        (
+            "SUPERVISOR_MIDDLEWARE_OPERATION_HTTP_REQUEST",
+            "SUPERVISOR_MIDDLEWARE_PHASE_PRE_CREDENTIALS",
+            1048576,
+        ),
+    ],
+    expected_audience: "urn:openshell:extension:middleware:fort-mcp",
+    protocol: (
+        1,
+        0,
+    ),
+    implementation_name: "fort/mcp-gate",
+    supported: [
+        "openshell.supervisor-middleware.contract",
+    ],
+    required: [
+        "openshell.supervisor-middleware.contract",
+    ],
+}

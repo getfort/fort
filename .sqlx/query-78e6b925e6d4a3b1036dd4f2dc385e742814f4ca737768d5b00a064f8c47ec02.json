@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE applies SET state = 'aborted', finished_at = ?1, abort_reason = ?2\n             WHERE id = ?3 AND state = 'staged'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "78e6b925e6d4a3b1036dd4f2dc385e742814f4ca737768d5b00a064f8c47ec02"
+}

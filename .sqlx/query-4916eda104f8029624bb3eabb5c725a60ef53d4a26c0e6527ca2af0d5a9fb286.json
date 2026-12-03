@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE tokens SET revoked_at = ?1, revoked_by = ?2\n         WHERE principal_id = ?3 AND revoked_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "4916eda104f8029624bb3eabb5c725a60ef53d4a26c0e6527ca2af0d5a9fb286"
+}

@@ -1,0 +1,47 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT stream_id AS \"stream_id!\", min(seq) AS \"min!: i64\", max(seq) AS \"max!: i64\",\n           count(*) AS \"n!: i64\" FROM checkpoints GROUP BY stream_id ORDER BY stream_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "stream_id!",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "checkpoints",
+            "name": "stream_id"
+          }
+        }
+      },
+      {
+        "name": "min!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "max!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a4b9dcbff4539e253349168382b2014820601c5eb66830d7a92597381c153492"
+}

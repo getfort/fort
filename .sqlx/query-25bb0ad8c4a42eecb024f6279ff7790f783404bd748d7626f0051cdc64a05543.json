@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM ledger_checkpoint_heads WHERE org_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "25bb0ad8c4a42eecb024f6279ff7790f783404bd748d7626f0051cdc64a05543"
+}

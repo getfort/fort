@@ -1,0 +1,98 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT stream_id, seq, head_hash, checkpoint_jcs, signature, key_id, ts_ms FROM checkpoints\n         WHERE stream_id = ?1 AND seq >= ?2 AND seq <= ?3 ORDER BY seq",
+  "describe": {
+    "columns": [
+      {
+        "name": "stream_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "checkpoints",
+            "name": "stream_id"
+          }
+        }
+      },
+      {
+        "name": "seq",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "checkpoints",
+            "name": "seq"
+          }
+        }
+      },
+      {
+        "name": "head_hash",
+        "ordinal": 2,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "checkpoints",
+            "name": "head_hash"
+          }
+        }
+      },
+      {
+        "name": "checkpoint_jcs",
+        "ordinal": 3,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "checkpoints",
+            "name": "checkpoint_jcs"
+          }
+        }
+      },
+      {
+        "name": "signature",
+        "ordinal": 4,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "checkpoints",
+            "name": "signature"
+          }
+        }
+      },
+      {
+        "name": "key_id",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "checkpoints",
+            "name": "key_id"
+          }
+        }
+      },
+      {
+        "name": "ts_ms",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "checkpoints",
+            "name": "ts_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "e6751540b284126ee7b942b8a405431b35ada048a4af01a8cddc88ce756c818b"
+}

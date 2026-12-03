@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE projects SET state = ?1, state_reason = ?2, updated_at = ?3,\n               deleted_at = CASE WHEN ?5 THEN coalesce(deleted_at, ?3) ELSE deleted_at END\n             WHERE id = ?4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "5e1a69cdd2b1b7cea8443046181b781478279fa58712418f677956de59f732cc"
+}

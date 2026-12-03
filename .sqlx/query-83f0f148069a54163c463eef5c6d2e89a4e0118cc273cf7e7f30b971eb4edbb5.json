@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE ledger_meta SET value = '1' WHERE key = 'purge_in_progress'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "83f0f148069a54163c463eef5c6d2e89a4e0118cc273cf7e7f30b971eb4edbb5"
+}

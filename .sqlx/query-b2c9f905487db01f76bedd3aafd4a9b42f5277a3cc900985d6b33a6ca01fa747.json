@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT d.principal_id AS \"principal_id!\",p.disabled_at FROM approval_decisions d LEFT JOIN local_accounts l ON l.principal_id=d.principal_id AND l.org_id=d.org_id LEFT JOIN principals p ON p.id=d.principal_id WHERE d.approval_id=?1 AND d.via='local_password' AND d.decision='approve' AND d.voided_at IS NULL AND (l.principal_id IS NULL OR l.state<>'active' OR l.person IS NULL OR p.kind<>'local_user' OR p.disabled_at IS NOT NULL OR d.local_credential_epoch IS NOT l.credential_epoch)",
+  "describe": {
+    "columns": [
+      {
+        "name": "principal_id!",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approval_decisions",
+            "name": "principal_id"
+          }
+        }
+      },
+      {
+        "name": "disabled_at",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "principals",
+            "name": "disabled_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "b2c9f905487db01f76bedd3aafd4a9b42f5277a3cc900985d6b33a6ca01fa747"
+}

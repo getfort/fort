@@ -1,0 +1,14 @@
+kind: ToolServer
+name: merchants
+description: Merchant accounts and KYC records
+image: registry.sorami-pay.example/tools/merchants@sha256:9e6f2b159e6f2b159e6f2b159e6f2b159e6f2b159e6f2b159e6f2b159e6f2b15
+listen: { port: 8080, path: /mcp }
+run_as: "10001:10001"
+credentials:
+  - { secret: merchants-api-token, env: API_TOKEN }
+backends:
+  - { host: merchants.internal.sorami-pay.example, ports: [443] }
+tools:
+  - { name: get_merchant }
+  - { name: get_kyc_documents }
+  - { name: freeze_merchant, destructive: true }

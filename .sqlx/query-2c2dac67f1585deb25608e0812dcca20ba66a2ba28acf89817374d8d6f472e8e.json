@@ -1,0 +1,194 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT sandbox_id, org_id, agent_id, generation, sandbox_name, workspace,\n               policy_version, policy_hash, bundle_hash, intent_static_hash, intent_network_hash,\n               last_op_id, adopted, created_at, ended_at\n             FROM sandboxes WHERE agent_id = ?1 AND ended_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "sandbox_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "sandbox_id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "agent_id",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "name": "generation",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "generation"
+          }
+        }
+      },
+      {
+        "name": "sandbox_name",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "sandbox_name"
+          }
+        }
+      },
+      {
+        "name": "workspace",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "workspace"
+          }
+        }
+      },
+      {
+        "name": "policy_version",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "policy_version"
+          }
+        }
+      },
+      {
+        "name": "policy_hash",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "policy_hash"
+          }
+        }
+      },
+      {
+        "name": "bundle_hash",
+        "ordinal": 8,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "bundle_hash"
+          }
+        }
+      },
+      {
+        "name": "intent_static_hash",
+        "ordinal": 9,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "intent_static_hash"
+          }
+        }
+      },
+      {
+        "name": "intent_network_hash",
+        "ordinal": 10,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "intent_network_hash"
+          }
+        }
+      },
+      {
+        "name": "last_op_id",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "last_op_id"
+          }
+        }
+      },
+      {
+        "name": "adopted",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "adopted"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 13,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "ended_at",
+        "ordinal": 14,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "sandboxes",
+            "name": "ended_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "2c2dac67f1585deb25608e0812dcca20ba66a2ba28acf89817374d8d6f472e8e"
+}

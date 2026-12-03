@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO local_setup_tickets(hash,org_id,principal_id,credential_epoch,created_at,expires_at) VALUES(?1,?2,?3,?4,?5,?6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "bd382ecfb5bb704f888cf0dc894346fcdbdecfc9a4454ad3324064d579bf7d10"
+}

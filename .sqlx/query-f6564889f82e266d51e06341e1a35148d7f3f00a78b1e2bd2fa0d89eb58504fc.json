@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO agent_legacy_wideners (org_id, agent_id, apply_id) VALUES (?1, ?2, ?3)\n                 ON CONFLICT (agent_id, apply_id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "f6564889f82e266d51e06341e1a35148d7f3f00a78b1e2bd2fa0d89eb58504fc"
+}

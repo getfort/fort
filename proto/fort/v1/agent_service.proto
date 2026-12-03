@@ -1,0 +1,155 @@
+// proto/fort/v1/agent_service.proto
+syntax = "proto3";
+package fort.v1;
+
+import "fort/v1/common.proto";
+import "fort/v1/options.proto";
+import "google/protobuf/timestamp.proto";
+
+service AgentService {
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse) {
+    option (permission) = "agents:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project" };
+  }
+  rpc GetAgent(GetAgentRequest) returns (GetAgentResponse) {
+    option (permission) = "agents:read";
+    option (scope) = { source: SCOPE_SOURCE_AGENT, field: "agent_id" };
+  }
+  rpc WatchAgents(WatchAgentsRequest) returns (stream WatchAgentsResponse) {
+    option (permission) = "agents:read";
+    option (scope) = { source: SCOPE_SOURCE_LIST, field: "project" };
+  }
+  rpc RestartAgent(RestartAgentRequest) returns (RestartAgentResponse) {
+    option (permission) = "agents:restart";
+    option (scope) = { source: SCOPE_SOURCE_AGENT, field: "agent_id" };
+  }
+  rpc StopAgent(StopAgentRequest) returns (StopAgentResponse) {
+    option (permission) = "agents:stop";
+    option (scope) = { source: SCOPE_SOURCE_AGENT, field: "agent_id" };
+  }
+  rpc StopAll(StopAllRequest) returns (StopAllResponse) {
+    option (permission) = "agents:stop";           // must be bound at global scope (STP-004)
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc ReleaseAgent(ReleaseAgentRequest) returns (ReleaseAgentResponse) {
+    option (permission) = "system:admin";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+  rpc ReleaseAll(ReleaseAllRequest) returns (ReleaseAllResponse) {
+    option (permission) = "system:admin";
+    option (scope) = { source: SCOPE_SOURCE_GLOBAL };
+  }
+}
+
+// Per-agent state (§3.4). Wire names mirror fort-core::AgentState.
+enum AgentState {
+  AGENT_STATE_UNSPECIFIED = 0;
+  AGENT_STATE_PENDING = 1;
+  AGENT_STATE_CREATING = 2;
+  AGENT_STATE_RUNNING = 3;
+  AGENT_STATE_UPDATING = 4;
+  AGENT_STATE_RESTARTING = 5;
+  AGENT_STATE_CRASHED = 6;
+  AGENT_STATE_STOPPING = 7;
+  AGENT_STATE_STOPPED = 8;
+  AGENT_STATE_DELETING = 9;
+  AGENT_STATE_DELETED = 10;
+  AGENT_STATE_FAILED = 11;
+  AGENT_STATE_COMPLETED = 12;
+}
+
+enum StopScope {
+  STOP_SCOPE_UNSPECIFIED = 0;   // not stopped
+  STOP_SCOPE_AGENT = 1;
+  STOP_SCOPE_ALL = 2;
+}
+
+message Agent {
+  string id = 1;
+  string project_id = 2;
+  string project_name = 3;
+  string name = 4;
+  string image_digest = 5;
+  uint64 generation = 6;
+  AgentState state = 7;
+  string state_reason = 8;                 // ^[a-z][a-z0-9_]{0,63}$ or ""
+  StopScope stop_scope = 9;
+  string sandbox_id = 10;                  // "" when no live sandbox
+  string sandbox_name = 11;
+  uint32 policy_version = 12;              // OpenShell revision version
+  string policy_hash = 13;                 // OpenShell revision hash (gateway's)
+  string bundle_hash = 14;                 // bundle that last changed this agent's runtime
+  string intent_hash = 15;                 // sha256 of the agent's RuntimeIntent
+  uint32 restart_count = 16;               // OpenShell consecutive restarts
+  optional int32 last_exit_code = 17;
+  repeated string providers = 18;
+  repeated string tool_servers = 19;       // tool server names
+  repeated string binaries = 20;
+  google.protobuf.Timestamp created_time = 21;
+  google.protobuf.Timestamp state_time = 22;
+  google.protobuf.Timestamp next_attempt_time = 23;  // backoff deadline when set
+  // sha256:<hex> of the intent the live sandbox was created or last updated with (the live
+  // sandbox row's hash); "" when there is no live sandbox. Equal to intent_hash once the
+  // sandbox has caught up with the desired intent.
+  string deployed_intent_hash = 24;
+}
+
+message ListAgentsRequest {
+  string project = 1;                      // optional filter
+  repeated AgentState states = 2;          // optional filter
+  int32 page_size = 3;
+  string page_token = 4;
+  bool include_deleted = 5;
+}
+message ListAgentsResponse {               // ordered by (project_name, name)
+  repeated Agent agents = 1;
+  string next_page_token = 2;
+}
+
+message GetAgentRequest { string agent_id = 1; }
+message GetAgentResponse { Agent agent = 1; }
+
+message WatchAgentsRequest {
+  string project = 1;                      // optional filter
+  repeated string agent_ids = 2;           // optional filter
+  string resume_token = 3;                 // from a previous response; "" = full snapshot
+}
+message WatchAgentsResponse {
+  string resume_token = 1;                 // "<boot_id>.<revision>"
+  oneof event {
+    Agent upsert = 2;
+    string removed_agent_id = 3;           // left the filter or authorisation
+    SnapshotEnd snapshot_end = 4;          // initial snapshot complete
+    Heartbeat heartbeat = 5;
+  }
+}
+
+enum RestartMode {
+  RESTART_MODE_UNSPECIFIED = 0;            // = RECREATE
+  RESTART_MODE_RECREATE = 1;               // new sandbox, generation + 1
+  RESTART_MODE_IN_PLACE = 2;               // StopSandbox + StartSandbox, same generation
+}
+message RestartAgentRequest {
+  string agent_id = 1;
+  RestartMode mode = 2;
+  string request_id = 3;                   // API-007
+}
+message RestartAgentResponse { Agent agent = 1; }
+
+message StopAgentRequest {
+  string agent_id = 1;
+  string reason = 2;                       // free text, stored in ledger; "" = none, longer than 256 chars is truncated (StopReason::sanitized), never refused
+  string request_id = 3;
+}
+message StopAgentResponse {
+  Agent agent = 1;                         // stop already effective in the gate (STP-001)
+  bool runtime_stop_pending = 2;           // StopSandbox not yet observed
+}
+
+message StopAllRequest { string reason = 1; string request_id = 2; }   // reason as StopAgentRequest
+message StopAllResponse { string stop_id = 1; uint32 affected_agents = 2; uint32 approvals_refused = 3; bool persisted = 4; }
+
+message ReleaseAgentRequest { string agent_id = 1; string reason = 2; string request_id = 3; }   // reason as StopAgentRequest
+message ReleaseAgentResponse { uint32 released = 1; }
+message ReleaseAllRequest { string reason = 1; string request_id = 2; }   // releases the global stop only
+message ReleaseAllResponse { uint32 released = 1; }

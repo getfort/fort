@@ -1,0 +1,17 @@
+# The verify-only build of the ledger depends on core only (architecture §B).
+expect = ["ARC-017: fort-ledger with feature verify-only may not depend on fort-store (architecture §B)"]
+
+[crates.fort-core]
+[crates.fort-store]
+manifest = "[dependencies]\nfort-core.workspace = true"
+[crates.fort-ledger]
+workspace_dep = '{ path = "crates/fort-ledger", default-features = false }'
+manifest = '''
+[dependencies]
+fort-core.workspace = true
+fort-store = { workspace = true, optional = true }
+[features]
+default = ["store"]
+store = ["dep:fort-store"]
+verify-only = ["dep:fort-store"]
+'''

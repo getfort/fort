@@ -1,0 +1,4 @@
+# file: projects/p/project.yaml
+# expect: E0206
+kind: Project
+name: q

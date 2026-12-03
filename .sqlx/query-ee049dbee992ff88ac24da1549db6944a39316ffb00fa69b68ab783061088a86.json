@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO runtime_ops (id, org_id, kind, agent_id, project_id, generation, target,\n           payload_digest, state, attempts, last_error, created_at, updated_at)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'issued', 0, '', ?9, ?9)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "ee049dbee992ff88ac24da1549db6944a39316ffb00fa69b68ab783061088a86"
+}

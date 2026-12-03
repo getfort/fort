@@ -1,0 +1,5 @@
+# file: projects/p/project.yaml
+# expect: E0702
+kind: Project
+name: p
+users: [alice]

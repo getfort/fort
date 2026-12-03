@@ -1,0 +1,7 @@
+# A target-specific normal dependency counts as production (TLH-014).
+expect = ["TLH-014: fort-api's production build enables fort-toolhost's `test-support` feature (fort-api -> fort-toolhost); only [dev-dependencies] may (TLH-014)"]
+
+[crates.fort-toolhost]
+manifest = "[features]\ntest-support = []"
+[crates.fort-api]
+manifest = "[target.'cfg(unix)'.dependencies]\nfort-toolhost = { workspace = true, features = [\"test-support\"] }"

@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT p.name, a.deleted_at, (SELECT l.value FROM labels l WHERE l.org_id = a.org_id\n               AND l.entity_kind = 'agent' AND l.entity_id = a.id AND l.key = ?2) AS run\n             FROM agents a JOIN projects p ON p.id = a.project_id WHERE a.id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "name",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "projects",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "deleted_at",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "deleted_at"
+          }
+        }
+      },
+      {
+        "name": "run",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "labels",
+            "name": "value"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "bb9a34c45c9820ce9aad16154e795a6856530770ed54ad9e03de5b1993e12cd0"
+}

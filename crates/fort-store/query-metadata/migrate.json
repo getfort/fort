@@ -1,0 +1,7 @@
+{
+  "evidence": "`migrate::applied_or_new(&SqliteDb)` reads sqlite_master and the migration history; startup migration calls it for Db::State and Db::Ledger alike, so both descriptions are validated.",
+  "calls": [
+    {"path": "crates/fort-store/src/sqlite/migrate.rs", "ordinal": 1, "hash": "9efd1990fb86271823868cef43e70589eb86345ad75742198556ad2e03f4f989", "owner": "both"},
+    {"path": "crates/fort-store/src/sqlite/migrate.rs", "ordinal": 2, "hash": "9a500547211bab41f171b3117926591f6f14491a8501a57ee6aefc1ed770b3f5", "owner": "both"}
+  ]
+}

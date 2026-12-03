@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM runtime_ops WHERE kind = 'stop_sandbox' AND (stop_context IS NOT NULL OR stop_legacy_observation IS NOT NULL) AND updated_at >= ?1 ORDER BY updated_at, id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "runtime_ops",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ae5167c700107a6a1d69b13ff3b2f1bee2a4516b43618749df3a2304e0b95b82"
+}

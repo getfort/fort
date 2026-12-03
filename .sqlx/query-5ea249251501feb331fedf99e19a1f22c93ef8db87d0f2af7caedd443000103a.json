@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM entries WHERE stream_id = ?1 AND seq >= ?2 AND seq <= ?3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "5ea249251501feb331fedf99e19a1f22c93ef8db87d0f2af7caedd443000103a"
+}

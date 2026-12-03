@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM step_up_challenges WHERE approval_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "e6f32749611784f7c491f2c43eb61a0d7b375c4dffa98650119d6c9fe12c22e6"
+}

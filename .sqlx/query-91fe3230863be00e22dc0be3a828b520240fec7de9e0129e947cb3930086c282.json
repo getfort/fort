@@ -1,0 +1,93 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, org_id, bundle_hash, previous_hash, authorised_by IS NOT NULL AS \"proof!: bool\",\n             diff_version, diff_json\n           FROM applies WHERE state = 'committed' ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "org_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "org_id"
+          }
+        }
+      },
+      {
+        "name": "bundle_hash",
+        "ordinal": 2,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "bundle_hash"
+          }
+        }
+      },
+      {
+        "name": "previous_hash",
+        "ordinal": 3,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "previous_hash"
+          }
+        }
+      },
+      {
+        "name": "proof!: bool",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "diff_version",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "diff_version"
+          }
+        }
+      },
+      {
+        "name": "diff_json",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "applies",
+            "name": "diff_json"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "91fe3230863be00e22dc0be3a828b520240fec7de9e0129e947cb3930086c282"
+}

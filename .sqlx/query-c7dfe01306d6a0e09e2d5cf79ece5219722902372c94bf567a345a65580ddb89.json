@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO ledger_keys (key_id, alg, purpose, public_key, introduced_seq, retired_seq)\n         VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "c7dfe01306d6a0e09e2d5cf79ece5219722902372c94bf567a345a65580ddb89"
+}

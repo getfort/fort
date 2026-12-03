@@ -1,0 +1,16 @@
+# A new crate that pulls in the two crates whose advisories deny.toml ignores for
+# openidconnect only (RUSTSEC-2023-0071 rsa, RUSTSEC-2026-0387 crypto-bigint, directly and
+# via p256).
+[package]
+name = "deny-fixture"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+rsa = "0.9"
+p256 = "0.13"
+crypto-bigint = "0.5"
+
+[workspace]

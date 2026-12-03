@@ -1,0 +1,27 @@
+/* The System page (design/17 §2.4), built only from the tokens of tokens.css. */
+
+.system { display: grid; gap: var(--space-4); }
+.system h1 { margin: 2px 0 0; }
+.system__eyebrow { margin: 0; font-family: var(--mono); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-fg); }
+.system-muted { color: var(--muted-fg); margin: 0; max-width: 90ch; }
+.system-mono { font-family: var(--mono); font-size: var(--text-sm); }
+.system-wrap { overflow-wrap: anywhere; }
+
+.system-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+@media (max-width: 1100px) { .system-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.system__grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+@media (max-width: 1100px) { .system__grid { grid-template-columns: minmax(0, 1fr); } }
+
+.system-pills { display: inline-flex; gap: var(--space-2); }
+.system-facts { margin: 0; display: grid; gap: var(--space-2); }
+.system-facts--pad { padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border); }
+.system-fact { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--space-3); }
+.system-fact dt { color: var(--muted-fg); }
+.system-fact dd { margin: 0; overflow-wrap: anywhere; }
+.system-missing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--border); color: var(--deny-text); font-weight: 600; font-size: var(--text-sm); }
+
+.system-needs { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--muted-fg); }
+.system-probe-result { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-3); font-weight: 600; }
+.system-probe-table { margin: 0 calc(-1 * var(--space-5)); border-block: 1px solid var(--border); }
+.system-probe-ledger { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--muted-fg); }

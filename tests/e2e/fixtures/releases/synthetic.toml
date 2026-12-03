@@ -1,0 +1,4 @@
+# The synthetic forward chain (M18c decisions 1 and 2): staging builds `steps` releases, release k
+# being the shipped source plus k no-op migrations per database, in a scratch copy that is never
+# committed. Only `ops_009_backup_retention` and `ops_004_newer_schema_refuses` run them.
+steps = 7

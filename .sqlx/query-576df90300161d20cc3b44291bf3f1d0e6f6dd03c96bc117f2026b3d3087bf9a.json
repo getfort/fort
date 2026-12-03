@@ -1,0 +1,98 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, desired, intent_static_hash, intent_network_hash, bundle_hash, policy_apply_id,\n           widening_apply_id\n         FROM agents WHERE project_id = ?1 AND name = ?2 AND deleted_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "desired",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "desired"
+          }
+        }
+      },
+      {
+        "name": "intent_static_hash",
+        "ordinal": 2,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "intent_static_hash"
+          }
+        }
+      },
+      {
+        "name": "intent_network_hash",
+        "ordinal": 3,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "intent_network_hash"
+          }
+        }
+      },
+      {
+        "name": "bundle_hash",
+        "ordinal": 4,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "bundle_hash"
+          }
+        }
+      },
+      {
+        "name": "policy_apply_id",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "policy_apply_id"
+          }
+        }
+      },
+      {
+        "name": "widening_apply_id",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "widening_apply_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "576df90300161d20cc3b44291bf3f1d0e6f6dd03c96bc117f2026b3d3087bf9a"
+}

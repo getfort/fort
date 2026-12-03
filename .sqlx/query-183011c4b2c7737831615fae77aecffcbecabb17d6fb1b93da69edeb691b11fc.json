@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO ledger_meta (key, value) VALUES ('ledger_id', ?1), ('epoch', ?2), ('created_at', ?3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "183011c4b2c7737831615fae77aecffcbecabb17d6fb1b93da69edeb691b11fc"
+}

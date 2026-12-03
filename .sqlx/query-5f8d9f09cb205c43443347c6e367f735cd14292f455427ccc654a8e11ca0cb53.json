@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE runtime_ops SET state = ?2, last_error = coalesce(?3, last_error),\n           updated_at = ?4 WHERE id = ?1 AND state = 'issued'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "5f8d9f09cb205c43443347c6e367f735cd14292f455427ccc654a8e11ca0cb53"
+}

@@ -1,0 +1,5 @@
+# A crate that sets its own lint levels could switch off the disallowed-* rules.
+expect = ["ARC-010: crates/fort-core/Cargo.toml: `[lints]` must be exactly `workspace = true`"]
+
+[crates.fort-core]
+lints = false

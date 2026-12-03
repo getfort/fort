@@ -1,0 +1,60 @@
+[package]
+name = "fort-e2e"
+description = "Test-only helpers and suites for cargo xtask e2e (M18a): DNS stub, guard-log and listener parsers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "io-util", "macros", "time", "sync"] }
+
+[dev-dependencies]
+# The local image names are checked against the policy's own `ImageRef` (local_image_tests).
+# The security suite signs relay attestations with the real codec (M18d impl-plan §2b).
+fort-core.workspace = true
+# The file audit (SEC-001/005/010) takes key paths from the product's own constants.
+fort-config.workspace = true
+fort-testkit.workspace = true
+zeroize.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+# Each suite is a `[[test]]` target named like its `--suite`; `cargo xtask e2e --suite <name>`
+# runs it with `--ignored`. The root stays where Cargo puts it (`tests/<name>.rs` or
+# `tests/<name>/main.rs`, ARC-008). M18b–M18d, M19 and M22j add their own entry and directory.
+[[test]]
+name = "smoke"
+
+# The enforcement path (M18b). The root is `tests/enforcement/main.rs` (ARC-008); the suite's
+# data, which `cargo xtask e2e` reads by suite name, is in `tests/e2e/enforcement/`.
+[[test]]
+name = "enforcement"
+
+# The control plane and operations (M18c). Each root is `tests/<name>/main.rs` (ARC-008); the
+# suites' data, which `cargo xtask e2e` reads by suite name, is in `tests/e2e/<name>/`.
+[[test]]
+name = "control"
+
+[[test]]
+name = "ops"
+
+# The threat-model suite (M18d): `tests/security/main.rs`, Cargo's default root for the name.
+[[test]]
+name = "security"
+
+# Local accounts without an identity provider (M25d): the install, the one-time password file,
+# first sign-in and forced setup in the console, the change-password page, and the operational
+# account. The root is `tests/local_accounts.rs`.
+[[test]]
+name = "local_accounts"
+
+# The in-place upgrade from the published v0.0.0 (M26a): `tests/upgrade/main.rs`. It runs only
+# after the release; staging refuses while `tests/e2e/upgrade/from.toml` is unpublished.
+[[test]]
+name = "upgrade"

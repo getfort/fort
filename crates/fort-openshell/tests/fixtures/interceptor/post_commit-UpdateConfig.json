@@ -1,0 +1,19 @@
+{
+  "method": "UpdateConfig",
+  "principal": {
+    "certificate_sha256": "e05b5125ff3ec2c702ed0b01e873494dc731a10a2c68838ba2798eea3dcdff93",
+    "kind": "operator",
+    "provider": "mtls",
+    "subject": "arcologyd"
+  },
+  "committed_response": {
+    "annotations": {
+      "internal.openshell.ai/auth-epoch": "1",
+      "internal.openshell.ai/gateway-token-id": "11ae8e79-9559-41b5-9d23-341fc149e8f7",
+      "internal.openshell.ai/isolation-backend": "openshell-sandbox",
+      "internal.openshell.ai/runtime-generation": "91ed9baa-ccbb-40b9-ac52-dfcccd649eea"
+    },
+    "policyHash": "a30c89835f45d8dd425ecbef432e8081625752a754db231d8bad9c9307af306d",
+    "version": 2.0
+  }
+}

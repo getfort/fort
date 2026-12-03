@@ -1,0 +1,14 @@
+---
+source: crates/fort-toolhost/tests/container.rs
+expression: sorted_json(&snap)
+---
+{
+  "cmd": [
+    "-f",
+    "-p",
+    "8080"
+  ],
+  "entrypoint": [
+    "httpd"
+  ]
+}
